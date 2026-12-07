@@ -36,6 +36,7 @@ static int test_events_and_flags(void)
     event = event_consume(&queue);
     CHECK(event != NULL && event->sequence == 1u && event->value == 1);
     CHECK(event_consume(&queue) == NULL && event_pending_count(&queue) == 0u);
+    event_queue_clear(&queue);
     CHECK(event_publish(&queue, ENGINE_EVENT_DEATH, 5u, 30u, 0u, 0, 0u) ==
           ENGINE_STATUS_OK);
     CHECK(event_publish(&queue, ENGINE_EVENT_INTERACTION, 5u, 31u, 0u, 0, 0u) ==
