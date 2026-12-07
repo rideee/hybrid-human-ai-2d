@@ -8,7 +8,7 @@ The complete goal, scope, and delivery plan are available in [PROJECT_GOAL.md](P
 
 ## Project status
 
-**Stage 2 — diagnostics, logging, and profiling — is complete and verified**. Fixed-capacity ring logs, contextual assertions, and six profiling sections are integrated with the engine. Stages 0–2 passed CI on MSVC, GCC, and Clang; Stage 3 awaits approval.
+The project is in **Stage 3 — ECS, reflection, and deterministic JSON**. Arena-backed Sparse Set ECS, generational entities, reflection descriptors, and strict sorted JSON are implemented. Stages 0–2 passed CI; Stage 3 awaits CI verification.
 
 Further modules will be added according to the stages in the plan. The editor, Raylib, Nuklear, and cJSON are not yet required to build the core.
 

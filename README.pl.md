@@ -8,7 +8,7 @@ Pełny cel, zakres i plan znajdują się w [CEL_PROJEKTU.md](CEL_PROJEKTU.md).
 
 ## Status projektu
 
-**Etap 2 — diagnostyka, logi i profilowanie — jest ukończony i zweryfikowany**. Bufory logów o stałej pojemności, asercje kontekstowe i sześć sekcji profilowania są zintegrowane z silnikiem. Etapy 0–2 przeszły CI na MSVC, GCC i Clang; Etap 3 oczekuje na zgodę.
+Trwa **Etap 3 — ECS, refleksja i deterministyczny JSON**. Sparse Set ECS na arenie, generacje encji, deskryptory refleksji i ścisły sortowany JSON są zaimplementowane. Etapy 0–2 przeszły CI; Etap 3 oczekuje na weryfikację CI.
 
 Kolejne moduły będą dodawane zgodnie z etapami w planie. Edytor, Raylib, Nuklear i cJSON nie są jeszcze wymagane do zbudowania rdzenia.
 

@@ -2,7 +2,7 @@
 
 **English:** [API_REFERENCE.md](API_REFERENCE.md)
 
-Aktualna wersja kontraktu: `0.3.0`, generacja ABI `0`.
+Aktualna wersja kontraktu: `0.4.0`, generacja ABI `0`.
 
 ## Własność pamięci
 
@@ -100,3 +100,41 @@ diag_scope_end(&scope);
 `diag_clear_logs` resetuje wyłącznie bufor logów. `diag_reset_profiling` resetuje wyłącznie statystyki sekcji. Stan diagnostyki nie jest częścią deterministycznego wyniku rozgrywki.
 
 Uruchom `./build/engine_diagnostics_headless`, aby sprawdzić bufor, filtrowanie, kontekst, asercje, pomiary i integrację z silnikiem.
+
+## Sparse Set ECS
+
+`Entity` jest typu `uint32_t`: bity 0–19 zawierają indeks, a bity 20–31 niezerową generację. `ecs_init` rezerwuje encje, listę wolnych indeksów i metadane pul z aren przekazanej przez wywołującego. `ecs_register_component` rezerwuje indeksy sparse, identyfikatory dense i bajty komponentów z tej samej areny. Żadna operacja ECS nie alokuje na stercie.
+
+```c
+Ecs ecs;
+Entity player;
+Transform transform = {0};
+ecs_init(&ecs, &ctx.level_arena, 1024, 16);
+ecs_register_component(&ecs, COMPONENT_TRANSFORM, sizeof(Transform), _Alignof(Transform));
+player = ecs_create_entity(&ecs);
+ecs_add_component(&ecs, player, COMPONENT_TRANSFORM, &transform);
+```
+
+- `ecs_create_entity` zwraca `ECS_INVALID_ENTITY` po wyczerpaniu pojemności.
+- `ecs_destroy_entity` usuwa wszystkie komponenty, zwiększa generację i recyklinguje indeks.
+- `ecs_entity_alive` odrzuca nieaktualne generacje.
+- `ecs_add_component` odrzuca duplikaty; `ecs_get_component` zapewnia dostęp O(1).
+- `ecs_remove_component` stosuje swap-remove i aktualizuje indeks sparse przeniesionej encji.
+- `ecs_component_count` zwraca liczbę elementów dense w zarejestrowanej puli.
+
+Pamięć zainicjalizowanego `Ecs` należy do jego areny. Reset lub zwolnienie areny unieważnia cały ECS; nie wolno go kopiować ani zachowywać wskaźników komponentów po zmianach strukturalnych.
+
+## Refleksja i deterministyczny JSON
+
+`FieldDescriptor` opisuje nazwę pola, typ, przesunięcie, rozmiar, zakres i opcjonalne metadane enum. Obsługiwane typy to `INT`, `FLOAT`, `BOOL`, `STRING`, `VEC2`, `COLOR` i `ENUM`. `StructDescriptor` grupuje pola struktury C.
+
+`json_write_struct` zapisuje JSON bez białych znaków z alfabetycznie posortowanymi kluczami, również w obiektach wektora i koloru. Ponowny zapis tych samych danych daje identyczny tekst. `json_read_struct` wymaga wszystkich zadeklarowanych pól i odrzuca pola nieznane lub zduplikowane, błędne wartości i typy, liczby poza zakresem oraz za długie stringi.
+
+```c
+EngineStatus status = json_write_struct(&CHARACTER_DESCRIPTOR, &stats, buffer, sizeof(buffer));
+status = json_read_struct(&CHARACTER_DESCRIPTOR, buffer, strlen(buffer), &restored);
+```
+
+`ENGINE_STATUS_VALIDATION_ERROR` oznacza nieprawidłowy JSON lub niezgodność ze schematem. `ENGINE_STATUS_BUFFER_TOO_SMALL` oznacza zbyt mały bufor wyjściowy. cJSON 1.7.19 jest dołączony na licencji MIT. Jego alokacje są ograniczone do parsowania i zapisu JSON poza tickiem symulacji; trwały bufor wyjściowy dostarcza wywołujący.
+
+Uruchom `./build/engine_ecs_json_headless`, aby sprawdzić generacje, sparse/dense, round-trip, determinizm i walidację.

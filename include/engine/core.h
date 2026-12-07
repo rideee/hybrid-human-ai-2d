@@ -9,7 +9,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define ENGINE_VERSION_STRING "0.3.0"
+#define ENGINE_VERSION_STRING "0.4.0"
 #define ENGINE_ABI_VERSION 0u
 #define ENGINE_DEFAULT_FIXED_DELTA (1.0 / 60.0)
 #define ENGINE_MAX_FRAME_TIME 0.25

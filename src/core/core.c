@@ -26,6 +26,10 @@ const char *ENGINE_CALL engine_status_string(EngineStatus status)
         return "out of memory";
     case ENGINE_STATUS_INVALID_STATE:
         return "invalid state";
+    case ENGINE_STATUS_VALIDATION_ERROR:
+        return "validation error";
+    case ENGINE_STATUS_BUFFER_TOO_SMALL:
+        return "buffer too small";
     default:
         return "unknown status";
     }

@@ -3,9 +3,9 @@
 **Polski:** [PROJECT_STATUS.pl.md](PROJECT_STATUS.pl.md)
 
 Last updated: **2026-12-07**  
-Current stage: **Stage 2 of 13 — diagnostics, logging, and profiling**
+Current stage: **Stage 3 of 13 — ECS, reflection, and deterministic JSON**
 
-Overall state: **Stage 2 completed and verified through CI; awaiting user approval for Stage 3**
+Overall state: **Stage 3 implemented; awaiting three-compiler CI verification**
 
 This file is the repository's persistent project memory. Update it with every completed task, blocker, decision affecting delivery, and stage transition. Keep the Polish version equivalent.
 
@@ -31,20 +31,24 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Implemented six profiling sections and integrated `frame`/`systems` measurements into every engine tick.
 - [x] Added headless diagnostics tests and bilingual API documentation.
 - [x] GitHub Actions run `47899222782` passed for commit `066aaab` on Windows/MSVC, Linux/GCC, and macOS/Clang, including all diagnostic tests.
+- [x] Implemented arena-backed Sparse Set ECS with generational entity IDs and swap-remove.
+- [x] Added reflection descriptors and strict deterministic JSON using vendored cJSON 1.7.19.
+- [x] Added ECS, round-trip, deterministic-output, and invalid-data tests with bilingual API documentation.
 
 ## Not completed
 
 - [ ] Local builds remain unavailable because no C compiler or `nmake` is installed on the development machine; this does not block the accepted remote CI result.
-- [ ] Stages 3–12 have not started.
+- [ ] Stage 3 still requires a passing three-compiler CI run before acceptance.
+- [ ] Stages 4–12 have not started.
 - [ ] Arenas, the fixed-timestep loop, ECS, reflection, JSON, diagnostics, gameplay modules, rendering, audio, editor, and production asset pipeline are not implemented yet.
 
 ## Current blockers
 
-There is no remaining Stage 2 delivery blocker. A local C compiler remains unavailable, but the complete build and test suite passed remotely on all three compilers.
+Stage 3 acceptance is waiting for remote CI. A local C compiler remains unavailable, so compilation and tests are verified through GitHub Actions.
 
 ## Next proposed action
 
-Ask the user: **“Should we start Stage 3 of 13 — ECS, reflection, and deterministic JSON?”** Do not start it until explicit approval is given.
+Publish Stage 3, confirm successful MSVC/GCC/Clang builds and tests, then record the result. Ask for approval before Stage 4; do not start it automatically.
 
 ## Stage register
 
@@ -53,7 +57,7 @@ Ask the user: **“Should we start Stage 3 of 13 — ECS, reflection, and determ
 | 0 | Contracts, scaffolding, and quality baseline | Completed; CI passed on MSVC, GCC, and Clang |
 | 1 | Core, arenas, and deterministic loop | Completed; CI passed on MSVC, GCC, and Clang |
 | 2 | Diagnostics, logging, and profiling | Completed; CI passed on MSVC, GCC, and Clang |
-| 3 | ECS, reflection, and deterministic JSON | Not started; requires user approval |
+| 3 | ECS, reflection, and deterministic JSON | Implemented; awaiting CI verification |
 | 4 | Events, world flags, input, and animation | Not started; requires user approval |
 | 5 | Tilemaps, chunks, collision, and navigation | Not started; requires user approval |
 | 6 | Assets, hot-reload, and Save/Load | Not started; requires user approval |
@@ -76,6 +80,7 @@ Ask the user: **“Should we start Stage 3 of 13 — ECS, reflection, and determ
 | 2026-12-07 | `0e6da01` | Stage 1 arenas, deterministic loop, API documentation, and headless tests; CI run `47894858418` passed |
 | 2026-12-07 | `76bd653` | Stage 1 acceptance recorded |
 | 2026-12-07 | `066aaab` | Stage 2 diagnostics, profiling, tests, and bilingual API documentation; CI run `47899222782` passed |
+| 2026-12-07 | `2bc836c` | Stage 2 acceptance recorded |
 
 ## Update protocol
 

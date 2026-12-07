@@ -2,7 +2,7 @@
 
 **Polski:** [API_REFERENCE.pl.md](API_REFERENCE.pl.md)
 
-Current contract version: `0.3.0`, ABI generation `0`.
+Current contract version: `0.4.0`, ABI generation `0`.
 
 ## Memory ownership
 
@@ -100,3 +100,41 @@ diag_scope_end(&scope);
 `diag_clear_logs` resets only the log ring. `diag_reset_profiling` resets only section statistics. Diagnostics state is not part of the deterministic gameplay result.
 
 Run `./build/engine_diagnostics_headless` to validate the ring, filtering, context, assertions, timing, and engine integration.
+
+## Sparse Set ECS
+
+`Entity` is a `uint32_t`: bits 0–19 contain the index and bits 20–31 the nonzero generation. `ecs_init` reserves entity, free-list, and pool metadata from a caller-owned `Arena`. `ecs_register_component` reserves sparse indices, dense entity IDs, and dense component bytes from the same arena. No ECS operation allocates from the heap.
+
+```c
+Ecs ecs;
+Entity player;
+Transform transform = {0};
+ecs_init(&ecs, &ctx.level_arena, 1024, 16);
+ecs_register_component(&ecs, COMPONENT_TRANSFORM, sizeof(Transform), _Alignof(Transform));
+player = ecs_create_entity(&ecs);
+ecs_add_component(&ecs, player, COMPONENT_TRANSFORM, &transform);
+```
+
+- `ecs_create_entity` returns `ECS_INVALID_ENTITY` at capacity.
+- `ecs_destroy_entity` removes every component, advances the generation, and recycles the index.
+- `ecs_entity_alive` rejects stale generations.
+- `ecs_add_component` rejects duplicates; `ecs_get_component` provides O(1) access.
+- `ecs_remove_component` uses swap-remove and updates the moved entity's sparse index.
+- `ecs_component_count` returns the dense count for a registered pool.
+
+Initialized `Ecs` storage belongs to its arena. Resetting or freeing that arena invalidates the entire ECS; do not copy it or retain component pointers after structural changes.
+
+## Reflection and deterministic JSON
+
+`FieldDescriptor` describes a field name, type, byte offset, size, range, and optional enum metadata. Supported types are `INT`, `FLOAT`, `BOOL`, `STRING`, `VEC2`, `COLOR`, and `ENUM`. `StructDescriptor` groups fields for a C structure.
+
+`json_write_struct` emits unformatted JSON with alphabetically sorted keys, including nested vector and color objects. Repeating a write of the same data produces identical text. `json_read_struct` requires all declared fields and rejects unknown or duplicate fields, malformed values, invalid types, out-of-range numbers, and overlong strings.
+
+```c
+EngineStatus status = json_write_struct(&CHARACTER_DESCRIPTOR, &stats, buffer, sizeof(buffer));
+status = json_read_struct(&CHARACTER_DESCRIPTOR, buffer, strlen(buffer), &restored);
+```
+
+`ENGINE_STATUS_VALIDATION_ERROR` reports invalid JSON or schema mismatch. `ENGINE_STATUS_BUFFER_TOO_SMALL` reports insufficient output capacity. cJSON 1.7.19 is vendored under its MIT license. Its allocations are confined to JSON parsing/printing outside the simulation tick; the caller supplies the persistent output buffer.
+
+Run `./build/engine_ecs_json_headless` for generation, sparse/dense, round-trip, determinism, and validation tests.
