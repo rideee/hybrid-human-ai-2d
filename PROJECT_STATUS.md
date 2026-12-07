@@ -5,7 +5,7 @@
 Last updated: **2026-12-07**  
 Current stage: **Stage 5 of 13 — Tilemaps, chunks, collision, and navigation**
 
-Overall state: **Stage 5 implemented with headless tests; awaiting three-compiler CI verification**
+Overall state: **Stage 5 completed and verified on MSVC, GCC, and Clang; Stage 6 awaits user approval**
 
 This file is the repository's persistent project memory. Update it with every completed task, blocker, decision affecting delivery, and stage transition. Keep the Polish version equivalent.
 
@@ -46,21 +46,22 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Implemented Spatial Hash Grid, AABB/MTV, one-way and 45-degree slope movement, and tile raycasts.
 - [x] Implemented deterministic four-way A*, checkpoint/exit validation, and bilingual API documentation.
 - [x] Added tilemap, physics, navigation, malformed JSON, and unreachable-exit headless tests.
+- [x] GitHub Actions run `47913863143` passed for commit `0ee41f5` on Windows/MSVC, Linux/GCC, and macOS/Clang, including all tilemap, physics, and navigation tests.
+- [x] Fixed downward AABB tile scanning and corrected geometric expectations in tests through CI verification.
 
 ## Not completed
 
 - [ ] Local builds remain unavailable because no C compiler or `nmake` is installed on the development machine; this does not block the accepted remote CI result.
-- [ ] Stage 5 requires a passing three-compiler CI run before acceptance.
 - [ ] Stages 6–12 have not started.
 - [ ] Assets, Save/Load, rendering, audio, editor, and production asset pipeline are not implemented yet.
 
 ## Current blockers
 
-Stage 5 acceptance is waiting for remote CI. A local C compiler remains unavailable, so compilation and tests are verified through GitHub Actions.
+No stage-acceptance blockers remain. A local C compiler remains unavailable, so compilation and tests are verified through GitHub Actions.
 
 ## Next proposed action
 
-Publish Stage 5, confirm successful MSVC/GCC/Clang builds and tests, then record the result. Ask for approval before Stage 6; do not start it automatically.
+Ask for approval before Stage 6 — assets, hot-reload, and Save/Load; do not start it automatically.
 
 ## Stage register
 
@@ -71,7 +72,7 @@ Publish Stage 5, confirm successful MSVC/GCC/Clang builds and tests, then record
 | 2 | Diagnostics, logging, and profiling | Completed; CI passed on MSVC, GCC, and Clang |
 | 3 | ECS, reflection, and deterministic JSON | Completed; CI run `47901108933` passed on MSVC, GCC, and Clang |
 | 4 | Events, world flags, input, and animation | Completed; CI run `47906005695` passed on MSVC, GCC, and Clang |
-| 5 | Tilemaps, chunks, collision, and navigation | Implemented; awaiting CI verification |
+| 5 | Tilemaps, chunks, collision, and navigation | Completed; CI run `47913863143` passed on MSVC, GCC, and Clang |
 | 6 | Assets, hot-reload, and Save/Load | Not started; requires user approval |
 | 7 | Rendering, camera, and audio | Not started; requires user approval |
 | 8 | Editor foundation and Command Bus | Not started; requires user approval |
@@ -100,6 +101,9 @@ Publish Stage 5, confirm successful MSVC/GCC/Clang builds and tests, then record
 | 2026-12-07 | `43ca01b` | Input bounds warning fix |
 | 2026-12-07 | `7d51fc9` | Complete replay test-state initialization |
 | 2026-12-07 | `5473a3c` | Event capacity test isolation; CI run `47906005695` passed on all three compilers |
+| 2026-12-07 | `6e01098` | Stage 4 acceptance recorded |
+| 2026-12-07 | `a10f61e` | Stage 5 tilemaps, collision, navigation, tests, and bilingual API documentation |
+| 2026-12-07 | `0ee41f5` | Final Stage 5 physics/test corrections; CI run `47913863143` passed on all three compilers |
 
 ## Update protocol
 

@@ -5,7 +5,7 @@
 Ostatnia aktualizacja: **2026-12-07**  
 Bieżący etap: **Etap 5 z 13 — Tilemapy, chunki, kolizje i nawigacja**
 
-Stan ogólny: **Etap 5 zaimplementowany z testami headless; oczekiwanie na weryfikację CI na trzech kompilatorach**
+Stan ogólny: **Etap 5 ukończony i zweryfikowany na MSVC, GCC i Clang; Etap 6 oczekuje na zgodę użytkownika**
 
 Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każdym ukończonym zadaniu, blokadzie, decyzji wpływającej na realizację i zmianie etapu. Polska i angielska wersja muszą być równoważne.
 
@@ -46,21 +46,22 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Zaimplementowano Spatial Hash Grid, AABB/MTV, ruch po one-way i slopes 45° oraz raycasty kafli.
 - [x] Zaimplementowano deterministyczne czterokierunkowe A*, walidację checkpointów/wyjścia i dwujęzyczną dokumentację API.
 - [x] Dodano testy headless tilemap, fizyki, nawigacji, błędnego JSON i nieosiągalnego wyjścia.
+- [x] GitHub Actions `47913863143` przeszło dla commita `0ee41f5` na Windows/MSVC, Linux/GCC i macOS/Clang, w tym wszystkie testy tilemap, fizyki i nawigacji.
+- [x] Poprawiono skanowanie kafli pod spadającym AABB i geometryczne oczekiwania testów podczas weryfikacji CI.
 
 ## Niewykonane
 
 - [ ] Lokalne buildy pozostają niedostępne, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`; nie blokuje to zaakceptowanego zdalnego wyniku CI.
-- [ ] Etap 5 wymaga zaliczonego CI na trzech kompilatorach przed odbiorem.
 - [ ] Etapy 6–12 nie zostały rozpoczęte.
 - [ ] Zasoby, Save/Load, rendering, audio, edytor i produkcyjny pipeline zasobów nie są jeszcze zaimplementowane.
 
 ## Bieżące blokady
 
-Odbiór Etapu 5 oczekuje na zdalne CI. Lokalny kompilator C nadal jest niedostępny, dlatego kompilacja i testy są weryfikowane przez GitHub Actions.
+Nie pozostały blokady odbioru etapu. Lokalny kompilator C nadal jest niedostępny, dlatego kompilacja i testy są weryfikowane przez GitHub Actions.
 
 ## Następna proponowana czynność
 
-Opublikować Etap 5, potwierdzić buildy i testy MSVC/GCC/Clang, a następnie zapisać wynik. Przed Etapem 6 zapytać o zgodę; nie rozpoczynać go automatycznie.
+Zapytać o zgodę na Etap 6 — zasoby, hot-reload i Save/Load; nie rozpoczynać go automatycznie.
 
 ## Rejestr etapów
 
@@ -71,7 +72,7 @@ Opublikować Etap 5, potwierdzić buildy i testy MSVC/GCC/Clang, a następnie za
 | 2 | Diagnostyka, logi i profilowanie | Ukończony; CI zaliczone na MSVC, GCC i Clang |
 | 3 | ECS, refleksja i deterministyczny JSON | Ukończony; CI `47901108933` zaliczone na MSVC, GCC i Clang |
 | 4 | Zdarzenia, flagi świata, wejście i animacje | Ukończony; CI `47906005695` zaliczone na MSVC, GCC i Clang |
-| 5 | Tilemapy, chunki, kolizje i nawigacja | Zaimplementowany; oczekuje na CI |
+| 5 | Tilemapy, chunki, kolizje i nawigacja | Ukończony; CI `47913863143` zaliczone na MSVC, GCC i Clang |
 | 6 | Zasoby, hot-reload i Save/Load | Nierozpoczęty; wymaga zgody użytkownika |
 | 7 | Rendering, kamera i audio | Nierozpoczęty; wymaga zgody użytkownika |
 | 8 | Fundament edytora i Command Bus | Nierozpoczęty; wymaga zgody użytkownika |
@@ -100,6 +101,9 @@ Opublikować Etap 5, potwierdzić buildy i testy MSVC/GCC/Clang, a następnie za
 | 2026-12-07 | `43ca01b` | Poprawka ostrzeżeń granic wejścia |
 | 2026-12-07 | `7d51fc9` | Pełna inicjalizacja stanu testu replay |
 | 2026-12-07 | `5473a3c` | Izolacja testu pojemności zdarzeń; CI `47906005695` zaliczone na trzech kompilatorach |
+| 2026-12-07 | `6e01098` | Zapisano odbiór Etapu 4 |
+| 2026-12-07 | `a10f61e` | Etap 5: tilemapy, kolizje, nawigacja, testy i dwujęzyczna dokumentacja API |
+| 2026-12-07 | `0ee41f5` | Końcowe poprawki fizyki i testów Etapu 5; CI `47913863143` zaliczone na trzech kompilatorach |
 
 ## Procedura aktualizacji
 

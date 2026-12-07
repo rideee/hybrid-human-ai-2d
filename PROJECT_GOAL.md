@@ -208,13 +208,13 @@ Each stage ends with a working, compiling, and verified increment. The next stag
 
 **Scope**
 
-- [ ] Implement Ground, Props, Collision/Navigation, Triggers, and Overhead layers.
-- [ ] Add 32×32 chunks as the baseline, with configurable size.
-- [ ] Limit processing and drawing to visible and required chunks.
-- [ ] Implement autotiling for 4 and 8 neighbors.
-- [ ] Preserve masks: solid, one-way, slope left/right, blocks sight, and water/hazard.
-- [ ] Add a Spatial Hash Grid, AABB with MTV, raycast, and collisions with tilemaps and 45° slopes.
-- [ ] Implement A* and validation of checkpoint reachability.
+- [x] Implement Ground, Props, Collision/Navigation, Triggers, and Overhead layers.
+- [x] Add 32×32 chunks as the baseline, with configurable size.
+- [x] Limit processing and drawing to visible and required chunks.
+- [x] Implement autotiling for 4 and 8 neighbors.
+- [x] Preserve masks: solid, one-way, slope left/right, blocks sight, and water/hazard.
+- [x] Add a Spatial Hash Grid, AABB with MTV, raycast, and collisions with tilemaps and 45° slopes.
+- [x] Implement A* and validation of checkpoint reachability.
 
 **Acceptance Criteria**
 

@@ -208,13 +208,13 @@ Każdy etap kończy się działającym, kompilującym i sprawdzonym przyrostem. 
 
 **Zakres**
 
-- [ ] Zaimplementować warstwy Ground, Props, Collision/Navigation, Triggers i Overhead.
-- [ ] Dodać chunki 32×32 jako bazę, z możliwością konfiguracji rozmiaru.
-- [ ] Ograniczyć przetwarzanie i rysowanie do widocznych oraz wymaganych chunków.
-- [ ] Zaimplementować autotiling dla 4 i 8 sąsiadów.
-- [ ] Zachować maski: solid, one-way, slope left/right, blocks sight i water/hazard.
-- [ ] Dodać Spatial Hash Grid, AABB z MTV, raycast oraz kolizje z tilemapą i zboczami 45°.
-- [ ] Zaimplementować A* i walidację osiągalności punktów kontrolnych.
+- [x] Zaimplementować warstwy Ground, Props, Collision/Navigation, Triggers i Overhead.
+- [x] Dodać chunki 32×32 jako bazę, z możliwością konfiguracji rozmiaru.
+- [x] Ograniczyć przetwarzanie i rysowanie do widocznych oraz wymaganych chunków.
+- [x] Zaimplementować autotiling dla 4 i 8 sąsiadów.
+- [x] Zachować maski: solid, one-way, slope left/right, blocks sight i water/hazard.
+- [x] Dodać Spatial Hash Grid, AABB z MTV, raycast oraz kolizje z tilemapą i zboczami 45°.
+- [x] Zaimplementować A* i walidację osiągalności punktów kontrolnych.
 
 **Kryteria odbioru**
 
