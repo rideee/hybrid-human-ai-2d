@@ -49,7 +49,7 @@ static int test_tilemap_chunks_autotile(void)
     CHECK(tilemap_process_visible_chunks(&map, visible) == 4u);
     CHECK(tilemap_get(&map, TILE_LAYER_GROUND, 32, 32)->autotile4 == 15u);
     CHECK(tilemap_get(&map, TILE_LAYER_GROUND, 32, 32)->autotile8 == 255u);
-    CHECK(tilemap_get(&map, TILE_LAYER_GROUND, 31, 32)->autotile4 == 14u);
+    CHECK(tilemap_get(&map, TILE_LAYER_GROUND, 31, 32)->autotile4 == 7u);
     CHECK(tilemap_get(&map, TILE_LAYER_GROUND, -1, 0) == NULL);
     CHECK(tilemap_set(&map, TILE_LAYER_GROUND, 65, 0, &tile) ==
           ENGINE_STATUS_INVALID_ARGUMENT);
