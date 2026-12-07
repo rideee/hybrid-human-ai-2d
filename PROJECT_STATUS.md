@@ -5,7 +5,7 @@
 Last updated: **2026-12-07**  
 Current stage: **Stage 6 of 13 — Assets, hot-reload, and Save/Load**
 
-Overall state: **Stage 6 implemented with headless tests; awaiting three-compiler CI verification**
+Overall state: **Stage 6 completed and verified on MSVC, GCC, and Clang; Stage 7 awaits user approval**
 
 This file is the repository's persistent project memory. Update it with every completed task, blocker, decision affecting delivery, and stage transition. Keep the Polish version equivalent.
 
@@ -52,21 +52,22 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Implemented development hot-reload for textures, audio, tilesets, and JSON without invalidating handles.
 - [x] Implemented dynamic-state Save/Load with schema versions, CRC32, atomic replacement, and explicit migrations.
 - [x] Added asset/save round-trip, corruption, stale-handle, migration, and hot-reload tests with bilingual documentation.
+- [x] GitHub Actions run `47920999329` passed for commit `b4998ea` on Windows/MSVC, Linux/GCC, and macOS/Clang, including all asset and Save/Load tests.
+- [x] Fixed portable alignment and MSVC CRT warning compatibility during CI verification.
 
 ## Not completed
 
 - [ ] Local builds remain unavailable because no C compiler or `nmake` is installed on the development machine; this does not block the accepted remote CI result.
-- [ ] Stage 6 requires a passing three-compiler CI run before acceptance.
 - [ ] Stages 7–12 have not started.
 - [ ] Rendering, audio, editor, and production asset pipeline are not implemented yet.
 
 ## Current blockers
 
-Stage 6 acceptance is waiting for remote CI. A local C compiler remains unavailable, so compilation and tests are verified through GitHub Actions.
+No stage-acceptance blockers remain. A local C compiler remains unavailable, so compilation and tests are verified through GitHub Actions.
 
 ## Next proposed action
 
-Publish Stage 6, confirm successful MSVC/GCC/Clang builds and tests, then record the result. Ask for approval before Stage 7; do not start it automatically.
+Ask for approval before Stage 7 — rendering, camera, and audio; do not start it automatically.
 
 ## Stage register
 
@@ -78,7 +79,7 @@ Publish Stage 6, confirm successful MSVC/GCC/Clang builds and tests, then record
 | 3 | ECS, reflection, and deterministic JSON | Completed; CI run `47901108933` passed on MSVC, GCC, and Clang |
 | 4 | Events, world flags, input, and animation | Completed; CI run `47906005695` passed on MSVC, GCC, and Clang |
 | 5 | Tilemaps, chunks, collision, and navigation | Completed; CI run `47913863143` passed on MSVC, GCC, and Clang |
-| 6 | Assets, hot-reload, and Save/Load | Implemented; awaiting CI verification |
+| 6 | Assets, hot-reload, and Save/Load | Completed; CI run `47920999329` passed on MSVC, GCC, and Clang |
 | 7 | Rendering, camera, and audio | Not started; requires user approval |
 | 8 | Editor foundation and Command Bus | Not started; requires user approval |
 | 9 | Map editor and dynamic Inspector | Not started; requires user approval |
@@ -109,6 +110,9 @@ Publish Stage 6, confirm successful MSVC/GCC/Clang builds and tests, then record
 | 2026-12-07 | `6e01098` | Stage 4 acceptance recorded |
 | 2026-12-07 | `a10f61e` | Stage 5 tilemaps, collision, navigation, tests, and bilingual API documentation |
 | 2026-12-07 | `0ee41f5` | Final Stage 5 physics/test corrections; CI run `47913863143` passed on all three compilers |
+| 2026-12-07 | `622c324` | Stage 5 acceptance recorded |
+| 2026-12-07 | `d9d6229` | Stage 6 assets, hot-reload, versioned saves, tests, and bilingual API documentation |
+| 2026-12-07 | `b4998ea` | Final portable asset/save compatibility fixes; CI run `47920999329` passed on all three compilers |
 
 ## Update protocol
 

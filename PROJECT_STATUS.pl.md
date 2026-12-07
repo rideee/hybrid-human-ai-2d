@@ -5,7 +5,7 @@
 Ostatnia aktualizacja: **2026-12-07**  
 Bieżący etap: **Etap 6 z 13 — Zasoby, hot-reload i Save/Load**
 
-Stan ogólny: **Etap 6 zaimplementowany z testami headless; oczekiwanie na weryfikację CI na trzech kompilatorach**
+Stan ogólny: **Etap 6 ukończony i zweryfikowany na MSVC, GCC i Clang; Etap 7 oczekuje na zgodę użytkownika**
 
 Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każdym ukończonym zadaniu, blokadzie, decyzji wpływającej na realizację i zmianie etapu. Polska i angielska wersja muszą być równoważne.
 
@@ -52,21 +52,22 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Zaimplementowano deweloperski hot-reload tekstur, audio, tilesetów i JSON bez unieważniania uchwytów.
 - [x] Zaimplementowano Save/Load stanu dynamicznego z wersjami, CRC32, atomową podmianą i jawnymi migracjami.
 - [x] Dodano testy round-trip, uszkodzeń, starych uchwytów, migracji i hot-reload oraz dwujęzyczną dokumentację.
+- [x] GitHub Actions `47920999329` przeszło dla commita `b4998ea` na Windows/MSVC, Linux/GCC i macOS/Clang, w tym wszystkie testy zasobów i Save/Load.
+- [x] Poprawiono przenośne wyrównanie i zgodność ostrzeżeń CRT z MSVC podczas weryfikacji CI.
 
 ## Niewykonane
 
 - [ ] Lokalne buildy pozostają niedostępne, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`; nie blokuje to zaakceptowanego zdalnego wyniku CI.
-- [ ] Etap 6 wymaga zaliczonego CI na trzech kompilatorach przed odbiorem.
 - [ ] Etapy 7–12 nie zostały rozpoczęte.
 - [ ] Rendering, audio, edytor i produkcyjny pipeline zasobów nie są jeszcze zaimplementowane.
 
 ## Bieżące blokady
 
-Odbiór Etapu 6 oczekuje na zdalne CI. Lokalny kompilator C nadal jest niedostępny, dlatego kompilacja i testy są weryfikowane przez GitHub Actions.
+Nie pozostały blokady odbioru etapu. Lokalny kompilator C nadal jest niedostępny, dlatego kompilacja i testy są weryfikowane przez GitHub Actions.
 
 ## Następna proponowana czynność
 
-Opublikować Etap 6, potwierdzić buildy i testy MSVC/GCC/Clang, a następnie zapisać wynik. Przed Etapem 7 zapytać o zgodę; nie rozpoczynać go automatycznie.
+Zapytać o zgodę na Etap 7 — rendering, kamera i audio; nie rozpoczynać go automatycznie.
 
 ## Rejestr etapów
 
@@ -78,7 +79,7 @@ Opublikować Etap 6, potwierdzić buildy i testy MSVC/GCC/Clang, a następnie za
 | 3 | ECS, refleksja i deterministyczny JSON | Ukończony; CI `47901108933` zaliczone na MSVC, GCC i Clang |
 | 4 | Zdarzenia, flagi świata, wejście i animacje | Ukończony; CI `47906005695` zaliczone na MSVC, GCC i Clang |
 | 5 | Tilemapy, chunki, kolizje i nawigacja | Ukończony; CI `47913863143` zaliczone na MSVC, GCC i Clang |
-| 6 | Zasoby, hot-reload i Save/Load | Zaimplementowany; oczekuje na CI |
+| 6 | Zasoby, hot-reload i Save/Load | Ukończony; CI `47920999329` zaliczone na MSVC, GCC i Clang |
 | 7 | Rendering, kamera i audio | Nierozpoczęty; wymaga zgody użytkownika |
 | 8 | Fundament edytora i Command Bus | Nierozpoczęty; wymaga zgody użytkownika |
 | 9 | Edytor map i dynamiczny Inspektor | Nierozpoczęty; wymaga zgody użytkownika |
@@ -109,6 +110,9 @@ Opublikować Etap 6, potwierdzić buildy i testy MSVC/GCC/Clang, a następnie za
 | 2026-12-07 | `6e01098` | Zapisano odbiór Etapu 4 |
 | 2026-12-07 | `a10f61e` | Etap 5: tilemapy, kolizje, nawigacja, testy i dwujęzyczna dokumentacja API |
 | 2026-12-07 | `0ee41f5` | Końcowe poprawki fizyki i testów Etapu 5; CI `47913863143` zaliczone na trzech kompilatorach |
+| 2026-12-07 | `622c324` | Zapisano odbiór Etapu 5 |
+| 2026-12-07 | `d9d6229` | Etap 6: zasoby, hot-reload, wersjonowane zapisy, testy i dwujęzyczna dokumentacja API |
+| 2026-12-07 | `b4998ea` | Końcowe przenośne poprawki zasobów/zapisów; CI `47920999329` zaliczone na trzech kompilatorach |
 
 ## Procedura aktualizacji
 

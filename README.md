@@ -8,7 +8,7 @@ The complete goal, scope, and delivery plan are available in [PROJECT_GOAL.md](P
 
 ## Project status
 
-**Stages 0–5 are complete**. Stage 6 adds generational asset handles, sharing and reference counts, development hot-reload, and atomic Save/Load with schema versions, CRC32, and migrations. Stage 6 awaits CI verification.
+**Stages 0–6 are complete**. Generational asset handles, sharing and reference counts, development hot-reload, and atomic Save/Load with schema versions, CRC32, and migrations passed CI on MSVC, GCC, and Clang. Stage 7 awaits user approval.
 
 Further modules will be added according to the stages in the plan. The editor, Raylib, and Nuklear are not yet required to build the core; cJSON 1.7.19 is vendored for deterministic JSON.
 

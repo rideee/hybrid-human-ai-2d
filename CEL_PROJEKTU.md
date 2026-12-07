@@ -226,14 +226,14 @@ Każdy etap kończy się działającym, kompilującym i sprawdzonym przyrostem. 
 
 **Zakres**
 
-- [ ] Zaimplementować rejestr zasobów i `AssetHandle` z typem, indeksem i generacją.
-- [ ] Dodać współdzielenie zasobów, licznik referencji i zwalnianie przy zmianie sceny.
-- [ ] Dodać `asset_acquire`, `asset_release` i ochronę przed użyciem nieaktualnego uchwytu.
-- [ ] Zaimplementować hot-reload tekstur, audio, tilesetów i JSON w `DEVELOPER=1`.
-- [ ] Oddzielić statyczny opis mapy od dynamicznego stanu sesji.
-- [ ] Zaimplementować Save/Load z `schema_version`, walidacją pól i CRC32.
-- [ ] Dodać bezpieczny zapis tymczasowy i atomową podmianę pliku oraz obsługę uszkodzonego zapisu.
-- [ ] Zdefiniować migracje schematów i politykę zgodności wstecznej.
+- [x] Zaimplementować rejestr zasobów i `AssetHandle` z typem, indeksem i generacją.
+- [x] Dodać współdzielenie zasobów, licznik referencji i zwalnianie przy zmianie sceny.
+- [x] Dodać `asset_acquire`, `asset_release` i ochronę przed użyciem nieaktualnego uchwytu.
+- [x] Zaimplementować hot-reload tekstur, audio, tilesetów i JSON w `DEVELOPER=1`.
+- [x] Oddzielić statyczny opis mapy od dynamicznego stanu sesji.
+- [x] Zaimplementować Save/Load z `schema_version`, walidacją pól i CRC32.
+- [x] Dodać bezpieczny zapis tymczasowy i atomową podmianę pliku oraz obsługę uszkodzonego zapisu.
+- [x] Zdefiniować migracje schematów i politykę zgodności wstecznej.
 
 **Kryteria odbioru**
 

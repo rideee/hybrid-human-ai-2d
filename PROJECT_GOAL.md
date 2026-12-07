@@ -226,14 +226,14 @@ Each stage ends with a working, compiling, and verified increment. The next stag
 
 **Scope**
 
-- [ ] Implement an asset registry and `AssetHandle` with type, index, and generation.
-- [ ] Add asset sharing, reference counting, and release on scene change.
-- [ ] Add `asset_acquire`, `asset_release`, and protection against use of a stale handle.
-- [ ] Implement hot-reload for textures, audio, tilesets, and JSON in `DEVELOPER=1`.
-- [ ] Separate the static map description from dynamic session state.
-- [ ] Implement Save/Load with `schema_version`, field validation, and CRC32.
-- [ ] Add safe temporary-file writing and atomic file replacement, as well as handling of corrupted saves.
-- [ ] Define schema migrations and a backward compatibility policy.
+- [x] Implement an asset registry and `AssetHandle` with type, index, and generation.
+- [x] Add asset sharing, reference counting, and release on scene change.
+- [x] Add `asset_acquire`, `asset_release`, and protection against use of a stale handle.
+- [x] Implement hot-reload for textures, audio, tilesets, and JSON in `DEVELOPER=1`.
+- [x] Separate the static map description from dynamic session state.
+- [x] Implement Save/Load with `schema_version`, field validation, and CRC32.
+- [x] Add safe temporary-file writing and atomic file replacement, as well as handling of corrupted saves.
+- [x] Define schema migrations and a backward compatibility policy.
 
 **Acceptance Criteria**
 
