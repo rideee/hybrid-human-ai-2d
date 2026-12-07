@@ -115,11 +115,11 @@ if(ENGINE_WITH_RAYLIB)
         add_library(engine_editor_support STATIC
             src/editor/nuklear_raylib.c
         )
-        target_include_directories(engine_editor_support PRIVATE third_party/nuklear)
+        target_include_directories(engine_editor_support SYSTEM PRIVATE third_party/nuklear)
         target_link_libraries(engine_editor_support PUBLIC HybridHumanAI2D::engine_raylib)
 
         add_executable(engine_editor tools_cli/engine_editor.c)
-        target_include_directories(engine_editor PRIVATE third_party/nuklear)
+        target_include_directories(engine_editor SYSTEM PRIVATE third_party/nuklear)
         target_link_libraries(engine_editor PRIVATE
             HybridHumanAI2D::engine_editor_core
             engine_editor_support

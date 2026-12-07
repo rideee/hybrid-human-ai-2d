@@ -15,6 +15,7 @@
 #include "nuklear.h"
 
 #include <stdio.h>
+#include <string.h>
 
 #define EDITOR_ARENA_BYTES (8u * 1024u * 1024u)
 #define EDITOR_MAP_WIDTH 24
