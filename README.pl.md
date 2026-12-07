@@ -8,9 +8,9 @@ Pełny cel, zakres i plan znajdują się w [CEL_PROJEKTU.md](CEL_PROJEKTU.md).
 
 ## Status projektu
 
-Trwa **Etap 3 — ECS, refleksja i deterministyczny JSON**. Sparse Set ECS na arenie, generacje encji, deskryptory refleksji i ścisły sortowany JSON są zaimplementowane. Etapy 0–2 przeszły CI; Etap 3 oczekuje na weryfikację CI.
+**Etapy 0–3 są ukończone**. Sparse Set ECS na arenie, generacje encji, deskryptory refleksji i ścisły sortowany JSON przeszły CI na MSVC, GCC i Clang. Etap 4 oczekuje na zgodę użytkownika.
 
-Kolejne moduły będą dodawane zgodnie z etapami w planie. Edytor, Raylib, Nuklear i cJSON nie są jeszcze wymagane do zbudowania rdzenia.
+Kolejne moduły będą dodawane zgodnie z etapami w planie. Edytor, Raylib i Nuklear nie są jeszcze wymagane do zbudowania rdzenia; cJSON 1.7.19 jest dołączone do repozytorium na potrzeby deterministycznego JSON.
 
 ## Dokumentacja
 

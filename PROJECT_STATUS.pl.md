@@ -5,7 +5,7 @@
 Ostatnia aktualizacja: **2026-12-07**  
 Bieżący etap: **Etap 3 z 13 — ECS, refleksja i deterministyczny JSON**
 
-Stan ogólny: **Etap 3 zaimplementowany; oczekiwanie na weryfikację CI na trzech kompilatorach**
+Stan ogólny: **Etap 3 ukończony i zweryfikowany na MSVC, GCC i Clang; Etap 4 oczekuje na zgodę użytkownika**
 
 Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każdym ukończonym zadaniu, blokadzie, decyzji wpływającej na realizację i zmianie etapu. Polska i angielska wersja muszą być równoważne.
 
@@ -34,21 +34,22 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Zaimplementowano Sparse Set ECS na arenie z generacjami encji i swap-remove.
 - [x] Dodano deskryptory refleksji i ścisły deterministyczny JSON z cJSON 1.7.19.
 - [x] Dodano testy ECS, round-trip, deterministycznego zapisu i błędnych danych oraz dwujęzyczną dokumentację API.
+- [x] GitHub Actions `47901108933` przeszło dla commita `718da77` na Windows/MSVC, Linux/GCC i macOS/Clang, w tym wszystkie testy ECS i JSON.
+- [x] Dodano ręczne uruchamianie CI po tym, jak GitHub nie utworzył uruchomień dla push; pierwsze ręczne uruchomienie zakończyło się błędem startu bez zadań, a ponowienie przeszło.
 
 ## Niewykonane
 
 - [ ] Lokalne buildy pozostają niedostępne, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`; nie blokuje to zaakceptowanego zdalnego wyniku CI.
-- [ ] Etap 3 nadal wymaga zaliczonego CI na trzech kompilatorach przed odbiorem.
 - [ ] Etapy 4–12 nie zostały rozpoczęte.
-- [ ] Areny, pętla fixed-timestep, ECS, refleksja, JSON, diagnostyka, moduły gameplay, rendering, audio, edytor i produkcyjny pipeline zasobów nie są jeszcze zaimplementowane.
+- [ ] Moduły gameplay, rendering, audio, edytor i produkcyjny pipeline zasobów nie są jeszcze zaimplementowane.
 
 ## Bieżące blokady
 
-Odbiór Etapu 3 oczekuje na zdalne CI. Lokalny kompilator C nadal jest niedostępny, dlatego kompilacja i testy są weryfikowane przez GitHub Actions.
+Nie pozostały blokady odbioru etapu. Lokalny kompilator C nadal jest niedostępny, dlatego kompilacja i testy są weryfikowane przez GitHub Actions.
 
 ## Następna proponowana czynność
 
-Opublikować Etap 3, potwierdzić buildy i testy MSVC/GCC/Clang, a następnie zapisać wynik. Przed Etapem 4 zapytać o zgodę; nie rozpoczynać go automatycznie.
+Zapytać o zgodę na Etap 4 — zdarzenia, flagi świata, wejście i animacje; nie rozpoczynać go automatycznie.
 
 ## Rejestr etapów
 
@@ -57,7 +58,7 @@ Opublikować Etap 3, potwierdzić buildy i testy MSVC/GCC/Clang, a następnie za
 | 0 | Kontrakty, szkielet i linia bazowa jakości | Ukończony; CI zaliczone na MSVC, GCC i Clang |
 | 1 | Rdzeń, areny i deterministyczna pętla | Ukończony; CI zaliczone na MSVC, GCC i Clang |
 | 2 | Diagnostyka, logi i profilowanie | Ukończony; CI zaliczone na MSVC, GCC i Clang |
-| 3 | ECS, refleksja i deterministyczny JSON | Zaimplementowany; oczekuje na CI |
+| 3 | ECS, refleksja i deterministyczny JSON | Ukończony; CI `47901108933` zaliczone na MSVC, GCC i Clang |
 | 4 | Zdarzenia, flagi świata, wejście i animacje | Nierozpoczęty; wymaga zgody użytkownika |
 | 5 | Tilemapy, chunki, kolizje i nawigacja | Nierozpoczęty; wymaga zgody użytkownika |
 | 6 | Zasoby, hot-reload i Save/Load | Nierozpoczęty; wymaga zgody użytkownika |
@@ -81,6 +82,8 @@ Opublikować Etap 3, potwierdzić buildy i testy MSVC/GCC/Clang, a następnie za
 | 2026-12-07 | `76bd653` | Zapisano odbiór Etapu 1 |
 | 2026-12-07 | `066aaab` | Etap 2: diagnostyka, profilowanie, testy i dwujęzyczne API; CI `47899222782` zaliczone |
 | 2026-12-07 | `2bc836c` | Zapisano odbiór Etapu 2 |
+| 2026-12-07 | `aaca7f5` | Etap 3: ECS, refleksja, deterministyczny JSON, testy i dwujęzyczna dokumentacja API |
+| 2026-12-07 | `718da77` | Dodano ręczne uruchamianie CI; uruchomienie `47901108933` zaliczone na trzech kompilatorach |
 
 ## Procedura aktualizacji
 

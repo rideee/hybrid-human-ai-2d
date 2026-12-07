@@ -8,9 +8,9 @@ The complete goal, scope, and delivery plan are available in [PROJECT_GOAL.md](P
 
 ## Project status
 
-The project is in **Stage 3 — ECS, reflection, and deterministic JSON**. Arena-backed Sparse Set ECS, generational entities, reflection descriptors, and strict sorted JSON are implemented. Stages 0–2 passed CI; Stage 3 awaits CI verification.
+**Stages 0–3 are complete**. Arena-backed Sparse Set ECS, generational entities, reflection descriptors, and strict sorted JSON passed CI on MSVC, GCC, and Clang. Stage 4 awaits user approval.
 
-Further modules will be added according to the stages in the plan. The editor, Raylib, Nuklear, and cJSON are not yet required to build the core.
+Further modules will be added according to the stages in the plan. The editor, Raylib, and Nuklear are not yet required to build the core; cJSON 1.7.19 is vendored for deterministic JSON.
 
 ## Documentation
 
