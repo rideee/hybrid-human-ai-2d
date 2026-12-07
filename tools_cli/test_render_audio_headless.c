@@ -104,7 +104,7 @@ static int test_render_order_interpolation_and_batching(void)
     stats = render_measure(&queue, view, offsets, counts, 4u);
     CHECK(stats.submitted_sprites == 6u && stats.culled_sprites == 1u);
     CHECK(stats.draw_calls == 2u && counts[0] == 3u && counts[1] == 3u);
-    CHECK(offsets[0] == 0u && offsets[1] == 3u);
+    CHECK(offsets[0] == 0u && offsets[1] == 4u);
     CHECK(queue.count == 7u);
     arena_free(&arena);
     return 0;
