@@ -189,14 +189,14 @@ Each stage ends with a working, compiling, and verified increment. The next stag
 
 **Scope**
 
-- [ ] Implement a per-frame `EventQueue` allocated in the Frame Arena.
-- [ ] Define a stable event publishing and consumption order.
-- [ ] Add trigger, death, interaction, switch, and animation-frame events.
-- [ ] Add a 256-bit vector of global state flags.
-- [ ] Separate physical inputs from logical actions through an Action Map.
-- [ ] Add an Input Buffer, Coyote Time, and input script recording/playback.
-- [ ] Implement sprite sheet clips, LOOP/ONCE/PING_PONG modes, and animation states and transitions.
-- [ ] Emit `EVENT_ON_ANIM_FRAME` exactly once upon entering a marked frame.
+- [x] Implement a per-frame `EventQueue` allocated in the Frame Arena.
+- [x] Define a stable event publishing and consumption order.
+- [x] Add trigger, death, interaction, switch, and animation-frame events.
+- [x] Add a 256-bit vector of global state flags.
+- [x] Separate physical inputs from logical actions through an Action Map.
+- [x] Add an Input Buffer, Coyote Time, and input script recording/playback.
+- [x] Implement sprite sheet clips, LOOP/ONCE/PING_PONG modes, and animation states and transitions.
+- [x] Emit `EVENT_ON_ANIM_FRAME` exactly once upon entering a marked frame.
 
 **Acceptance Criteria**
 

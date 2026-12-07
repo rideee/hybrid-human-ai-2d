@@ -5,7 +5,7 @@
 Last updated: **2026-12-07**  
 Current stage: **Stage 4 of 13 — Events, world flags, input, and animation**
 
-Overall state: **Stage 4 implemented with headless tests; awaiting three-compiler CI verification**
+Overall state: **Stage 4 completed and verified on MSVC, GCC, and Clang; Stage 5 awaits user approval**
 
 This file is the repository's persistent project memory. Update it with every completed task, blocker, decision affecting delivery, and stage transition. Keep the Polish version equivalent.
 
@@ -40,21 +40,22 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Implemented logical action mapping, input buffering, Coyote Time, and arena-backed input recording/playback.
 - [x] Implemented animation states and transitions with LOOP, ONCE, PING_PONG, and unique marked-frame events.
 - [x] Added gameplay determinism/boundary tests and bilingual API documentation.
+- [x] GitHub Actions run `47906005695` passed for commit `5473a3c` on Windows/MSVC, Linux/GCC, and macOS/Clang, including all gameplay tests.
+- [x] Fixed compiler sign-consistency and test-isolation issues found by earlier Stage 4 CI runs.
 
 ## Not completed
 
 - [ ] Local builds remain unavailable because no C compiler or `nmake` is installed on the development machine; this does not block the accepted remote CI result.
-- [ ] Stage 4 requires a passing three-compiler CI run before acceptance.
 - [ ] Stages 5–12 have not started.
 - [ ] Tilemaps, physics, rendering, audio, editor, and production asset pipeline are not implemented yet.
 
 ## Current blockers
 
-Stage 4 acceptance is waiting for remote CI. A local C compiler remains unavailable, so compilation and tests are verified through GitHub Actions.
+No stage-acceptance blockers remain. A local C compiler remains unavailable, so compilation and tests are verified through GitHub Actions.
 
 ## Next proposed action
 
-Publish Stage 4, confirm successful MSVC/GCC/Clang builds and tests, then record the result. Ask for approval before Stage 5; do not start it automatically.
+Ask for approval before Stage 5 — tilemaps, chunks, collision, and navigation; do not start it automatically.
 
 ## Stage register
 
@@ -64,7 +65,7 @@ Publish Stage 4, confirm successful MSVC/GCC/Clang builds and tests, then record
 | 1 | Core, arenas, and deterministic loop | Completed; CI passed on MSVC, GCC, and Clang |
 | 2 | Diagnostics, logging, and profiling | Completed; CI passed on MSVC, GCC, and Clang |
 | 3 | ECS, reflection, and deterministic JSON | Completed; CI run `47901108933` passed on MSVC, GCC, and Clang |
-| 4 | Events, world flags, input, and animation | Implemented; awaiting CI verification |
+| 4 | Events, world flags, input, and animation | Completed; CI run `47906005695` passed on MSVC, GCC, and Clang |
 | 5 | Tilemaps, chunks, collision, and navigation | Not started; requires user approval |
 | 6 | Assets, hot-reload, and Save/Load | Not started; requires user approval |
 | 7 | Rendering, camera, and audio | Not started; requires user approval |
@@ -89,6 +90,11 @@ Publish Stage 4, confirm successful MSVC/GCC/Clang builds and tests, then record
 | 2026-12-07 | `2bc836c` | Stage 2 acceptance recorded |
 | 2026-12-07 | `aaca7f5` | Stage 3 ECS, reflection, deterministic JSON, tests, and bilingual API documentation |
 | 2026-12-07 | `718da77` | Manual CI dispatch added; run `47901108933` passed on all three compilers |
+| 2026-12-07 | `586cb07` | Stage 3 acceptance recorded |
+| 2026-12-07 | `d0a6a31` | Stage 4 events, world flags, input, animation, tests, and bilingual API documentation |
+| 2026-12-07 | `43ca01b` | Input bounds warning fix |
+| 2026-12-07 | `7d51fc9` | Complete replay test-state initialization |
+| 2026-12-07 | `5473a3c` | Event capacity test isolation; CI run `47906005695` passed on all three compilers |
 
 ## Update protocol
 

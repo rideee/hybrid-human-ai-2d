@@ -189,14 +189,14 @@ Każdy etap kończy się działającym, kompilującym i sprawdzonym przyrostem. 
 
 **Zakres**
 
-- [ ] Zaimplementować klatkową `EventQueue` alokowaną w Frame Arena.
-- [ ] Zdefiniować stabilną kolejność publikowania i konsumowania zdarzeń.
-- [ ] Dodać zdarzenia triggerów, śmierci, interakcji, przełączników i klatek animacji.
-- [ ] Dodać 256-bitowy wektor globalnych flag stanu.
-- [ ] Oddzielić wejścia fizyczne od akcji logicznych przez Action Map.
-- [ ] Dodać Input Buffer, Coyote Time i nagrywanie/odtwarzanie skryptów wejść.
-- [ ] Zaimplementować klipy sprite sheets, tryby LOOP/ONCE/PING_PONG, stany i przejścia animacji.
-- [ ] Emitować `EVENT_ON_ANIM_FRAME` dokładnie raz przy wejściu w oznaczoną klatkę.
+- [x] Zaimplementować klatkową `EventQueue` alokowaną w Frame Arena.
+- [x] Zdefiniować stabilną kolejność publikowania i konsumowania zdarzeń.
+- [x] Dodać zdarzenia triggerów, śmierci, interakcji, przełączników i klatek animacji.
+- [x] Dodać 256-bitowy wektor globalnych flag stanu.
+- [x] Oddzielić wejścia fizyczne od akcji logicznych przez Action Map.
+- [x] Dodać Input Buffer, Coyote Time i nagrywanie/odtwarzanie skryptów wejść.
+- [x] Zaimplementować klipy sprite sheets, tryby LOOP/ONCE/PING_PONG, stany i przejścia animacji.
+- [x] Emitować `EVENT_ON_ANIM_FRAME` dokładnie raz przy wejściu w oznaczoną klatkę.
 
 **Kryteria odbioru**
 

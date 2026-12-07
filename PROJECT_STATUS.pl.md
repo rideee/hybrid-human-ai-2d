@@ -5,7 +5,7 @@
 Ostatnia aktualizacja: **2026-12-07**  
 Bieżący etap: **Etap 4 z 13 — Zdarzenia, flagi świata, wejście i animacje**
 
-Stan ogólny: **Etap 4 zaimplementowany z testami headless; oczekiwanie na weryfikację CI na trzech kompilatorach**
+Stan ogólny: **Etap 4 ukończony i zweryfikowany na MSVC, GCC i Clang; Etap 5 oczekuje na zgodę użytkownika**
 
 Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każdym ukończonym zadaniu, blokadzie, decyzji wpływającej na realizację i zmianie etapu. Polska i angielska wersja muszą być równoważne.
 
@@ -40,21 +40,22 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Zaimplementowano mapowanie akcji logicznych, bufor wejścia, Coyote Time oraz nagrywanie/odtwarzanie wejścia na arenie.
 - [x] Zaimplementowano stany i przejścia animacji z LOOP, ONCE, PING_PONG i unikalnymi zdarzeniami oznaczonych klatek.
 - [x] Dodano testy determinizmu i granic gameplay oraz dwujęzyczną dokumentację API.
+- [x] GitHub Actions `47906005695` przeszło dla commita `5473a3c` na Windows/MSVC, Linux/GCC i macOS/Clang, w tym wszystkie testy gameplay.
+- [x] Usunięto problemy ze zgodnością typów i izolacją testów wykryte przez wcześniejsze CI Etapu 4.
 
 ## Niewykonane
 
 - [ ] Lokalne buildy pozostają niedostępne, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`; nie blokuje to zaakceptowanego zdalnego wyniku CI.
-- [ ] Etap 4 wymaga zaliczonego CI na trzech kompilatorach przed odbiorem.
 - [ ] Etapy 5–12 nie zostały rozpoczęte.
 - [ ] Tilemapy, fizyka, rendering, audio, edytor i produkcyjny pipeline zasobów nie są jeszcze zaimplementowane.
 
 ## Bieżące blokady
 
-Odbiór Etapu 4 oczekuje na zdalne CI. Lokalny kompilator C nadal jest niedostępny, dlatego kompilacja i testy są weryfikowane przez GitHub Actions.
+Nie pozostały blokady odbioru etapu. Lokalny kompilator C nadal jest niedostępny, dlatego kompilacja i testy są weryfikowane przez GitHub Actions.
 
 ## Następna proponowana czynność
 
-Opublikować Etap 4, potwierdzić buildy i testy MSVC/GCC/Clang, a następnie zapisać wynik. Przed Etapem 5 zapytać o zgodę; nie rozpoczynać go automatycznie.
+Zapytać o zgodę na Etap 5 — tilemapy, chunki, kolizje i nawigacja; nie rozpoczynać go automatycznie.
 
 ## Rejestr etapów
 
@@ -64,7 +65,7 @@ Opublikować Etap 4, potwierdzić buildy i testy MSVC/GCC/Clang, a następnie za
 | 1 | Rdzeń, areny i deterministyczna pętla | Ukończony; CI zaliczone na MSVC, GCC i Clang |
 | 2 | Diagnostyka, logi i profilowanie | Ukończony; CI zaliczone na MSVC, GCC i Clang |
 | 3 | ECS, refleksja i deterministyczny JSON | Ukończony; CI `47901108933` zaliczone na MSVC, GCC i Clang |
-| 4 | Zdarzenia, flagi świata, wejście i animacje | Zaimplementowany; oczekuje na CI |
+| 4 | Zdarzenia, flagi świata, wejście i animacje | Ukończony; CI `47906005695` zaliczone na MSVC, GCC i Clang |
 | 5 | Tilemapy, chunki, kolizje i nawigacja | Nierozpoczęty; wymaga zgody użytkownika |
 | 6 | Zasoby, hot-reload i Save/Load | Nierozpoczęty; wymaga zgody użytkownika |
 | 7 | Rendering, kamera i audio | Nierozpoczęty; wymaga zgody użytkownika |
@@ -89,6 +90,11 @@ Opublikować Etap 4, potwierdzić buildy i testy MSVC/GCC/Clang, a następnie za
 | 2026-12-07 | `2bc836c` | Zapisano odbiór Etapu 2 |
 | 2026-12-07 | `aaca7f5` | Etap 3: ECS, refleksja, deterministyczny JSON, testy i dwujęzyczna dokumentacja API |
 | 2026-12-07 | `718da77` | Dodano ręczne uruchamianie CI; uruchomienie `47901108933` zaliczone na trzech kompilatorach |
+| 2026-12-07 | `586cb07` | Zapisano odbiór Etapu 3 |
+| 2026-12-07 | `d0a6a31` | Etap 4: zdarzenia, flagi świata, wejście, animacje, testy i dwujęzyczna dokumentacja API |
+| 2026-12-07 | `43ca01b` | Poprawka ostrzeżeń granic wejścia |
+| 2026-12-07 | `7d51fc9` | Pełna inicjalizacja stanu testu replay |
+| 2026-12-07 | `5473a3c` | Izolacja testu pojemności zdarzeń; CI `47906005695` zaliczone na trzech kompilatorach |
 
 ## Procedura aktualizacji
 
