@@ -63,6 +63,7 @@ set_target_properties(engine_core PROPERTIES
 function(engine_enable_warnings target)
     if(MSVC)
         target_compile_options(${target} PRIVATE /W4 /WX)
+        target_compile_definitions(${target} PRIVATE _CRT_SECURE_NO_WARNINGS)
     else()
         target_compile_options(${target} PRIVATE -Wall -Wextra -Werror -pedantic)
     endif()

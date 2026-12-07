@@ -131,7 +131,7 @@ EngineStatus ENGINE_CALL save_read_file(const char *path,
         fclose(file);
         return ENGINE_STATUS_VALIDATION_ERROR;
     }
-    file_data = (unsigned char *)arena_alloc(arena, file_size, _Alignof(max_align_t));
+    file_data = (unsigned char *)arena_alloc(arena, file_size, _Alignof(long double));
     if (file_data == NULL) {
         fclose(file);
         return ENGINE_STATUS_OUT_OF_MEMORY;
@@ -152,7 +152,7 @@ EngineStatus ENGINE_CALL save_read_file(const char *path,
             save_read_u32(file_data + 20)) {
         return ENGINE_STATUS_VALIDATION_ERROR;
     }
-    payload = arena_alloc(arena, payload_size + 1u, _Alignof(max_align_t));
+    payload = arena_alloc(arena, payload_size + 1u, _Alignof(long double));
     if (payload == NULL) {
         return ENGINE_STATUS_OUT_OF_MEMORY;
     }

@@ -48,7 +48,7 @@ static EngineStatus asset_load_entry(AssetRegistry *registry, AssetEntry *entry)
         fclose(file);
         return ENGINE_STATUS_FAILURE;
     }
-    data = arena_alloc(registry->arena, (size_t)length + 1u, _Alignof(max_align_t));
+    data = arena_alloc(registry->arena, (size_t)length + 1u, _Alignof(long double));
     if (data == NULL) {
         fclose(file);
         return ENGINE_STATUS_OUT_OF_MEMORY;
