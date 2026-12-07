@@ -8,7 +8,7 @@ The complete goal, scope, and delivery plan are available in [PROJECT_GOAL.md](P
 
 ## Project status
 
-The project is in **Stage 2 — diagnostics, logging, and profiling**. Fixed-capacity ring logs, contextual assertions, and six profiling sections are integrated with the engine. Stages 0 and 1 passed CI on MSVC, GCC, and Clang; Stage 2 awaits CI verification.
+**Stage 2 — diagnostics, logging, and profiling — is complete and verified**. Fixed-capacity ring logs, contextual assertions, and six profiling sections are integrated with the engine. Stages 0–2 passed CI on MSVC, GCC, and Clang; Stage 3 awaits approval.
 
 Further modules will be added according to the stages in the plan. The editor, Raylib, Nuklear, and cJSON are not yet required to build the core.
 
