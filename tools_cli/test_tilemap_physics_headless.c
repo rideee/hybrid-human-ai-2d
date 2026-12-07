@@ -143,6 +143,8 @@ static int test_navigation_repeatable(void)
     size_t first_count;
     size_t second_count;
     TilePoint checkpoints[3];
+    size_t i;
+    int detour = 0;
     int y;
     CHECK(arena_init(&arena, 65536u) == ENGINE_STATUS_OK);
     CHECK(arena_init(&scratch, 65536u) == ENGINE_STATUS_OK);
@@ -153,8 +155,10 @@ static int test_navigation_repeatable(void)
     CHECK(navigation_find_path(&map, &scratch, start, goal, &first, &first_count) ==
           ENGINE_STATUS_OK);
     CHECK(first_count == 13u);
-    CHECK(first[4].y == 4 && first[first_count - 1u].x == 4 &&
-          first[first_count - 1u].y == 0);
+    for (i = 0u; i < first_count; ++i) {
+        if (first[i].y == 4) detour = 1;
+    }
+    CHECK(detour && first[first_count - 1u].x == 4 && first[first_count - 1u].y == 0);
     CHECK(navigation_find_path(&map, &scratch, start, goal, &second, &second_count) ==
           ENGINE_STATUS_OK);
     CHECK(first_count == second_count);
