@@ -123,14 +123,14 @@ EngineStatus ENGINE_CALL editor_init(EditorState *editor,
     status = editor_command_bus_init(&editor->commands, arena, command_capacity);
     if (status != ENGINE_STATUS_OK) return status;
     if (scene_size > 0u) {
-        editor->edit_snapshot = arena_alloc(arena, scene_size, _Alignof(max_align_t));
+        editor->edit_snapshot = arena_alloc(arena, scene_size, _Alignof(long double));
         if (editor->edit_snapshot == NULL) return ENGINE_STATUS_OUT_OF_MEMORY;
     }
     editor->mode = EDITOR_MODE_EDIT;
     editor->overlays = EDITOR_OVERLAY_GRID;
     editor->scene_data = scene_data;
     editor->scene_size = scene_size;
-    editor->selection.tile_layer = TILE_LAYER_GROUND;
+    editor->selection.layer = TILE_LAYER_GROUND;
     return ENGINE_STATUS_OK;
 }
 
@@ -198,7 +198,7 @@ void ENGINE_CALL editor_select_entity(EditorState *editor, Entity entity)
     memset(&editor->selection, 0, sizeof(editor->selection));
     editor->selection.type = EDITOR_SELECTION_ENTITY;
     editor->selection.entity = entity;
-    editor->selection.tile_layer = TILE_LAYER_GROUND;
+    editor->selection.layer = TILE_LAYER_GROUND;
 }
 
 EngineStatus ENGINE_CALL editor_select_tile(EditorState *editor,
@@ -221,7 +221,7 @@ void ENGINE_CALL editor_clear_selection(EditorState *editor)
 {
     if (editor != NULL) {
         memset(&editor->selection, 0, sizeof(editor->selection));
-        editor->selection.tile_layer = TILE_LAYER_GROUND;
+        editor->selection.layer = TILE_LAYER_GROUND;
     }
 }
 
@@ -315,7 +315,7 @@ EngineStatus ENGINE_CALL editor_project_write_json(const EditorState *editor,
     project.entity = (int32_t)editor->selection.entity;
     project.tile_x = editor->selection.tile.x;
     project.tile_y = editor->selection.tile.y;
-    project.tile_layer = (int32_t)editor->selection.tile_layer;
+    project.tile_layer = (int32_t)editor->selection.layer;
     return json_write_struct(&EDITOR_PROJECT_DESCRIPTOR, &project, output, output_capacity);
 }
 

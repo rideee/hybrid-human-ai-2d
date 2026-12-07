@@ -141,9 +141,9 @@ void ENGINE_CALL editor_nuklear_input(EditorNuklear *backend)
                  editor_nuklear_key_down(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_V));
     nk_input_key(ctx, NK_KEY_CUT,
                  editor_nuklear_key_down(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_X));
-    nk_input_key(ctx, NK_KEY_UNDO,
+    nk_input_key(ctx, NK_KEY_TEXT_UNDO,
                  editor_nuklear_key_down(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_Z));
-    nk_input_key(ctx, NK_KEY_REDO,
+    nk_input_key(ctx, NK_KEY_TEXT_REDO,
                  editor_nuklear_key_down(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_Y));
     codepoint = GetCharPressed();
     while (codepoint > 0) {

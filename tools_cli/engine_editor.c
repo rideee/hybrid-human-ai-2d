@@ -203,7 +203,7 @@ int main(void)
         arena_free(&arena);
         return 1;
     }
-    backend = (EditorNuklear *)arena_alloc(&arena, editor_nuklear_size(), _Alignof(max_align_t));
+    backend = (EditorNuklear *)arena_alloc(&arena, editor_nuklear_size(), _Alignof(long double));
     if (backend == NULL) {
         arena_free(&arena);
         return 1;
