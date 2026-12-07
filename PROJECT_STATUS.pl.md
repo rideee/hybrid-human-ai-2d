@@ -4,7 +4,7 @@
 
 Ostatnia aktualizacja: **2026-12-07**  
 Bieżący etap: **Etap 0 z 13 — kontrakt projektu, szkielet i linia bazowa jakości**  
-Stan ogólny: **W trakcie; Etap 0 nie przeszedł jeszcze weryfikacji builda**
+Stan ogólny: **Etap 0 ukończony i zweryfikowany przez CI; oczekiwanie na zgodę użytkownika na Etap 1**
 
 Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każdym ukończonym zadaniu, blokadzie, decyzji wpływającej na realizację i zmianie etapu. Polska i angielska wersja muszą być równoważne.
 
@@ -21,29 +21,27 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Dodano zasady inżynierii, dokumentację architektury i ADR 0001.
 - [x] Zdefiniowano zasady kontrolowanej pracy równoległej i obowiązkowej zgody użytkownika przed każdym nowym etapem.
 - [x] Opublikowano wszystkie bieżące zmiany do `origin/main`.
+- [x] GitHub Actions `47892618385` zakończyło się sukcesem dla commita `8e75d12`: Windows/MSVC, Linux/GCC i macOS/Clang zbudowały projekt i przeszły CTest.
 
 ## Niewykonane
 
-- [ ] Nie ukończono lokalnego builda ani testów C, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`.
-- [ ] Uruchomienia GitHub Actions dla commitów `8672302` i `f445876` były nadal w kolejce podczas ostatniego sprawdzenia; nie zaakceptowano żadnego wyniku CI.
-- [ ] Odbiór Etapu 0 oczekuje na dowód pomyślnego builda i testów.
+- [ ] Lokalne buildy pozostają niedostępne, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`; nie blokuje to zaakceptowanego zdalnego wyniku CI.
 - [ ] Etapy 1–12 nie zostały rozpoczęte.
 - [ ] Areny, pętla fixed-timestep, ECS, refleksja, JSON, diagnostyka, moduły gameplay, rendering, audio, edytor i produkcyjny pipeline zasobów nie są jeszcze zaimplementowane.
 
 ## Bieżące blokady
 
-1. **Brak lokalnego kompilatora:** konfiguracja CMake zatrzymuje się, ponieważ nie jest dostępny kompilator C ani `nmake`.
-2. **Brak wyniku CI:** oba zapisane uruchomienia GitHub Actions pozostają w kolejce. Kolejka nie oznacza wyniku pozytywnego.
+Nie ma pozostałej blokady odbioru Etapu 0. Lokalny kompilator C nadal jest niedostępny dla lokalnych buildów, ale pełna weryfikacja na trzech kompilatorach zakończyła się sukcesem w GitHub Actions.
 
 ## Następna proponowana czynność
 
-Po pomyślnej weryfikacji Etapu 0 i wyraźnej zgodzie użytkownika rozpocząć **Etap 1 z 13 — rdzeń, areny pamięci i deterministyczna pętla**. Nie rozpoczynać go automatycznie.
+Zapytać użytkownika: **„Czy zacząć Etap 1 z 13 — rdzeń, areny pamięci i deterministyczna pętla?”** Nie rozpoczynać przed uzyskaniem wyraźnej zgody.
 
 ## Rejestr etapów
 
 | Etap | Nazwa | Stan |
 |---|---|---|
-| 0 | Kontrakty, szkielet i linia bazowa jakości | W trakcie; weryfikacja zablokowana |
+| 0 | Kontrakty, szkielet i linia bazowa jakości | Ukończony; CI zaliczone na MSVC, GCC i Clang |
 | 1 | Rdzeń, areny i deterministyczna pętla | Nierozpoczęty; wymaga zgody użytkownika |
 | 2 | Diagnostyka, logi i profilowanie | Nierozpoczęty; wymaga zgody użytkownika |
 | 3 | ECS, refleksja i deterministyczny JSON | Nierozpoczęty; wymaga zgody użytkownika |
@@ -64,6 +62,7 @@ Po pomyślnej weryfikacji Etapu 0 i wyraźnej zgodzie użytkownika rozpocząć *
 | 2026-12-07 | `8672302` | Fundament Etapu 0, kontrakt rdzenia, CLI headless, konfiguracja testów i CI |
 | 2026-12-07 | `f445876` | Publiczne repozytorium, GPL-3.0-or-later i dwujęzyczna dokumentacja |
 | 2026-12-07 | `1279f0b` | Trwała dwujęzyczna pamięć projektu i protokół zatwierdzania etapów |
+| 2026-12-07 | `8e75d12` | Zapis publikacji pamięci; CI `47892618385` zakończone później sukcesem na trzech kompilatorach |
 
 ## Procedura aktualizacji
 

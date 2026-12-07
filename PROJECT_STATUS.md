@@ -4,7 +4,7 @@
 
 Last updated: **2026-12-07**  
 Current stage: **Stage 0 of 13 — project contracts, scaffolding, and quality baseline**  
-Overall state: **In progress; Stage 0 has not yet passed build verification**
+Overall state: **Stage 0 completed and verified through CI; awaiting user approval for Stage 1**
 
 This file is the repository's persistent project memory. Update it with every completed task, blocker, decision affecting delivery, and stage transition. Keep the Polish version equivalent.
 
@@ -21,29 +21,27 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Added engineering guidelines, architecture documentation, and ADR 0001.
 - [x] Defined rules for controlled parallel work and mandatory user approval before each new stage.
 - [x] Published all current changes to `origin/main`.
+- [x] GitHub Actions run `47892618385` completed successfully for commit `8e75d12`: Windows/MSVC, Linux/GCC, and macOS/Clang all built the project and passed CTest.
 
 ## Not completed
 
-- [ ] No local C build or test run has completed because no C compiler or `nmake` is available on the development machine.
-- [ ] GitHub Actions runs for commits `8672302` and `f445876` were still queued when last checked; no CI result has been accepted.
-- [ ] Stage 0 acceptance is pending successful build and test evidence.
+- [ ] Local builds remain unavailable because no C compiler or `nmake` is installed on the development machine; this does not block the accepted remote CI result.
 - [ ] Stages 1–12 have not started.
 - [ ] Arenas, the fixed-timestep loop, ECS, reflection, JSON, diagnostics, gameplay modules, rendering, audio, editor, and production asset pipeline are not implemented yet.
 
 ## Current blockers
 
-1. **Local compiler unavailable:** CMake configuration stops because neither a C compiler nor `nmake` is available.
-2. **CI result unavailable:** both currently recorded GitHub Actions runs remain queued. Queued is not a passing result.
+There is no remaining Stage 0 delivery blocker. A local C compiler is still unavailable for local development builds, but the full three-compiler verification passed remotely in GitHub Actions.
 
 ## Next proposed action
 
-After successful Stage 0 verification and explicit user approval, begin **Stage 1 of 13 — core, memory arenas, and deterministic loop**. Do not start it automatically.
+Ask the user: **“Should we start Stage 1 of 13 — core, memory arenas, and deterministic loop?”** Do not start it until explicit approval is given.
 
 ## Stage register
 
 | Stage | Name | State |
 |---|---|---|
-| 0 | Contracts, scaffolding, and quality baseline | In progress; verification blocked |
+| 0 | Contracts, scaffolding, and quality baseline | Completed; CI passed on MSVC, GCC, and Clang |
 | 1 | Core, arenas, and deterministic loop | Not started; requires user approval |
 | 2 | Diagnostics, logging, and profiling | Not started; requires user approval |
 | 3 | ECS, reflection, and deterministic JSON | Not started; requires user approval |
@@ -64,6 +62,7 @@ After successful Stage 0 verification and explicit user approval, begin **Stage 
 | 2026-12-07 | `8672302` | Stage 0 foundation, core contract, headless CLI, tests configuration, and CI |
 | 2026-12-07 | `f445876` | Public repository, GPL-3.0-or-later, and bilingual documentation |
 | 2026-12-07 | `1279f0b` | Persistent bilingual project memory and stage-approval protocol |
+| 2026-12-07 | `8e75d12` | Project-memory publication record; CI run `47892618385` later passed on all three compilers |
 
 ## Update protocol
 
