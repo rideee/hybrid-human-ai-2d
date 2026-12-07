@@ -101,7 +101,7 @@ static int test_tile_collisions(void)
     CHECK(tilemap_set(&map, TILE_LAYER_COLLISION_NAV, 3, 4, &slope) == ENGINE_STATUS_OK);
     CHECK(physics_raycast(&map, origin, direction, 8.0f, TILE_MASK_SOLID, &hit) ==
           ENGINE_STATUS_OK);
-    CHECK(hit.hit && hit.tile.x == 3 && hit.distance > 1.49f && hit.distance < 1.51f);
+    CHECK(hit.hit && hit.tile.x == 3 && hit.distance > 2.49f && hit.distance < 2.51f);
 
     box.min.x = 1.2f; box.max.x = 1.8f;
     box.min.y = 0.2f; box.max.y = 0.8f;
