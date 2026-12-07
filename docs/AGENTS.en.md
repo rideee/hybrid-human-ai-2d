@@ -38,7 +38,9 @@ Before making a change, read `CEL_PROJEKTU.md`, `docs/ARCHITECTURE.md`, the rele
 3. Run a clean build and `ctest --output-on-failure` with warnings treated as errors.
 4. Update documentation in the same commit.
 5. Deliver every documentation change in both English and Polish. English is the default on GitHub, and the Polish version must remain equivalent in scope and currency. Do not translate API identifiers, paths, or commands.
-6. Do not present an untested change as verified; explicitly report a missing compiler or any other blocker.
+6. Update `PROJECT_STATUS.md` and `PROJECT_STATUS.pl.md` with completed work, unresolved items, blockers, test evidence, and the published commit hash.
+7. Announce every stage as “Stage X of 13 — name”. After finishing, ask for explicit user approval before starting the next stage.
+8. Do not present an untested change as verified; explicitly report a missing compiler or any other blocker.
 
 ## Parallel Work
 

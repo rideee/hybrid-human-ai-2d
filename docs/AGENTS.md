@@ -38,7 +38,9 @@ Przed zmianą przeczytaj `CEL_PROJEKTU.md`, `docs/ARCHITECTURE.md`, istotne nag�
 3. Uruchom czysty build i `ctest --output-on-failure` z ostrzeżeniami jako błędami.
 4. Zaktualizuj dokumentację w tym samym commicie.
 5. Każdą zmianę dokumentacji dostarczaj jednocześnie po angielsku i po polsku. Wersja angielska jest domyślna na GitHub, a polska musi zachowywać równoważny zakres i aktualność. Nie tłumacz identyfikatorów API, ścieżek ani poleceń.
-6. Nie publikuj nieprzetestowanej zmiany jako zweryfikowanej; brak kompilatora lub inną blokadę zgłoś jawnie.
+6. Aktualizuj `PROJECT_STATUS.md` i `PROJECT_STATUS.pl.md`: wykonane prace, kwestie nierozwiązane, blokady, dowody testów i skrót opublikowanego commita.
+7. Każdy etap ogłaszaj jako „Etap X z 13 — nazwa”. Po zakończeniu poproś o wyraźną zgodę użytkownika przed rozpoczęciem kolejnego etapu.
+8. Nie publikuj nieprzetestowanej zmiany jako zweryfikowanej; brak kompilatora lub inną blokadę zgłoś jawnie.
 
 ## Praca równoległa
 

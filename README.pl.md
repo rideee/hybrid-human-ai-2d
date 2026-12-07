@@ -16,6 +16,7 @@ Kolejne moduły będą dodawane zgodnie z etapami w planie. Edytor, Raylib, Nukl
 
 | English | Polski | Zawartość |
 |---|---|---|
+| [Project status](PROJECT_STATUS.md) | [Stan projektu](PROJECT_STATUS.pl.md) | Trwała pamięć, wykonane prace, blokady i następne działania |
 | [Project goal](PROJECT_GOAL.md) | [Cel projektu](CEL_PROJEKTU.md) | Wizja, zasady architektury, etapy i kryteria odbioru |
 | [Agent guidelines](docs/AGENTS.en.md) | [Zasady agentów](docs/AGENTS.md) | Reguły inżynierii i pracy z LLM |
 | [Architecture](docs/ARCHITECTURE.en.md) | [Architektura](docs/ARCHITECTURE.md) | Granice modułów, cele builda i determinizm |
