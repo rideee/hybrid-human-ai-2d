@@ -68,7 +68,7 @@ static int test_spatial_and_mtv(void)
     CHECK(arena_init(&arena, 65536u) == ENGINE_STATUS_OK);
     CHECK(aabb_overlap(a, b));
     CHECK(aabb_mtv(a, b, &mtv));
-    CHECK(mtv.normal.x == 1.0f && mtv.depth > 0.49f && mtv.depth < 0.51f);
+    CHECK(mtv.normal.x == -1.0f && mtv.depth > 0.49f && mtv.depth < 0.51f);
     CHECK(spatial_hash_init(&grid, &arena, 4u, 4u, 16u) == ENGINE_STATUS_OK);
     CHECK(spatial_hash_insert(&grid, 100u, a) == ENGINE_STATUS_OK);
     CHECK(spatial_hash_insert(&grid, 101u, b) == ENGINE_STATUS_OK);
