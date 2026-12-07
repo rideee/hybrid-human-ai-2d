@@ -8,9 +8,9 @@ The complete goal, scope, and delivery plan are available in [PROJECT_GOAL.md](P
 
 ## Project status
 
-**Stages 0–6 are complete**. Generational asset handles, sharing and reference counts, development hot-reload, and atomic Save/Load with schema versions, CRC32, and migrations passed CI on MSVC, GCC, and Clang. Stage 7 awaits user approval.
+**Stages 0–6 are complete and verified**. Stage 7 is implemented and awaiting CI acceptance: deterministic sprite/tile batching, camera controls, PCM mixing, and an optional Raylib 5.5 adapter.
 
-Further modules will be added according to the stages in the plan. The editor, Raylib, and Nuklear are not yet required to build the core; cJSON 1.7.19 is vendored for deterministic JSON.
+Raylib and Nuklear are not required to build the core. Raylib 5.5 is vendored for the optional platform target; cJSON 1.7.19 is vendored for deterministic JSON.
 
 ## Documentation
 

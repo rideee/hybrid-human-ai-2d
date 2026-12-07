@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 
 project(
     HybridHumanAI2D
-    VERSION 0.7.0
+    VERSION 0.8.0
     DESCRIPTION "Modular C11 2D game engine with LLM-first tooling"
     LANGUAGES C
 )
@@ -10,6 +10,7 @@ project(
 option(ENGINE_BUILD_HEADLESS "Build the headless validation executable" ON)
 option(ENGINE_BUILD_TESTS "Enable automated tests" ON)
 option(ENGINE_DEVELOPER "Enable development hot-reload" ON)
+option(ENGINE_WITH_RAYLIB "Build the optional Raylib 5.5 platform adapter" OFF)
 
 add_library(cjson STATIC
     third_party/cjson/cJSON.c
@@ -35,6 +36,9 @@ add_library(engine_core STATIC
     src/navigation/navigation.c
     src/assets/assets.c
     src/save/save.c
+    src/render/render.c
+    src/render/camera.c
+    src/audio/audio.c
 )
 if(ENGINE_DEVELOPER)
     target_compile_definitions(engine_core PUBLIC DEVELOPER=1)
@@ -70,6 +74,23 @@ function(engine_enable_warnings target)
 endfunction()
 
 engine_enable_warnings(engine_core)
+
+if(ENGINE_WITH_RAYLIB)
+    set(BUILD_EXAMPLES OFF CACHE BOOL "Build Raylib examples" FORCE)
+    set(BUILD_GAMES OFF CACHE BOOL "Build Raylib games" FORCE)
+    add_subdirectory(third_party/raylib)
+    add_library(engine_raylib STATIC
+        src/platform/raylib_platform.c
+    )
+    target_link_libraries(engine_raylib PUBLIC HybridHumanAI2D::engine_core raylib)
+    target_compile_features(engine_raylib PUBLIC c_std_11)
+    set_target_properties(engine_raylib PROPERTIES
+        C_EXTENSIONS OFF
+        C_STANDARD_REQUIRED ON
+    )
+    engine_enable_warnings(engine_raylib)
+    add_library(HybridHumanAI2D::engine_raylib ALIAS engine_raylib)
+endif()
 
 if(ENGINE_BUILD_HEADLESS)
     add_executable(engine_headless
@@ -123,6 +144,12 @@ if(ENGINE_BUILD_TESTS)
     target_link_libraries(engine_assets_save_headless PRIVATE HybridHumanAI2D::engine_core)
     engine_enable_warnings(engine_assets_save_headless)
 
+    add_executable(engine_render_audio_headless
+        tools_cli/test_render_audio_headless.c
+    )
+    target_link_libraries(engine_render_audio_headless PRIVATE HybridHumanAI2D::engine_core)
+    engine_enable_warnings(engine_render_audio_headless)
+
     add_test(NAME headless_self_test COMMAND engine_headless --self-test)
     add_test(NAME memory_headless COMMAND engine_memory_headless)
     add_test(NAME diagnostics_headless COMMAND engine_diagnostics_headless)
@@ -130,6 +157,7 @@ if(ENGINE_BUILD_TESTS)
     add_test(NAME gameplay_headless COMMAND engine_gameplay_headless)
     add_test(NAME tilemap_physics_headless COMMAND engine_tilemap_physics_headless)
     add_test(NAME assets_save_headless COMMAND engine_assets_save_headless)
+    add_test(NAME render_audio_headless COMMAND engine_render_audio_headless)
     add_test(NAME headless_version COMMAND engine_headless --version)
     set_tests_properties(headless_version PROPERTIES
         PASS_REGULAR_EXPRESSION "engine_headless ${PROJECT_VERSION}"

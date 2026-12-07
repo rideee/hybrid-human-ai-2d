@@ -2,7 +2,7 @@
 
 **English:** [API_REFERENCE.md](API_REFERENCE.md)
 
-Aktualna wersja kontraktu: `0.4.0`, generacja ABI `0`.
+Aktualna wersja kontraktu: `0.8.0`, generacja ABI `0`.
 
 ## Własność pamięci
 
@@ -201,3 +201,28 @@ Plik zapisu zawiera wyłącznie dynamiczny stan przekazany przez wywołującego,
 `save_read_file` waliduje magic, rozmiary, niezerową wersję i CRC przed zwróceniem payloadu w arenie. Uszkodzenie, obcięcie, nieobsługiwana nowsza wersja i brak migracji zwracają `ENGINE_STATUS_VALIDATION_ERROR`. Każda migracja konwertuje dokładnie jedną wersję do następnej przez `SaveMigrationStep`; zgodność wsteczna wymaga jawnego, przetestowanego kroku dla każdej obsługiwanej starej wersji. Nowe zapisy powinny używać bieżącej wersji schematu gry.
 
 Uruchom `./build/engine_assets_save_headless`, aby sprawdzić współdzielenie, stare uchwyty, zwolnienie sceny, wymuszony hot-reload, round-trip dynamicznego stanu bez zmiany mapy, uszkodzone CRC, nieobsługiwane wersje i migrację v1 do v2.
+
+
+## Rendering i interpolacja
+
+`RenderQueue` korzysta z pamięci Frame Arena przekazanej przez wywołującego. `render_queue_push` nadaje monotonicznie rosnący numer sekwencji, a `render_queue_finish` wykonuje stabilne sortowanie przez wstawianie według Z, uchwytu tekstury, a następnie sekwencji. Sortowanie grupuje sąsiadujące sprite’y w batche tekstury/Z bez niedeterministycznej zmiany kolejności treści w tej samej warstwie. `RenderSprite.source` wybiera region atlasu/kafla; zerowa szerokość i wysokość oznaczają pełną teksturę.
+
+`render_interpolate` ogranicza alpha do zakresu 0–1 i zwraca wartość interpolowaną bez modyfikowania pozycji symulacji. `render_measure` odrzuca sprite’y poza widokiem AABB i raportuje liczbę widocznych, odrzuconych oraz grupy draw-call. Opcjonalne tablice offsetów i liczników opisują widoczne zakresy batchy. Rendering nie zapisuje stanu ECS, fizyki ani logiki gry.
+
+## Kamera
+
+`Camera2D` obsługuje wykładnicze wygładzanie, deadzone celu, ograniczanie mapy zależne od zoomu, deterministyczny screen-shake xorshift i współczynniki parallaksy. Mapy mniejsze niż viewport są centrowane. `camera_render_position` dodaje shake wyłącznie do pozycji prezentacji; współrzędne symulacji pozostają niezmienione. `camera_screen_to_world` uwzględnia środek viewportu, zoom i shake.
+
+## Audio PCM
+
+`AudioMixer` posiada tablicę głosów o stałej pojemności w arenie wywołującego. Głosy odwołują się do aktywnych uchwytów `ASSET_TYPE_AUDIO` i przeplatanych próbek signed 16-bit PCM należących do wywołującego. PCM musi pozostać ważny podczas odtwarzania. `audio_mix` obsługuje wejście i wyjście mono/stereo, powiela mono do stereo, uśrednia stereo do mono, stosuje głośność master/grupy, zapętla lub kończy głosy oraz saturuje sumę do `int16_t`. Unieważnione zasoby wyciszają i zatrzymują swoje głosy.
+
+Grupy to `MUSIC`, `SFX` i `UI`. Głośność jest ograniczana do 0–1. `audio_stop_group` zatrzymuje jedną grupę; podczas zmiany sceny należy wywołać `audio_stop_scene` przed `asset_release_scene`. Miksowanie nie modyfikuje stanu logiki gry.
+
+## Opcjonalna platforma Raylib 5.5
+
+Konfiguracja z `-DENGINE_WITH_RAYLIB=ON` buduje `engine_raylib`. Domyślny build i wszystkie testy headless nie wymagają urządzenia graficznego ani audio. `RaylibPlatform` jest nieprzezroczysty i nie ujawnia żadnego typu Raylib w publicznym API. Przydziel go w pamięci trwałej z użyciem `raylib_platform_size`, zainicjalizuj areną i aktywnym `AssetRegistry`, a przed zwolnieniem pamięci zamknij przez `raylib_platform_shutdown`.
+
+Adapter wczytuje tekstury, dźwięki i muzykę z bieżących bajtów rejestru, używając rozszerzenia ścieżki zasobu. `raylib_platform_draw` przekazuje zakończoną kolejkę w trybie kamery 2D Raylib, stosując ten sam culling i grupowanie Z/tekstura co `render_measure`. SFX/UI używają `Sound`, a muzyka strumieniowanego `Music`. Zastosuj głośności miksera przez `raylib_platform_set_volumes`, obsługuj strumienie przez `raylib_platform_update_audio`, a przed zwolnieniem zasobów sceny zatrzymaj odtwarzanie przez `raylib_platform_stop_scene`. Po hot-reload zasobu wywołaj `raylib_platform_unload` i odpowiednią funkcję wczytującą, aby odświeżyć dane GPU/audio. Raylib 5.5 jest dołączony na licencji zlib.
+
+Uruchom `./build/engine_render_audio_headless`, aby sprawdzić kolejność, batching atlasów, culling, interpolację, granice kamery, deadzone, deterministyczny shake, parallaksę, konwersję współrzędnych, kanały PCM, grupy, głośność, pętle, saturację, zatrzymanie sceny i stare uchwyty. CI kompiluje także opcjonalny adapter na MSVC, GCC i Clang.

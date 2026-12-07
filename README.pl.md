@@ -8,9 +8,9 @@ Pełny cel, zakres i plan znajdują się w [CEL_PROJEKTU.md](CEL_PROJEKTU.md).
 
 ## Status projektu
 
-**Etapy 0–6 są ukończone**. Generacyjne uchwyty zasobów, współdzielenie i liczniki referencji, deweloperski hot-reload oraz atomowy Save/Load z wersjami schematu, CRC32 i migracjami przeszły CI na MSVC, GCC i Clang. Etap 7 oczekuje na zgodę użytkownika.
+**Etapy 0–6 są ukończone i zweryfikowane**. Etap 7 jest zaimplementowany i oczekuje na odbiór CI: deterministyczny batching sprite’ów/kafli, sterowanie kamerą, mikser PCM i opcjonalny adapter Raylib 5.5.
 
-Kolejne moduły będą dodawane zgodnie z etapami w planie. Edytor, Raylib i Nuklear nie są jeszcze wymagane do zbudowania rdzenia; cJSON 1.7.19 jest dołączone do repozytorium na potrzeby deterministycznego JSON.
+Raylib i Nuklear nie są wymagane do zbudowania rdzenia. Raylib 5.5 jest dołączony do repozytorium dla opcjonalnego celu platformowego, a cJSON 1.7.19 dla deterministycznego JSON.
 
 ## Dokumentacja
 

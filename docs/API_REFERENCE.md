@@ -2,7 +2,7 @@
 
 **Polski:** [API_REFERENCE.pl.md](API_REFERENCE.pl.md)
 
-Current contract version: `0.4.0`, ABI generation `0`.
+Current contract version: `0.8.0`, ABI generation `0`.
 
 ## Memory ownership
 
@@ -201,3 +201,28 @@ Save files contain only caller-provided dynamic state, never the static map defi
 `save_read_file` validates magic, sizes, nonzero version, and CRC before returning arena-owned payload. Corruption, truncation, unsupported newer versions, and missing migrations return `ENGINE_STATUS_VALIDATION_ERROR`. Each migration converts exactly one version to the next through `SaveMigrationStep`; backward compatibility therefore requires an explicit, tested step for every supported old version. Current new saves should use the current game schema version.
 
 Run `./build/engine_assets_save_headless` for sharing, stale handles, scene release, forced hot-reload, dynamic-state round-trip without map mutation, CRC corruption, unsupported versions, and v1-to-v2 migration.
+
+
+## Rendering and interpolation
+
+`RenderQueue` uses caller-provided Frame Arena storage. `render_queue_push` assigns a monotonically increasing sequence, and `render_queue_finish` performs stable insertion sorting by Z, texture handle, then sequence. The sort groups adjacent sprites into texture/Z batches without reordering equal-layer content nondeterministically. `RenderSprite.source` selects an atlas/tile region; zero width and height select the full texture.
+
+`render_interpolate` clamps alpha to 0–1 and returns an interpolated value without modifying either simulation position. `render_measure` culls sprites against an AABB view and reports visible/culled counts and draw-call groups. Optional batch offset/count arrays describe the visible spans. Rendering never writes ECS, physics, or gameplay state.
+
+## Camera
+
+`Camera2D` supports exponential smoothing, a target deadzone, zoom-aware map clamping, deterministic xorshift screen shake, and parallax factors. Maps smaller than the viewport are centered. `camera_render_position` adds shake only to the presentation position; simulation coordinates are unchanged. `camera_screen_to_world` includes viewport centering, zoom, and shake.
+
+## PCM audio
+
+`AudioMixer` owns a fixed voice array in a caller-provided arena. Voices reference live `ASSET_TYPE_AUDIO` handles and caller-owned interleaved signed 16-bit PCM. The PCM must remain valid while playing. `audio_mix` supports mono/stereo input and output, duplicates mono to stereo, averages stereo to mono, applies master/group volumes, loops or finishes voices, and saturates mixed samples to `int16_t`. Invalidated assets silence and stop their voices.
+
+Groups are `MUSIC`, `SFX`, and `UI`. Volumes are clamped to 0–1. `audio_stop_group` stops one group; call `audio_stop_scene` before `asset_release_scene` during scene transitions. Mixing does not modify gameplay state.
+
+## Optional Raylib 5.5 platform
+
+Configure with `-DENGINE_WITH_RAYLIB=ON` to build `engine_raylib`. The default build and all headless tests require no graphics/audio device. `RaylibPlatform` is opaque and contains no Raylib type in the public API. Allocate it from persistent storage using `raylib_platform_size`, initialize it with an arena and live `AssetRegistry`, and shut it down before releasing that storage.
+
+The adapter loads textures, sounds, and music from current registry bytes using each asset path's extension. `raylib_platform_draw` submits a finalized queue inside Raylib 2D camera mode, using the same culling and Z/texture grouping as `render_measure`. SFX/UI use `Sound`; music uses streamed `Music`. Apply mixer volumes with `raylib_platform_set_volumes`, pump music with `raylib_platform_update_audio`, and stop playback with `raylib_platform_stop_scene` before scene asset release. After an asset hot-reload, call `raylib_platform_unload` and the appropriate load function to refresh GPU/audio data. Raylib 5.5 is vendored under its zlib license.
+
+Run `./build/engine_render_audio_headless` for ordering, atlas batching, culling, interpolation, camera bounds, deadzone, deterministic shake, parallax, coordinate conversion, PCM channels, groups, volume, looping, saturation, scene stop, and stale-handle tests. CI also compiles the optional adapter on MSVC, GCC, and Clang.

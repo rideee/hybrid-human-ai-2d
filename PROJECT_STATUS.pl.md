@@ -3,9 +3,9 @@
 **English:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
 
 Ostatnia aktualizacja: **2026-12-07**  
-Bieżący etap: **Etap 6 z 13 — Zasoby, hot-reload i Save/Load**
+Bieżący etap: **Etap 7 z 13 — Rendering, kamera i audio**
 
-Stan ogólny: **Etap 6 ukończony i zweryfikowany na MSVC, GCC i Clang; Etap 7 oczekuje na zgodę użytkownika**
+Stan ogólny: **Etap 7 zaimplementowany; kompilacja i testy oczekują na weryfikację GitHub Actions**
 
 Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każdym ukończonym zadaniu, blokadzie, decyzji wpływającej na realizację i zmianie etapu. Polska i angielska wersja muszą być równoważne.
 
@@ -54,20 +54,25 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Dodano testy round-trip, uszkodzeń, starych uchwytów, migracji i hot-reload oraz dwujęzyczną dokumentację.
 - [x] GitHub Actions `47920999329` przeszło dla commita `b4998ea` na Windows/MSVC, Linux/GCC i macOS/Clang, w tym wszystkie testy zasobów i Save/Load.
 - [x] Poprawiono przenośne wyrównanie i zgodność ostrzeżeń CRT z MSVC podczas weryfikacji CI.
+- [x] Zaimplementowano stabilny batching sprite’ów i kafli atlasu według Z/tekstury, interpolację, culling i pomiar draw calls.
+- [x] Zaimplementowano wygładzanie, deadzone, clamp, deterministyczny shake, parallaksę i konwersję screen-to-world kamery.
+- [x] Zaimplementowano głosy PCM o stałej pojemności, grupy MUSIC/SFX/UI, głośność, miksowanie mono/stereo, pętle, saturację i zatrzymywanie sceny.
+- [x] Dołączono Raylib 5.5 i nieprzezroczysty opcjonalny adapter platformy dla tekstur, dźwięków i strumieniowanej muzyki z rejestru zasobów.
+- [x] Dodano testy render/audio headless i kompilację opcjonalnego adaptera w CI; wyniki nie są jeszcze zweryfikowane.
 
 ## Niewykonane
 
 - [ ] Lokalne buildy pozostają niedostępne, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`; nie blokuje to zaakceptowanego zdalnego wyniku CI.
-- [ ] Etapy 7–12 nie zostały rozpoczęte.
-- [ ] Rendering, audio, edytor i produkcyjny pipeline zasobów nie są jeszcze zaimplementowane.
+- [ ] Etap 7 nie przeszedł CI i nie został odebrany; etapy 8–12 nie zostały rozpoczęte.
+- [ ] Edytor i produkcyjny pipeline zasobów nie są jeszcze zaimplementowane.
 
 ## Bieżące blokady
 
-Nie pozostały blokady odbioru etapu. Lokalny kompilator C nadal jest niedostępny, dlatego kompilacja i testy są weryfikowane przez GitHub Actions.
+Lokalny kompilator C nadal jest niedostępny. Odbiór Etapu 7 oczekuje na sukces GitHub Actions na MSVC, GCC i Clang, w tym kompilację adaptera Raylib.
 
 ## Następna proponowana czynność
 
-Zapytać o zgodę na Etap 7 — rendering, kamera i audio; nie rozpoczynać go automatycznie.
+Opublikować Etap 7, uruchomić CI, poprawić błędy i zapisać odbiór dopiero po sukcesie wszystkich trzech zadań.
 
 ## Rejestr etapów
 
@@ -80,7 +85,7 @@ Zapytać o zgodę na Etap 7 — rendering, kamera i audio; nie rozpoczynać go a
 | 4 | Zdarzenia, flagi świata, wejście i animacje | Ukończony; CI `47906005695` zaliczone na MSVC, GCC i Clang |
 | 5 | Tilemapy, chunki, kolizje i nawigacja | Ukończony; CI `47913863143` zaliczone na MSVC, GCC i Clang |
 | 6 | Zasoby, hot-reload i Save/Load | Ukończony; CI `47920999329` zaliczone na MSVC, GCC i Clang |
-| 7 | Rendering, kamera i audio | Nierozpoczęty; wymaga zgody użytkownika |
+| 7 | Rendering, kamera i audio | Zaimplementowany; oczekuje na weryfikację CI |
 | 8 | Fundament edytora i Command Bus | Nierozpoczęty; wymaga zgody użytkownika |
 | 9 | Edytor map i dynamiczny Inspektor | Nierozpoczęty; wymaga zgody użytkownika |
 | 10 | On-Demand Tooling i narzędzie wzorcowe | Nierozpoczęty; wymaga zgody użytkownika |

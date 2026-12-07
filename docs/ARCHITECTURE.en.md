@@ -9,11 +9,12 @@ The engine is divided into an independent simulation core, a data and asset laye
 ## Build Targets
 
 ```text
-engine_core (static C11)
-└── engine_headless
+engine_core (static C11) ─┬── engine_headless
+                          └── engine_raylib (optional Raylib 5.5 adapter)
 
 In subsequent stages:
 engine_core ─┬── engine_headless
+             ├── engine_raylib
              ├── engine_editor (Raylib + Nuklear, DEVELOPER=1)
              └── engine_game (Release, without editor or hot-reload)
 ```
@@ -34,7 +35,8 @@ engine_core ─┬── engine_headless
 | tilemap | layers, chunks, autotiling | GUI |
 | physics | broadphase, AABB, slopes, raycast | renderer |
 | save | dynamic state, versions, CRC32 | editor |
-| render/audio | Raylib integration and presentation | game logic |
+| render/audio | Deterministic queues, camera, and PCM presentation | game logic and Raylib |
+| platform | Raylib texture/audio loading and device submission | simulation internals |
 | editor | GUI, Command Bus, Undo/Redo, EditorTool | Release build |
 
 ## Memory

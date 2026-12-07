@@ -3,9 +3,9 @@
 **Polski:** [PROJECT_STATUS.pl.md](PROJECT_STATUS.pl.md)
 
 Last updated: **2026-12-07**  
-Current stage: **Stage 6 of 13 — Assets, hot-reload, and Save/Load**
+Current stage: **Stage 7 of 13 — Rendering, camera, and audio**
 
-Overall state: **Stage 6 completed and verified on MSVC, GCC, and Clang; Stage 7 awaits user approval**
+Overall state: **Stage 7 implemented; compilation and tests await GitHub Actions verification**
 
 This file is the repository's persistent project memory. Update it with every completed task, blocker, decision affecting delivery, and stage transition. Keep the Polish version equivalent.
 
@@ -54,20 +54,25 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Added asset/save round-trip, corruption, stale-handle, migration, and hot-reload tests with bilingual documentation.
 - [x] GitHub Actions run `47920999329` passed for commit `b4998ea` on Windows/MSVC, Linux/GCC, and macOS/Clang, including all asset and Save/Load tests.
 - [x] Fixed portable alignment and MSVC CRT warning compatibility during CI verification.
+- [x] Implemented stable Z/texture sprite and atlas-tile batching, interpolation, culling, and draw-call measurement.
+- [x] Implemented smoothing, deadzone, clamp, deterministic shake, parallax, and screen-to-world camera conversion.
+- [x] Implemented fixed-capacity PCM voices, MUSIC/SFX/UI groups, volume, mono/stereo mixing, looping, saturation, and scene stopping.
+- [x] Vendored Raylib 5.5 and added an opaque optional platform adapter for registry-backed textures, sounds, and streamed music.
+- [x] Added render/audio headless tests and enabled optional adapter compilation in CI; results are not yet verified.
 
 ## Not completed
 
 - [ ] Local builds remain unavailable because no C compiler or `nmake` is installed on the development machine; this does not block the accepted remote CI result.
-- [ ] Stages 7–12 have not started.
-- [ ] Rendering, audio, editor, and production asset pipeline are not implemented yet.
+- [ ] Stage 7 has not passed CI and has not been accepted; stages 8–12 have not started.
+- [ ] Editor and production asset pipeline are not implemented yet.
 
 ## Current blockers
 
-No stage-acceptance blockers remain. A local C compiler remains unavailable, so compilation and tests are verified through GitHub Actions.
+A local C compiler remains unavailable. Stage 7 acceptance is pending a successful GitHub Actions run on MSVC, GCC, and Clang, including compilation of the Raylib adapter.
 
 ## Next proposed action
 
-Ask for approval before Stage 7 — rendering, camera, and audio; do not start it automatically.
+Publish Stage 7, dispatch CI, correct any failures, and record acceptance only after all three jobs pass.
 
 ## Stage register
 
@@ -80,7 +85,7 @@ Ask for approval before Stage 7 — rendering, camera, and audio; do not start i
 | 4 | Events, world flags, input, and animation | Completed; CI run `47906005695` passed on MSVC, GCC, and Clang |
 | 5 | Tilemaps, chunks, collision, and navigation | Completed; CI run `47913863143` passed on MSVC, GCC, and Clang |
 | 6 | Assets, hot-reload, and Save/Load | Completed; CI run `47920999329` passed on MSVC, GCC, and Clang |
-| 7 | Rendering, camera, and audio | Not started; requires user approval |
+| 7 | Rendering, camera, and audio | Implemented; CI verification pending |
 | 8 | Editor foundation and Command Bus | Not started; requires user approval |
 | 9 | Map editor and dynamic Inspector | Not started; requires user approval |
 | 10 | On-Demand Tooling and reference tool | Not started; requires user approval |

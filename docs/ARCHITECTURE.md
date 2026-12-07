@@ -9,11 +9,12 @@ Silnik jest podzielony na niezależny rdzeń symulacji, warstwę danych i zasob�
 ## Cele builda
 
 ```text
-engine_core (static C11)
-└── engine_headless
+engine_core (static C11) ─┬── engine_headless
+                          └── engine_raylib (opcjonalny adapter Raylib 5.5)
 
 W kolejnych etapach:
 engine_core ─┬── engine_headless
+             ├── engine_raylib
              ├── engine_editor (Raylib + Nuklear, DEVELOPER=1)
              └── engine_game (Release, bez edytora i hot-reloadu)
 ```
@@ -34,7 +35,8 @@ engine_core ─┬── engine_headless
 | tilemap | warstwy, chunki, autotiling | GUI |
 | physics | broadphase, AABB, zbocza, raycast | renderera |
 | save | dynamiczny stan, wersje, CRC32 | edytora |
-| render/audio | integracja Raylib i prezentacja | logiki gry |
+| render/audio | deterministyczne kolejki, kamera i prezentacja PCM | logiki gry i Raylib |
+| platform | wczytywanie tekstur/audio Raylib i obsługa urządzeń | wewnętrznych struktur symulacji |
 | editor | GUI, Command Bus, Undo/Redo, EditorTool | builda Release |
 
 ## Pamięć
