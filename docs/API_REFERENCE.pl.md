@@ -161,3 +161,26 @@ Coyote Time również działa na tickach. Wywołanie `input_update_coyote` z nie
 `animation_update` przesuwa animację o jeden tick i publikuje `ENGINE_EVENT_ON_ANIM_FRAME` dokładnie raz przy wejściu w oznaczoną klatkę. ONCE zatrzymuje się na ostatniej klatce i ustawia `finished`; LOOP zawija odtwarzanie; PING_PONG odwraca kierunek na końcach bez duplikowania skrajnej klatki. Przy oznaczonych klatkach wywołujący musi dostarczyć poprawną kolejkę zdarzeń.
 
 Uruchom `./build/engine_gameplay_headless`, aby sprawdzić FIFO i pojemność, wszystkie pozycje 256 flag, granice bufora i Coyote Time, determinizm replay klawiatury/gamepada, przejścia stanów, LOOP, zakończenie ONCE, kolejność PING_PONG i unikalność zdarzeń animacji.
+
+
+## Tilemapy, chunki i autotiling
+
+`Tilemap` przechowuje warstwy Ground, Props, Collision/Navigation, Triggers i Overhead w tablicach wierszowych należących do areny. Bazowy chunk ma 32×32; `tilemap_init` przyjmuje inny rozmiar od 1 do 256. Dostęp poza mapą zwraca `NULL`. `tilemap_set` oznacza jako brudne chunk zawierający kafel i jego sąsiadów, aby krawędzie autotilingu były poprawne.
+
+`tilemap_process_visible_chunks` przetwarza tylko brudne chunki przecinające wymagany prostokąt kafli i zwraca ich liczbę. Ground i Props otrzymują maskę czterech sąsiadów w bitach 0–3 (północ/wschód/południe/zachód) oraz przekątne w bitach 4–7 dla autotilingu ośmiu sąsiadów.
+
+Flagi kafli to `SOLID`, `ONE_WAY`, `SLOPE_LEFT`, `SLOPE_RIGHT`, `BLOCKS_SIGHT`, `WATER` i `HAZARD`. `tilemap_load_json` waliduje szerokość, wysokość, rozmiar chunka, dokładnie `width*height` liczbowych kafli kolizji, start i wyjście. ID 0–7 oznaczają pusty, solid, one-way, slope lewy/prawy, blokadę widzenia, wodę i hazard. Funkcja odrzuca błędne dane i nieosiągalne wyjście.
+
+## Spatial hash i kolizje
+
+`SpatialHash` korzysta z pól i węzłów o stałej pojemności w arenie. Wstawienie dodaje AABB encji do każdej przeciętej komórki jednostkowej. Zapytania zwracają unikalne encje w kolejności wstawiania i nie przekraczają pojemności wywołującego. Po ruchu należy wyczyścić siatkę i ponownie wstawić encje.
+
+`aabb_mtv` zwraca normalną i głębokość minimalnego przesunięcia dla przecinających się prostokątów. `physics_move_aabb` rozwiązuje najpierw oś X, potem Y względem kafli Collision/Navigation. Kafle one-way kolidują tylko podczas ruchu w dół znad platformy. Slope prawy wznosi się w prawo, lewy w lewo; powierzchnia chodzenia ma 45 stopni. Wynik zgłasza kontakt osi, uziemienie, one-way i slope.
+
+`physics_raycast` wykonuje deterministyczne przechodzenie siatki od origin wzdłuż direction dla wybranej maski kafli. Kierunek jest normalizowany wewnętrznie. Trafienie zawiera współrzędne kafla, pozycję, normalną powierzchni i dystans.
+
+## Nawigacja
+
+`navigation_find_path` stosuje czterokierunkowe A* na niesolidnych kafelach Collision/Navigation. Kolejność sąsiadów to góra, lewo, prawo, dół; przy równym wyniku wybierany jest niższy liniowy indeks kafla. Ścieżka zawiera start i cel oraz korzysta ze scratch wywołującego. `navigation_validate_checkpoints` sprawdza każdy kolejny odcinek i zwija arenę scratch między odcinkami. Brak ścieżki zwraca `ENGINE_STATUS_VALIDATION_ERROR`.
+
+Uruchom `./build/engine_tilemap_physics_headless`, aby sprawdzić narożniki, granice chunków, autotiling, MTV, deduplikację spatial, platformy one-way, slopes, raycast, granice mapy, deterministyczne A*, osiągalność checkpointów, błędny JSON i nieosiągalne wyjście.

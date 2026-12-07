@@ -8,7 +8,7 @@ The complete goal, scope, and delivery plan are available in [PROJECT_GOAL.md](P
 
 ## Project status
 
-**Stages 0–4 are complete**. Deterministic event queues, 256 world flags, keyboard/gamepad action mapping, input buffering, Coyote Time, input replay, and tick-based animation states passed CI on MSVC, GCC, and Clang. Stage 5 awaits user approval.
+**Stages 0–4 are complete**. Stage 5 adds layered chunked tilemaps, autotiling, spatial hashing, AABB/MTV, one-way platforms, 45-degree slopes, raycasts, deterministic A*, and map validation. Stage 5 awaits CI verification.
 
 Further modules will be added according to the stages in the plan. The editor, Raylib, and Nuklear are not yet required to build the core; cJSON 1.7.19 is vendored for deterministic JSON.
 

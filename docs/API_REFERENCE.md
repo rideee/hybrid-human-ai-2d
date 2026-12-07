@@ -161,3 +161,26 @@ An `AnimationClip` references sprite-sheet frames with nonzero durations measure
 `animation_update` advances one tick and publishes `ENGINE_EVENT_ON_ANIM_FRAME` exactly once when entering a marked frame. ONCE stops on its last frame and sets `finished`; LOOP wraps; PING_PONG reverses at endpoints without duplicating an endpoint. Callers must provide a valid event queue when marked frames are used.
 
 Run `./build/engine_gameplay_headless` for FIFO/capacity, all 256 flag positions, input-buffer and Coyote boundaries, keyboard/gamepad replay determinism, state transitions, LOOP, ONCE completion, PING_PONG order, and animation-event uniqueness.
+
+
+## Tilemaps, chunks, and autotiling
+
+`Tilemap` stores Ground, Props, Collision/Navigation, Triggers, and Overhead layers in arena-owned, row-major arrays. The default chunk baseline is 32×32; `tilemap_init` accepts another size from 1 through 256. Out-of-bounds access returns `NULL`. `tilemap_set` dirties the containing and neighboring chunks so edges autotile correctly.
+
+`tilemap_process_visible_chunks` processes only dirty chunks intersecting a required tile rectangle and returns their count. Ground and Props receive four-neighbor masks in bits 0–3 (north/east/south/west) and diagonal bits 4–7 for eight-neighbor autotiling.
+
+Tile flags are `SOLID`, `ONE_WAY`, `SLOPE_LEFT`, `SLOPE_RIGHT`, `BLOCKS_SIGHT`, `WATER`, and `HAZARD`. `tilemap_load_json` validates width, height, chunk size, exactly `width*height` numeric collision tiles, start, and exit. IDs 0–7 represent empty, solid, one-way, left/right slope, sight blocker, water, and hazard. It rejects malformed data and an unreachable exit.
+
+## Spatial hash and collision
+
+`SpatialHash` uses fixed arena-owned bucket and node storage. Insertion adds an entity's AABB to every overlapped unit cell. Queries return unique entities in insertion order and never exceed caller capacity. Clear and reinsert after movement.
+
+`aabb_mtv` returns the minimum translation normal and depth for overlapping boxes. `physics_move_aabb` resolves X then Y against Collision/Navigation tiles. One-way tiles collide only while moving down from above. Right slopes rise toward the right, left slopes toward the left; their walking surface is 45 degrees. The result reports axis contacts, grounding, one-way contact, and slope contact.
+
+`physics_raycast` performs deterministic grid traversal from an origin along a direction for a caller-selected tile mask. Direction is normalized internally. The hit contains tile coordinates, position, surface normal, and distance.
+
+## Navigation
+
+`navigation_find_path` uses four-way A* on non-solid Collision/Navigation cells. Neighbor order is up, left, right, down; equal scores select the lowest linear tile index. Paths include both start and goal and use caller-provided scratch storage. `navigation_validate_checkpoints` verifies each consecutive segment and rewinds scratch between segments. Missing paths return `ENGINE_STATUS_VALIDATION_ERROR`.
+
+Run `./build/engine_tilemap_physics_headless` for corners, chunk boundaries, autotiling, MTV, spatial deduplication, one-way platforms, slopes, raycasts, map bounds, deterministic A*, checkpoint reachability, malformed JSON, and unreachable exits.

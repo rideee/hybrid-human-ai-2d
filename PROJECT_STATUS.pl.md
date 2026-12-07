@@ -3,9 +3,9 @@
 **English:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
 
 Ostatnia aktualizacja: **2026-12-07**  
-Bieżący etap: **Etap 4 z 13 — Zdarzenia, flagi świata, wejście i animacje**
+Bieżący etap: **Etap 5 z 13 — Tilemapy, chunki, kolizje i nawigacja**
 
-Stan ogólny: **Etap 4 ukończony i zweryfikowany na MSVC, GCC i Clang; Etap 5 oczekuje na zgodę użytkownika**
+Stan ogólny: **Etap 5 zaimplementowany z testami headless; oczekiwanie na weryfikację CI na trzech kompilatorach**
 
 Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każdym ukończonym zadaniu, blokadzie, decyzji wpływającej na realizację i zmianie etapu. Polska i angielska wersja muszą być równoważne.
 
@@ -42,20 +42,25 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Dodano testy determinizmu i granic gameplay oraz dwujęzyczną dokumentację API.
 - [x] GitHub Actions `47906005695` przeszło dla commita `5473a3c` na Windows/MSVC, Linux/GCC i macOS/Clang, w tym wszystkie testy gameplay.
 - [x] Usunięto problemy ze zgodnością typów i izolacją testów wykryte przez wcześniejsze CI Etapu 4.
+- [x] Zaimplementowano pięciowarstwowe tilemapy z chunkami, autotiling 4/8 sąsiadów, maski i ścisłe wczytywanie map JSON.
+- [x] Zaimplementowano Spatial Hash Grid, AABB/MTV, ruch po one-way i slopes 45° oraz raycasty kafli.
+- [x] Zaimplementowano deterministyczne czterokierunkowe A*, walidację checkpointów/wyjścia i dwujęzyczną dokumentację API.
+- [x] Dodano testy headless tilemap, fizyki, nawigacji, błędnego JSON i nieosiągalnego wyjścia.
 
 ## Niewykonane
 
 - [ ] Lokalne buildy pozostają niedostępne, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`; nie blokuje to zaakceptowanego zdalnego wyniku CI.
-- [ ] Etapy 5–12 nie zostały rozpoczęte.
-- [ ] Tilemapy, fizyka, rendering, audio, edytor i produkcyjny pipeline zasobów nie są jeszcze zaimplementowane.
+- [ ] Etap 5 wymaga zaliczonego CI na trzech kompilatorach przed odbiorem.
+- [ ] Etapy 6–12 nie zostały rozpoczęte.
+- [ ] Zasoby, Save/Load, rendering, audio, edytor i produkcyjny pipeline zasobów nie są jeszcze zaimplementowane.
 
 ## Bieżące blokady
 
-Nie pozostały blokady odbioru etapu. Lokalny kompilator C nadal jest niedostępny, dlatego kompilacja i testy są weryfikowane przez GitHub Actions.
+Odbiór Etapu 5 oczekuje na zdalne CI. Lokalny kompilator C nadal jest niedostępny, dlatego kompilacja i testy są weryfikowane przez GitHub Actions.
 
 ## Następna proponowana czynność
 
-Zapytać o zgodę na Etap 5 — tilemapy, chunki, kolizje i nawigacja; nie rozpoczynać go automatycznie.
+Opublikować Etap 5, potwierdzić buildy i testy MSVC/GCC/Clang, a następnie zapisać wynik. Przed Etapem 6 zapytać o zgodę; nie rozpoczynać go automatycznie.
 
 ## Rejestr etapów
 
@@ -66,7 +71,7 @@ Zapytać o zgodę na Etap 5 — tilemapy, chunki, kolizje i nawigacja; nie rozpo
 | 2 | Diagnostyka, logi i profilowanie | Ukończony; CI zaliczone na MSVC, GCC i Clang |
 | 3 | ECS, refleksja i deterministyczny JSON | Ukończony; CI `47901108933` zaliczone na MSVC, GCC i Clang |
 | 4 | Zdarzenia, flagi świata, wejście i animacje | Ukończony; CI `47906005695` zaliczone na MSVC, GCC i Clang |
-| 5 | Tilemapy, chunki, kolizje i nawigacja | Nierozpoczęty; wymaga zgody użytkownika |
+| 5 | Tilemapy, chunki, kolizje i nawigacja | Zaimplementowany; oczekuje na CI |
 | 6 | Zasoby, hot-reload i Save/Load | Nierozpoczęty; wymaga zgody użytkownika |
 | 7 | Rendering, kamera i audio | Nierozpoczęty; wymaga zgody użytkownika |
 | 8 | Fundament edytora i Command Bus | Nierozpoczęty; wymaga zgody użytkownika |

@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 
 project(
     HybridHumanAI2D
-    VERSION 0.5.0
+    VERSION 0.6.0
     DESCRIPTION "Modular C11 2D game engine with LLM-first tooling"
     LANGUAGES C
 )
@@ -29,8 +29,14 @@ add_library(engine_core STATIC
     src/ecs/ecs.c
     src/input/input.c
     src/animation/animation.c
+    src/tilemap/tilemap.c
+    src/physics/physics.c
+    src/navigation/navigation.c
 )
 target_link_libraries(engine_core PUBLIC cjson)
+if(UNIX)
+    target_link_libraries(engine_core PUBLIC m)
+endif()
 
 add_library(HybridHumanAI2D::engine_core ALIAS engine_core)
 
@@ -96,11 +102,18 @@ if(ENGINE_BUILD_TESTS)
     target_link_libraries(engine_gameplay_headless PRIVATE HybridHumanAI2D::engine_core)
     engine_enable_warnings(engine_gameplay_headless)
 
+    add_executable(engine_tilemap_physics_headless
+        tools_cli/test_tilemap_physics_headless.c
+    )
+    target_link_libraries(engine_tilemap_physics_headless PRIVATE HybridHumanAI2D::engine_core)
+    engine_enable_warnings(engine_tilemap_physics_headless)
+
     add_test(NAME headless_self_test COMMAND engine_headless --self-test)
     add_test(NAME memory_headless COMMAND engine_memory_headless)
     add_test(NAME diagnostics_headless COMMAND engine_diagnostics_headless)
     add_test(NAME ecs_json_headless COMMAND engine_ecs_json_headless)
     add_test(NAME gameplay_headless COMMAND engine_gameplay_headless)
+    add_test(NAME tilemap_physics_headless COMMAND engine_tilemap_physics_headless)
     add_test(NAME headless_version COMMAND engine_headless --version)
     set_tests_properties(headless_version PROPERTIES
         PASS_REGULAR_EXPRESSION "engine_headless ${PROJECT_VERSION}"

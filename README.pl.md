@@ -8,7 +8,7 @@ Pełny cel, zakres i plan znajdują się w [CEL_PROJEKTU.md](CEL_PROJEKTU.md).
 
 ## Status projektu
 
-**Etapy 0–4 są ukończone**. Deterministyczne kolejki zdarzeń, 256 flag świata, mapowanie akcji klawiatury/gamepada, buforowanie wejścia, Coyote Time, replay i animacje stanowe oparte na tickach przeszły CI na MSVC, GCC i Clang. Etap 5 oczekuje na zgodę użytkownika.
+**Etapy 0–4 są ukończone**. Etap 5 dodaje warstwowe tilemapy z chunkami, autotiling, spatial hashing, AABB/MTV, platformy one-way, slopes 45°, raycasty, deterministyczne A* i walidację map. Etap 5 oczekuje na weryfikację CI.
 
 Kolejne moduły będą dodawane zgodnie z etapami w planie. Edytor, Raylib i Nuklear nie są jeszcze wymagane do zbudowania rdzenia; cJSON 1.7.19 jest dołączone do repozytorium na potrzeby deterministycznego JSON.
 
