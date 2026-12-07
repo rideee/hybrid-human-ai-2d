@@ -63,6 +63,7 @@ Po pomyślnej weryfikacji Etapu 0 i wyraźnej zgodzie użytkownika rozpocząć *
 |---|---|---|
 | 2026-12-07 | `8672302` | Fundament Etapu 0, kontrakt rdzenia, CLI headless, konfiguracja testów i CI |
 | 2026-12-07 | `f445876` | Publiczne repozytorium, GPL-3.0-or-later i dwujęzyczna dokumentacja |
+| 2026-12-07 | `1279f0b` | Trwała dwujęzyczna pamięć projektu i protokół zatwierdzania etapów |
 
 ## Procedura aktualizacji
 

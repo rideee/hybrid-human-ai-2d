@@ -63,6 +63,7 @@ After successful Stage 0 verification and explicit user approval, begin **Stage 
 |---|---|---|
 | 2026-12-07 | `8672302` | Stage 0 foundation, core contract, headless CLI, tests configuration, and CI |
 | 2026-12-07 | `f445876` | Public repository, GPL-3.0-or-later, and bilingual documentation |
+| 2026-12-07 | `1279f0b` | Persistent bilingual project memory and stage-approval protocol |
 
 ## Update protocol
 
