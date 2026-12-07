@@ -8,7 +8,7 @@ The complete goal, scope, and delivery plan are available in [PROJECT_GOAL.md](P
 
 ## Project status
 
-The project is in **Stage 0 — project contracts, scaffolding, and quality baseline**. The current sources contain the `engine_core` library, a version contract, and the `engine_headless` validation executable.
+The project is in **Stage 1 — core, memory arenas, and deterministic loop**. The current sources contain arena allocators, a fixed-timestep `EngineContext`, the `engine_core` library, and headless validation executables. Stage 0 passed CI on MSVC, GCC, and Clang.
 
 Further modules will be added according to the stages in the plan. The editor, Raylib, Nuklear, and cJSON are not yet required to build the core.
 
@@ -20,6 +20,7 @@ Further modules will be added according to the stages in the plan. The editor, R
 | [Project goal](PROJECT_GOAL.md) | [Cel projektu](CEL_PROJEKTU.md) | Vision, architecture rules, stages, and acceptance criteria |
 | [Agent guidelines](docs/AGENTS.en.md) | [Zasady agentów](docs/AGENTS.md) | Engineering and LLM workflow rules |
 | [Architecture](docs/ARCHITECTURE.en.md) | [Architektura](docs/ARCHITECTURE.md) | Module boundaries, build targets, and determinism |
+| [API reference](docs/API_REFERENCE.md) | [Dokumentacja API](docs/API_REFERENCE.pl.md) | Arena ownership, core contracts, and status values |
 | [ADR 0001](docs/adr/0001-technology-foundation.md) | [ADR 0001](docs/adr/0001-fundament-technologiczny.md) | Technology foundation decision |
 
 ## Requirements

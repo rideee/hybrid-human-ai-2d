@@ -3,8 +3,9 @@
 **English:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
 
 Ostatnia aktualizacja: **2026-12-07**  
-Bieżący etap: **Etap 0 z 13 — kontrakt projektu, szkielet i linia bazowa jakości**  
-Stan ogólny: **Etap 0 ukończony i zweryfikowany przez CI; oczekiwanie na zgodę użytkownika na Etap 1**
+Bieżący etap: **Etap 1 z 13 — rdzeń, areny pamięci i deterministyczna pętla**
+
+Stan ogólny: **Etap 1 zaimplementowany; oczekiwanie na weryfikację CI na trzech kompilatorach**
 
 Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każdym ukończonym zadaniu, blokadzie, decyzji wpływającej na realizację i zmianie etapu. Polska i angielska wersja muszą być równoważne.
 
@@ -22,27 +23,31 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Zdefiniowano zasady kontrolowanej pracy równoległej i obowiązkowej zgody użytkownika przed każdym nowym etapem.
 - [x] Opublikowano wszystkie bieżące zmiany do `origin/main`.
 - [x] GitHub Actions `47892618385` zakończyło się sukcesem dla commita `8e75d12`: Windows/MSVC, Linux/GCC i macOS/Clang zbudowały projekt i przeszły CTest.
+- [x] Zaimplementowano areny Persistent, Level i podwójnie buforowaną Scratch z kontrolą wyrównania i pojemności.
+- [x] Zaimplementowano `EngineContext`, ręczne stałe ticki, pracę na wstrzykniętym zegarze, limit czasu klatki, interpolację i zamykanie.
+- [x] Dodano testy headless kontraktów aren, przełączania scratch, 1000 ticków, zegara i deterministycznego odtwarzania.
 
 ## Niewykonane
 
 - [ ] Lokalne buildy pozostają niedostępne, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`; nie blokuje to zaakceptowanego zdalnego wyniku CI.
-- [ ] Etapy 1–12 nie zostały rozpoczęte.
+- [ ] Etap 1 nadal wymaga zaliczonego CI na trzech kompilatorach przed odbiorem.
+- [ ] Etapy 2–12 nie zostały rozpoczęte.
 - [ ] Areny, pętla fixed-timestep, ECS, refleksja, JSON, diagnostyka, moduły gameplay, rendering, audio, edytor i produkcyjny pipeline zasobów nie są jeszcze zaimplementowane.
 
 ## Bieżące blokady
 
-Nie ma pozostałej blokady odbioru Etapu 0. Lokalny kompilator C nadal jest niedostępny dla lokalnych buildów, ale pełna weryfikacja na trzech kompilatorach zakończyła się sukcesem w GitHub Actions.
+Odbiór Etapu 1 oczekuje na zdalne CI. Lokalny kompilator C nadal jest niedostępny, dlatego kompilacja i testy są weryfikowane przez GitHub Actions.
 
 ## Następna proponowana czynność
 
-Zapytać użytkownika: **„Czy zacząć Etap 1 z 13 — rdzeń, areny pamięci i deterministyczna pętla?”** Nie rozpoczynać przed uzyskaniem wyraźnej zgody.
+Opublikować Etap 1, potwierdzić buildy i testy MSVC/GCC/Clang, a następnie zapisać wynik. Przed Etapem 2 zapytać o zgodę; nie rozpoczynać go automatycznie.
 
 ## Rejestr etapów
 
 | Etap | Nazwa | Stan |
 |---|---|---|
 | 0 | Kontrakty, szkielet i linia bazowa jakości | Ukończony; CI zaliczone na MSVC, GCC i Clang |
-| 1 | Rdzeń, areny i deterministyczna pętla | Nierozpoczęty; wymaga zgody użytkownika |
+| 1 | Rdzeń, areny i deterministyczna pętla | Zaimplementowany; oczekuje na CI |
 | 2 | Diagnostyka, logi i profilowanie | Nierozpoczęty; wymaga zgody użytkownika |
 | 3 | ECS, refleksja i deterministyczny JSON | Nierozpoczęty; wymaga zgody użytkownika |
 | 4 | Zdarzenia, flagi świata, wejście i animacje | Nierozpoczęty; wymaga zgody użytkownika |
@@ -63,6 +68,7 @@ Zapytać użytkownika: **„Czy zacząć Etap 1 z 13 — rdzeń, areny pamięci 
 | 2026-12-07 | `f445876` | Publiczne repozytorium, GPL-3.0-or-later i dwujęzyczna dokumentacja |
 | 2026-12-07 | `1279f0b` | Trwała dwujęzyczna pamięć projektu i protokół zatwierdzania etapów |
 | 2026-12-07 | `8e75d12` | Zapis publikacji pamięci; CI `47892618385` zakończone później sukcesem na trzech kompilatorach |
+| 2026-12-07 | `f2da15a` | Odbiór Etapu 0 zapisany po zweryfikowanym CI |
 
 ## Procedura aktualizacji
 

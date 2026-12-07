@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 
 project(
     HybridHumanAI2D
-    VERSION 0.1.0
+    VERSION 0.2.0
     DESCRIPTION "Modular C11 2D game engine with LLM-first tooling"
     LANGUAGES C
 )
@@ -11,6 +11,7 @@ option(ENGINE_BUILD_HEADLESS "Build the headless validation executable" ON)
 option(ENGINE_BUILD_TESTS "Enable automated tests" ON)
 
 add_library(engine_core STATIC
+    src/core/arena.c
     src/core/core.c
 )
 
@@ -54,7 +55,14 @@ if(ENGINE_BUILD_TESTS)
 
     enable_testing()
 
+    add_executable(engine_memory_headless
+        tools_cli/test_memory_headless.c
+    )
+    target_link_libraries(engine_memory_headless PRIVATE HybridHumanAI2D::engine_core)
+    engine_enable_warnings(engine_memory_headless)
+
     add_test(NAME headless_self_test COMMAND engine_headless --self-test)
+    add_test(NAME memory_headless COMMAND engine_memory_headless)
     add_test(NAME headless_version COMMAND engine_headless --version)
     set_tests_properties(headless_version PROPERTIES
         PASS_REGULAR_EXPRESSION "engine_headless ${PROJECT_VERSION}"

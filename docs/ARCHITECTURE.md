@@ -39,7 +39,7 @@ engine_core ─┬── engine_headless
 
 ## Pamięć
 
-Docelowo `EngineContext` będzie posiadał jawne areny Persistent, Level/Scene i Frame/Scratch. Obiekty nie mogą żyć dłużej niż arena, z której pochodzą. Szczegółowy kontrakt zostanie zaimplementowany i udokumentowany w Etapie 1.
+`EngineContext` posiada przez wartość areny Persistent, Level/Scene oraz podwójnie buforowane Frame/Scratch. Każda arena posiada jeden bufor przydzielany wyłącznie podczas inicjalizacji. Obiekty nie mogą żyć dłużej niż ich arena, zainicjalizowanych struktur aren nie wolno kopiować, a każdy stały tick przełącza i resetuje bufory scratch. Szczegółowe kontrakty własności i API znajdują się w `docs/API_REFERENCE.pl.md`.
 
 ## Determinizm
 

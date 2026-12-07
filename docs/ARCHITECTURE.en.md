@@ -39,7 +39,7 @@ engine_core ─┬── engine_headless
 
 ## Memory
 
-Ultimately, `EngineContext` will have explicit Persistent, Level/Scene, and Frame/Scratch arenas. Objects must not outlive the arena from which they originate. The detailed contract will be implemented and documented in Stage 1.
+`EngineContext` owns Persistent, Level/Scene, and double-buffered Frame/Scratch arenas by value. Each arena owns one buffer allocated only during initialization. Objects must not outlive their arena, initialized arena structures must not be copied, and every fixed tick swaps and resets the scratch buffers. Detailed ownership and API contracts are in `docs/API_REFERENCE.md`.
 
 ## Determinism
 

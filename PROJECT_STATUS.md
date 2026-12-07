@@ -3,8 +3,9 @@
 **Polski:** [PROJECT_STATUS.pl.md](PROJECT_STATUS.pl.md)
 
 Last updated: **2026-12-07**  
-Current stage: **Stage 0 of 13 — project contracts, scaffolding, and quality baseline**  
-Overall state: **Stage 0 completed and verified through CI; awaiting user approval for Stage 1**
+Current stage: **Stage 1 of 13 — core, memory arenas, and deterministic loop**
+
+Overall state: **Stage 1 implemented; awaiting three-compiler CI verification**
 
 This file is the repository's persistent project memory. Update it with every completed task, blocker, decision affecting delivery, and stage transition. Keep the Polish version equivalent.
 
@@ -22,27 +23,31 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Defined rules for controlled parallel work and mandatory user approval before each new stage.
 - [x] Published all current changes to `origin/main`.
 - [x] GitHub Actions run `47892618385` completed successfully for commit `8e75d12`: Windows/MSVC, Linux/GCC, and macOS/Clang all built the project and passed CTest.
+- [x] Implemented Persistent, Level, and double-buffered Scratch arenas with checked alignment and capacity.
+- [x] Implemented `EngineContext`, manual fixed ticks, injected-clock advancement, frame-time clamping, interpolation, and shutdown.
+- [x] Added headless tests for arena contracts, scratch swapping, 1000 ticks, clock behavior, and deterministic replay.
 
 ## Not completed
 
 - [ ] Local builds remain unavailable because no C compiler or `nmake` is installed on the development machine; this does not block the accepted remote CI result.
-- [ ] Stages 1–12 have not started.
+- [ ] Stage 1 still requires a passing three-compiler CI run before acceptance.
+- [ ] Stages 2–12 have not started.
 - [ ] Arenas, the fixed-timestep loop, ECS, reflection, JSON, diagnostics, gameplay modules, rendering, audio, editor, and production asset pipeline are not implemented yet.
 
 ## Current blockers
 
-There is no remaining Stage 0 delivery blocker. A local C compiler is still unavailable for local development builds, but the full three-compiler verification passed remotely in GitHub Actions.
+Stage 1 acceptance is waiting for remote CI. A local C compiler is still unavailable, so compilation and tests are verified through GitHub Actions.
 
 ## Next proposed action
 
-Ask the user: **“Should we start Stage 1 of 13 — core, memory arenas, and deterministic loop?”** Do not start it until explicit approval is given.
+Publish Stage 1, confirm successful MSVC/GCC/Clang builds and tests, then record the result. Ask for approval before Stage 2; do not start it automatically.
 
 ## Stage register
 
 | Stage | Name | State |
 |---|---|---|
 | 0 | Contracts, scaffolding, and quality baseline | Completed; CI passed on MSVC, GCC, and Clang |
-| 1 | Core, arenas, and deterministic loop | Not started; requires user approval |
+| 1 | Core, arenas, and deterministic loop | Implemented; awaiting CI verification |
 | 2 | Diagnostics, logging, and profiling | Not started; requires user approval |
 | 3 | ECS, reflection, and deterministic JSON | Not started; requires user approval |
 | 4 | Events, world flags, input, and animation | Not started; requires user approval |
@@ -63,6 +68,7 @@ Ask the user: **“Should we start Stage 1 of 13 — core, memory arenas, and de
 | 2026-12-07 | `f445876` | Public repository, GPL-3.0-or-later, and bilingual documentation |
 | 2026-12-07 | `1279f0b` | Persistent bilingual project memory and stage-approval protocol |
 | 2026-12-07 | `8e75d12` | Project-memory publication record; CI run `47892618385` later passed on all three compilers |
+| 2026-12-07 | `f2da15a` | Stage 0 acceptance recorded after verified CI |
 
 ## Update protocol
 

@@ -8,7 +8,7 @@ Pełny cel, zakres i plan znajdują się w [CEL_PROJEKTU.md](CEL_PROJEKTU.md).
 
 ## Status projektu
 
-Trwa **Etap 0 — kontrakt projektu, szkielet i linia bazowa jakości**. Aktualne źródła zawierają bibliotekę `engine_core`, kontrakt wersji oraz wykonywalny walidator `engine_headless`.
+Trwa **Etap 1 — rdzeń, areny pamięci i deterministyczna pętla**. Aktualne źródła zawierają alokatory aren, `EngineContext` ze stałym krokiem czasu, bibliotekę `engine_core` i wykonywalne walidatory headless. Etap 0 przeszedł CI na MSVC, GCC i Clang.
 
 Kolejne moduły będą dodawane zgodnie z etapami w planie. Edytor, Raylib, Nuklear i cJSON nie są jeszcze wymagane do zbudowania rdzenia.
 
@@ -20,6 +20,7 @@ Kolejne moduły będą dodawane zgodnie z etapami w planie. Edytor, Raylib, Nukl
 | [Project goal](PROJECT_GOAL.md) | [Cel projektu](CEL_PROJEKTU.md) | Wizja, zasady architektury, etapy i kryteria odbioru |
 | [Agent guidelines](docs/AGENTS.en.md) | [Zasady agentów](docs/AGENTS.md) | Reguły inżynierii i pracy z LLM |
 | [Architecture](docs/ARCHITECTURE.en.md) | [Architektura](docs/ARCHITECTURE.md) | Granice modułów, cele builda i determinizm |
+| [API reference](docs/API_REFERENCE.md) | [Dokumentacja API](docs/API_REFERENCE.pl.md) | Własność aren, kontrakty rdzenia i wartości stanu |
 | [ADR 0001](docs/adr/0001-technology-foundation.md) | [ADR 0001](docs/adr/0001-fundament-technologiczny.md) | Decyzja o fundamencie technologicznym |
 
 ## Wymagania
