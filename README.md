@@ -8,7 +8,7 @@ The complete goal, scope, and delivery plan are available in [PROJECT_GOAL.md](P
 
 ## Project status
 
-The project is in **Stage 1 — core, memory arenas, and deterministic loop**. The current sources contain arena allocators, a fixed-timestep `EngineContext`, the `engine_core` library, and headless validation executables. Stage 0 passed CI on MSVC, GCC, and Clang.
+**Stage 1 — core, memory arenas, and deterministic loop — is complete and verified**. The sources contain arena allocators, a fixed-timestep `EngineContext`, the `engine_core` library, and headless validation executables. Stages 0 and 1 passed CI on MSVC, GCC, and Clang; Stage 2 awaits approval.
 
 Further modules will be added according to the stages in the plan. The editor, Raylib, Nuklear, and cJSON are not yet required to build the core.
 

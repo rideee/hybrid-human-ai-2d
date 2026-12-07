@@ -5,7 +5,7 @@
 Last updated: **2026-12-07**  
 Current stage: **Stage 1 of 13 — core, memory arenas, and deterministic loop**
 
-Overall state: **Stage 1 implemented; awaiting three-compiler CI verification**
+Overall state: **Stage 1 completed and verified through CI; awaiting user approval for Stage 2**
 
 This file is the repository's persistent project memory. Update it with every completed task, blocker, decision affecting delivery, and stage transition. Keep the Polish version equivalent.
 
@@ -26,28 +26,28 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Implemented Persistent, Level, and double-buffered Scratch arenas with checked alignment and capacity.
 - [x] Implemented `EngineContext`, manual fixed ticks, injected-clock advancement, frame-time clamping, interpolation, and shutdown.
 - [x] Added headless tests for arena contracts, scratch swapping, 1000 ticks, clock behavior, and deterministic replay.
+- [x] GitHub Actions run `47894858418` passed for commit `0e6da01` on Windows/MSVC, Linux/GCC, and macOS/Clang, including all memory and determinism tests.
 
 ## Not completed
 
 - [ ] Local builds remain unavailable because no C compiler or `nmake` is installed on the development machine; this does not block the accepted remote CI result.
-- [ ] Stage 1 still requires a passing three-compiler CI run before acceptance.
 - [ ] Stages 2–12 have not started.
 - [ ] Arenas, the fixed-timestep loop, ECS, reflection, JSON, diagnostics, gameplay modules, rendering, audio, editor, and production asset pipeline are not implemented yet.
 
 ## Current blockers
 
-Stage 1 acceptance is waiting for remote CI. A local C compiler is still unavailable, so compilation and tests are verified through GitHub Actions.
+There is no remaining Stage 1 delivery blocker. A local C compiler is still unavailable, but the complete Stage 1 build and test suite passed remotely on all three compilers.
 
 ## Next proposed action
 
-Publish Stage 1, confirm successful MSVC/GCC/Clang builds and tests, then record the result. Ask for approval before Stage 2; do not start it automatically.
+Ask the user: **“Should we start Stage 2 of 13 — diagnostics, logging, and profiling?”** Do not start it until explicit approval is given.
 
 ## Stage register
 
 | Stage | Name | State |
 |---|---|---|
 | 0 | Contracts, scaffolding, and quality baseline | Completed; CI passed on MSVC, GCC, and Clang |
-| 1 | Core, arenas, and deterministic loop | Implemented; awaiting CI verification |
+| 1 | Core, arenas, and deterministic loop | Completed; CI passed on MSVC, GCC, and Clang |
 | 2 | Diagnostics, logging, and profiling | Not started; requires user approval |
 | 3 | ECS, reflection, and deterministic JSON | Not started; requires user approval |
 | 4 | Events, world flags, input, and animation | Not started; requires user approval |
@@ -69,6 +69,7 @@ Publish Stage 1, confirm successful MSVC/GCC/Clang builds and tests, then record
 | 2026-12-07 | `1279f0b` | Persistent bilingual project memory and stage-approval protocol |
 | 2026-12-07 | `8e75d12` | Project-memory publication record; CI run `47892618385` later passed on all three compilers |
 | 2026-12-07 | `f2da15a` | Stage 0 acceptance recorded after verified CI |
+| 2026-12-07 | `0e6da01` | Stage 1 arenas, deterministic loop, API documentation, and headless tests; CI run `47894858418` passed |
 
 ## Update protocol
 
