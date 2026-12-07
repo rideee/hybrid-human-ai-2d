@@ -5,7 +5,7 @@
 Ostatnia aktualizacja: **2026-12-07**  
 Bieżący etap: **Etap 8 z 13 — Fundament edytora i Command Bus**
 
-Stan ogólny: **Etap 8 zaimplementowany; kompilacja i testy oczekują na weryfikację GitHub Actions**
+Stan ogólny: **Etap 8 ukończony i zweryfikowany na MSVC, GCC i Clang; Etap 9 oczekuje na zgodę użytkownika**
 
 Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każdym ukończonym zadaniu, blokadzie, decyzji wpływającej na realizację i zmianie etapu. Polska i angielska wersja muszą być równoważne.
 
@@ -65,21 +65,23 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Zaimplementowano tryby EDIT/PLAY/PAUSE/Step z przywracaniem migawki dynamicznej sceny, selekcję encji/kafli i pięć overlayów debugowania.
 - [x] Zaimplementowano deterministyczny JSON projektu oparty na refleksji i atomowy zapis edytora.
 - [x] Dodano `engine_editor` Nuklear/Raylib ze sceną, Inspectorem, kontrolą trybów, pędzlami i zapisem.
-- [x] Dodano cel `engine_game` bez edytora, kontrolę Release w CI i testy edytora headless; wyniki nie są jeszcze zweryfikowane.
+- [x] Dodano cel `engine_game` bez edytora, kontrolę Release w CI i testy edytora headless.
+- [x] GitHub Actions `47930332770` przeszło dla commita `f14ced7` na Windows/MSVC, Linux/GCC i macOS/Clang, w tym wszystkie dziesięć testów, build edytora Nuklear i Release gry bez edytora.
+- [x] Poprawiono przenośne kontrakty edytora, izolację ostrzeżeń zależności i prywatne linkowanie STB podczas weryfikacji CI.
 
 ## Niewykonane
 
 - [ ] Lokalne buildy pozostają niedostępne, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`; nie blokuje to zaakceptowanego zdalnego wyniku CI.
-- [ ] Etap 8 nie przeszedł CI i nie został odebrany; etapy 9–12 nie zostały rozpoczęte.
+- [ ] Etapy 9–12 nie zostały rozpoczęte.
 - [ ] Produkcyjny pipeline zasobów i zaawansowana edycja mapy/Inspectora nie są jeszcze zaimplementowane.
 
 ## Bieżące blokady
 
-Lokalny kompilator C nadal jest niedostępny. Odbiór Etapu 8 oczekuje na sukces GitHub Actions na MSVC, GCC i Clang, w tym build edytora Nuklear i Release gry bez edytora.
+Nie pozostały blokady odbioru etapu. Lokalny kompilator C nadal jest niedostępny, dlatego kompilacja i testy są weryfikowane przez GitHub Actions.
 
 ## Następna proponowana czynność
 
-Opublikować Etap 8, uruchomić CI, poprawić błędy i zapisać odbiór dopiero po sukcesie wszystkich trzech zadań.
+Zapytać o zgodę na Etap 9 — edytor map i dynamiczny Inspektor; nie rozpoczynać go automatycznie.
 
 ## Rejestr etapów
 
@@ -93,7 +95,7 @@ Opublikować Etap 8, uruchomić CI, poprawić błędy i zapisać odbiór dopiero
 | 5 | Tilemapy, chunki, kolizje i nawigacja | Ukończony; CI `47913863143` zaliczone na MSVC, GCC i Clang |
 | 6 | Zasoby, hot-reload i Save/Load | Ukończony; CI `47920999329` zaliczone na MSVC, GCC i Clang |
 | 7 | Rendering, kamera i audio | Ukończony; CI `47925837695` zaliczone na MSVC, GCC i Clang |
-| 8 | Fundament edytora i Command Bus | Zaimplementowany; oczekuje na weryfikację CI |
+| 8 | Fundament edytora i Command Bus | Ukończony; CI `47930332770` zaliczone na MSVC, GCC i Clang |
 | 9 | Edytor map i dynamiczny Inspektor | Nierozpoczęty; wymaga zgody użytkownika |
 | 10 | On-Demand Tooling i narzędzie wzorcowe | Nierozpoczęty; wymaga zgody użytkownika |
 | 11 | Pipeline produkcyjny i vertical slice | Nierozpoczęty; wymaga zgody użytkownika |
@@ -127,6 +129,8 @@ Opublikować Etap 8, uruchomić CI, poprawić błędy i zapisać odbiór dopiero
 | 2026-12-07 | `b4998ea` | Końcowe przenośne poprawki zasobów/zapisów; CI `47920999329` zaliczone na trzech kompilatorach |
 | 2026-12-07 | `607aa64` | Etap 7: rendering, kamera, audio, adapter Raylib, testy i dwujęzyczna dokumentacja |
 | 2026-12-07 | `e4eeb85` | Końcowe poprawki CI Etapu 7; uruchomienie `47925837695` zaliczone na trzech kompilatorach |
+| 2026-12-07 | `7372ac7` | Etap 8: fundament edytora, Command Bus, edytor Nuklear, testy i dwujęzyczna dokumentacja |
+| 2026-12-07 | `f14ced7` | Końcowe poprawki przenośności/linkowania Etapu 8; CI `47930332770` zaliczone na trzech kompilatorach |
 
 ## Procedura aktualizacji
 

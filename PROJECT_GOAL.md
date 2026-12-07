@@ -265,13 +265,13 @@ Each stage ends with a working, compiling, and verified increment. The next stag
 
 **Scope**
 
-- [ ] Integrate Nuklear only in `engine_editor` with `DEVELOPER=1`.
-- [ ] Add a scene view, entity/tile selection, and basic panels.
-- [ ] Implement the Command Bus and Undo/Redo for all editing operations.
-- [ ] Add EDIT, PLAY/SIMULATE, PAUSE, and Step Frame modes.
-- [ ] Ensure a safe return from PLAY to the editing state.
-- [ ] Add Grid, Hitboxes, AI Paths, Trigger Zones, and Light Bounds toggles.
-- [ ] Add one-command project saving to deterministic JSON.
+- [x] Integrate Nuklear only in `engine_editor` with `DEVELOPER=1`.
+- [x] Add a scene view, entity/tile selection, and basic panels.
+- [x] Implement the Command Bus and Undo/Redo for all editing operations.
+- [x] Add EDIT, PLAY/SIMULATE, PAUSE, and Step Frame modes.
+- [x] Ensure a safe return from PLAY to the editing state.
+- [x] Add Grid, Hitboxes, AI Paths, Trigger Zones, and Light Bounds toggles.
+- [x] Add one-command project saving to deterministic JSON.
 
 **Acceptance Criteria**
 

@@ -8,7 +8,7 @@ The complete goal, scope, and delivery plan are available in [PROJECT_GOAL.md](P
 
 ## Project status
 
-**Stages 0–7 are complete and verified**. Stage 8 is implemented and awaiting CI acceptance: editor modes and snapshots, Command Bus Undo/Redo, selections, overlays, deterministic project saving, and a Nuklear editor target.
+**Stages 0–8 are complete and verified**. Editor modes and snapshots, Command Bus Undo/Redo, selections, overlays, deterministic project saving, the Nuklear editor, and the editor-free Release game passed CI on MSVC, GCC, and Clang. Stage 9 awaits user approval.
 
 Raylib and Nuklear are not required to build the core. Raylib 5.5 is vendored for the optional platform target; cJSON 1.7.19 is vendored for deterministic JSON.
 

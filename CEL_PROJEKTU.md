@@ -265,13 +265,13 @@ Każdy etap kończy się działającym, kompilującym i sprawdzonym przyrostem. 
 
 **Zakres**
 
-- [ ] Zintegrować Nuklear tylko w `engine_editor` z `DEVELOPER=1`.
-- [ ] Dodać widok sceny, wybór encji/kafelka i podstawowe panele.
-- [ ] Zaimplementować Command Bus oraz Undo/Redo dla wszystkich operacji edycyjnych.
-- [ ] Dodać tryby EDIT, PLAY/SIMULATE, PAUSE i Step Frame.
-- [ ] Zapewnić bezpieczny powrót z PLAY do stanu edycji.
-- [ ] Dodać przełączniki Grid, Hitboxes, AI Paths, Trigger Zones i Light Bounds.
-- [ ] Dodać zapis projektu jednym poleceniem do deterministycznego JSON.
+- [x] Zintegrować Nuklear tylko w `engine_editor` z `DEVELOPER=1`.
+- [x] Dodać widok sceny, wybór encji/kafelka i podstawowe panele.
+- [x] Zaimplementować Command Bus oraz Undo/Redo dla wszystkich operacji edycyjnych.
+- [x] Dodać tryby EDIT, PLAY/SIMULATE, PAUSE i Step Frame.
+- [x] Zapewnić bezpieczny powrót z PLAY do stanu edycji.
+- [x] Dodać przełączniki Grid, Hitboxes, AI Paths, Trigger Zones i Light Bounds.
+- [x] Dodać zapis projektu jednym poleceniem do deterministycznego JSON.
 
 **Kryteria odbioru**
 

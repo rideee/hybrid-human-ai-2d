@@ -5,7 +5,7 @@
 Last updated: **2026-12-07**  
 Current stage: **Stage 8 of 13 — Editor foundation and Command Bus**
 
-Overall state: **Stage 8 implemented; compilation and tests await GitHub Actions verification**
+Overall state: **Stage 8 completed and verified on MSVC, GCC, and Clang; Stage 9 awaits user approval**
 
 This file is the repository's persistent project memory. Update it with every completed task, blocker, decision affecting delivery, and stage transition. Keep the Polish version equivalent.
 
@@ -65,21 +65,23 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Implemented EDIT/PLAY/PAUSE/Step modes with dynamic-scene snapshot restoration, entity/tile selection, and five debug overlays.
 - [x] Implemented deterministic reflected project JSON and atomic editor saving.
 - [x] Added the Nuklear/Raylib `engine_editor` with scene, Inspector, mode controls, brushes, and saving.
-- [x] Added an editor-free `engine_game` target, Release CI check, and editor headless tests; results are not yet verified.
+- [x] Added an editor-free `engine_game` target, Release CI check, and editor headless tests.
+- [x] GitHub Actions run `47930332770` passed for commit `f14ced7` on Windows/MSVC, Linux/GCC, and macOS/Clang, including all ten tests, the Nuklear editor build, and the editor-free Release game build.
+- [x] Corrected portable editor contracts, third-party warning isolation, and private STB linkage during CI verification.
 
 ## Not completed
 
 - [ ] Local builds remain unavailable because no C compiler or `nmake` is installed on the development machine; this does not block the accepted remote CI result.
-- [ ] Stage 8 has not passed CI and has not been accepted; stages 9–12 have not started.
+- [ ] Stages 9–12 have not started.
 - [ ] The production asset pipeline and advanced map/Inspector editing are not implemented yet.
 
 ## Current blockers
 
-A local C compiler remains unavailable. Stage 8 acceptance is pending successful GitHub Actions jobs on MSVC, GCC, and Clang, including Nuklear editor and editor-free Release game builds.
+No stage-acceptance blockers remain. A local C compiler remains unavailable, so compilation and tests are verified through GitHub Actions.
 
 ## Next proposed action
 
-Publish Stage 8, dispatch CI, correct any failures, and record acceptance only after all three jobs pass.
+Ask for approval before Stage 9 — map editor and dynamic Inspector; do not start it automatically.
 
 ## Stage register
 
@@ -93,7 +95,7 @@ Publish Stage 8, dispatch CI, correct any failures, and record acceptance only a
 | 5 | Tilemaps, chunks, collision, and navigation | Completed; CI run `47913863143` passed on MSVC, GCC, and Clang |
 | 6 | Assets, hot-reload, and Save/Load | Completed; CI run `47920999329` passed on MSVC, GCC, and Clang |
 | 7 | Rendering, camera, and audio | Completed; CI run `47925837695` passed on MSVC, GCC, and Clang |
-| 8 | Editor foundation and Command Bus | Implemented; CI verification pending |
+| 8 | Editor foundation and Command Bus | Completed; CI run `47930332770` passed on MSVC, GCC, and Clang |
 | 9 | Map editor and dynamic Inspector | Not started; requires user approval |
 | 10 | On-Demand Tooling and reference tool | Not started; requires user approval |
 | 11 | Production pipeline and vertical slice | Not started; requires user approval |
@@ -127,6 +129,8 @@ Publish Stage 8, dispatch CI, correct any failures, and record acceptance only a
 | 2026-12-07 | `b4998ea` | Final portable asset/save compatibility fixes; CI run `47920999329` passed on all three compilers |
 | 2026-12-07 | `607aa64` | Stage 7 rendering, camera, audio, Raylib adapter, tests, and bilingual documentation |
 | 2026-12-07 | `e4eeb85` | Final Stage 7 CI corrections; run `47925837695` passed on all three compilers |
+| 2026-12-07 | `7372ac7` | Stage 8 editor foundation, Command Bus, Nuklear editor, tests, and bilingual documentation |
+| 2026-12-07 | `f14ced7` | Final Stage 8 portability/linkage corrections; CI run `47930332770` passed on all three compilers |
 
 ## Update protocol
 
