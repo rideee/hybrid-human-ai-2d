@@ -1,0 +1,63 @@
+# Hybrid Human AI 2D
+
+**English:** [README.md](README.md)
+
+Modularny silnik gier 2D w C11 z deterministycznym rdzeniem, edytorem wizualnym i workflow LLM-First + Human-in-the-Loop.
+
+Pełny cel, zakres i plan znajdują się w [CEL_PROJEKTU.md](CEL_PROJEKTU.md).
+
+## Status projektu
+
+Trwa **Etap 0 — kontrakt projektu, szkielet i linia bazowa jakości**. Aktualne źródła zawierają bibliotekę `engine_core`, kontrakt wersji oraz wykonywalny walidator `engine_headless`.
+
+Kolejne moduły będą dodawane zgodnie z etapami w planie. Edytor, Raylib, Nuklear i cJSON nie są jeszcze wymagane do zbudowania rdzenia.
+
+## Dokumentacja
+
+| English | Polski | Zawartość |
+|---|---|---|
+| [Project goal](PROJECT_GOAL.md) | [Cel projektu](CEL_PROJEKTU.md) | Wizja, zasady architektury, etapy i kryteria odbioru |
+| [Agent guidelines](docs/AGENTS.en.md) | [Zasady agentów](docs/AGENTS.md) | Reguły inżynierii i pracy z LLM |
+| [Architecture](docs/ARCHITECTURE.en.md) | [Architektura](docs/ARCHITECTURE.md) | Granice modułów, cele builda i determinizm |
+| [ADR 0001](docs/adr/0001-technology-foundation.md) | [ADR 0001](docs/adr/0001-fundament-technologiczny.md) | Decyzja o fundamencie technologicznym |
+
+## Wymagania
+
+- CMake 3.20 lub nowszy;
+- kompilator C11: GCC, Clang albo MSVC;
+- Git.
+
+## Budowanie i testy
+
+```sh
+cmake -S . -B build -DENGINE_BUILD_HEADLESS=ON -DENGINE_BUILD_TESTS=ON
+cmake --build build --config Debug
+ctest --test-dir build -C Debug --output-on-failure
+```
+
+Uruchomienie walidatora:
+
+```sh
+./build/engine_headless --self-test
+./build/engine_headless --version
+```
+
+W buildach wielokonfiguracyjnych plik wykonywalny może znajdować się w `build/Debug/`.
+
+## Zasady rozwoju
+
+- Najpierw przeczytaj `docs/AGENTS.md` i `docs/ARCHITECTURE.md`.
+- Jedna zmiana odpowiada jednemu celowi i zawiera testy oraz dokumentację.
+- Publiczne kontrakty API znajdują się wyłącznie w `include/engine/`.
+- Rdzeń nie zależy od GUI, Raylib ani systemu okien.
+- Zmiany są weryfikowane, commitowane i wysyłane do publicznego repozytorium GitHub.
+
+## Licencja
+
+Copyright (C) 2026 Michał Kątnik i współtwórcy.
+
+Hybrid Human AI 2D jest wolnym oprogramowaniem: możesz je rozpowszechniać i modyfikować na warunkach **Powszechnej Licencji Publicznej GNU opublikowanej przez Free Software Foundation — w wersji 3 tej Licencji lub, według Twojego wyboru, dowolnej nowszej wersji**.
+
+Program jest rozpowszechniany z nadzieją, że będzie użyteczny, ale BEZ ŻADNEJ GWARANCJI; nie udziela się nawet dorozumianej gwarancji PRZYDATNOŚCI HANDLOWEJ ani PRZYDATNOŚCI DO OKREŚLONEGO CELU. Pełny tekst licencji znajduje się w pliku [LICENSE](LICENSE).
+
+Identyfikator SPDX: `GPL-3.0-or-later`.

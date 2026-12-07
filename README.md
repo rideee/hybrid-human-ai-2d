@@ -1,22 +1,33 @@
 # Hybrid Human AI 2D
 
-Modularny silnik gier 2D w C11 z deterministycznym rdzeniem, edytorem wizualnym i workflow LLM-First + Human-in-the-Loop.
+**Polski:** [README.pl.md](README.pl.md)
 
-Pełny cel, zakres i plan znajdują się w [CEL_PROJEKTU.md](CEL_PROJEKTU.md).
+A modular 2D game engine written in C11, designed around a deterministic core, a visual editor, and an LLM-First + Human-in-the-Loop workflow.
 
-## Status
+The complete goal, scope, and delivery plan are available in [PROJECT_GOAL.md](PROJECT_GOAL.md).
 
-Trwa **Etap 0 — kontrakt projektu, szkielet i linia bazowa jakości**. Aktualne źródła zawierają bibliotekę `engine_core`, kontrakt wersji oraz wykonywalny walidator `engine_headless`.
+## Project status
 
-Kolejne moduły będą dodawane zgodnie z etapami w planie. Edytor, Raylib, Nuklear i cJSON nie są jeszcze wymagane do zbudowania rdzenia.
+The project is in **Stage 0 — project contracts, scaffolding, and quality baseline**. The current sources contain the `engine_core` library, a version contract, and the `engine_headless` validation executable.
 
-## Wymagania
+Further modules will be added according to the stages in the plan. The editor, Raylib, Nuklear, and cJSON are not yet required to build the core.
 
-- CMake 3.20 lub nowszy;
-- kompilator C11: GCC, Clang albo MSVC;
+## Documentation
+
+| English | Polski | Contents |
+|---|---|---|
+| [Project goal](PROJECT_GOAL.md) | [Cel projektu](CEL_PROJEKTU.md) | Vision, architecture rules, stages, and acceptance criteria |
+| [Agent guidelines](docs/AGENTS.en.md) | [Zasady agentów](docs/AGENTS.md) | Engineering and LLM workflow rules |
+| [Architecture](docs/ARCHITECTURE.en.md) | [Architektura](docs/ARCHITECTURE.md) | Module boundaries, build targets, and determinism |
+| [ADR 0001](docs/adr/0001-technology-foundation.md) | [ADR 0001](docs/adr/0001-fundament-technologiczny.md) | Technology foundation decision |
+
+## Requirements
+
+- CMake 3.20 or newer;
+- a C11 compiler: GCC, Clang, or MSVC;
 - Git.
 
-## Budowanie i testy
+## Build and test
 
 ```sh
 cmake -S . -B build -DENGINE_BUILD_HEADLESS=ON -DENGINE_BUILD_TESTS=ON
@@ -24,19 +35,29 @@ cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
 ```
 
-Uruchomienie walidatora:
+Run the validator:
 
 ```sh
 ./build/engine_headless --self-test
 ./build/engine_headless --version
 ```
 
-W buildach wielokonfiguracyjnych plik wykonywalny może znajdować się w `build/Debug/`.
+For multi-configuration builds, the executable may be located in `build/Debug/`.
 
-## Zasady rozwoju
+## Development rules
 
-- Najpierw przeczytaj `docs/AGENTS.md` i `docs/ARCHITECTURE.md`.
-- Jedna zmiana odpowiada jednemu celowi i zawiera testy oraz dokumentację.
-- Publiczne kontrakty API znajdują się wyłącznie w `include/engine/`.
-- Rdzeń nie zależy od GUI, Raylib ani systemu okien.
-- Wszystkie zmiany są weryfikowane lokalnie, commitowane i wysyłane do prywatnego repozytorium GitHub.
+- Read `docs/AGENTS.en.md` and `docs/ARCHITECTURE.en.md` first.
+- Each change has one clear purpose and includes tests and documentation.
+- Public API contracts are located only in `include/engine/`.
+- The core does not depend on a GUI, Raylib, or a windowing system.
+- Changes are verified, committed, and pushed to the public GitHub repository.
+
+## License
+
+Copyright (C) 2026 Michał Kątnik and contributors.
+
+Hybrid Human AI 2D is free software: you can redistribute it and/or modify it under the terms of the **GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version**.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [LICENSE](LICENSE) for the full license text.
+
+SPDX identifier: `GPL-3.0-or-later`.

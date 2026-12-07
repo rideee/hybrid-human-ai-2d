@@ -1,5 +1,7 @@
 # Architektura
 
+**English:** [ARCHITECTURE.en.md](ARCHITECTURE.en.md)
+
 ## Kierunek
 
 Silnik jest podzielony na niezależny rdzeń symulacji, warstwę danych i zasobów oraz odłączalne narzędzia deweloperskie. Logika świata pozostaje wykonywalna bez okna, renderowania i urządzeń fizycznych.

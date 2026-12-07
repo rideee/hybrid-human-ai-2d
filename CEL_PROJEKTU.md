@@ -1,5 +1,7 @@
 # Cel projektu: modularny silnik gier 2D w C z edytorem i workflow LLM-First
 
+**English:** [PROJECT_GOAL.md](PROJECT_GOAL.md)
+
 ## 1. Cel nadrzędny
 
 Zaprojektować, zaimplementować i udokumentować produkcyjny, modularny silnik gier 2D w standardzie C11/C17, który umożliwia tworzenie gier różnych gatunków bez zmiany rdzenia silnika. Silnik ma łączyć deterministyczną symulację, przewidywalne zarządzanie pamięcią, wydajny rendering i audio oraz wizualny edytor rozszerzalny o narzędzia tworzone na żądanie.

@@ -1,5 +1,7 @@
 # ADR 0001: Fundament technologiczny
 
+**English:** [0001-technology-foundation.md](0001-technology-foundation.md)
+
 - Status: zaakceptowana
 - Data: 2026-12-07
 

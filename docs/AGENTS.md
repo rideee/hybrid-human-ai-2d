@@ -1,5 +1,7 @@
 # Zasady pracy agentów LLM
 
+**English:** [AGENTS.en.md](AGENTS.en.md)
+
 ## Priorytet kontraktów
 
 Przed zmianą przeczytaj `CEL_PROJEKTU.md`, `docs/ARCHITECTURE.md`, istotne nagłówki z `include/engine/` oraz testy. Nie zgaduj istniejących API i nie zmieniaj publicznych kontraktów bez jawnego uzasadnienia oraz aktualizacji dokumentacji.
@@ -35,7 +37,8 @@ Przed zmianą przeczytaj `CEL_PROJEKTU.md`, `docs/ARCHITECTURE.md`, istotne nag�
 2. Dodaj lub zaktualizuj testy; dla błędu najpierw utwórz reprodukcję regresyjną.
 3. Uruchom czysty build i `ctest --output-on-failure` z ostrzeżeniami jako błędami.
 4. Zaktualizuj dokumentację w tym samym commicie.
-5. Nie publikuj nieprzetestowanej zmiany jako zweryfikowanej; brak kompilatora lub inny blokadę zgłoś jawnie.
+5. Każdą zmianę dokumentacji dostarczaj jednocześnie po angielsku i po polsku. Wersja angielska jest domyślna na GitHub, a polska musi zachowywać równoważny zakres i aktualność. Nie tłumacz identyfikatorów API, ścieżek ani poleceń.
+6. Nie publikuj nieprzetestowanej zmiany jako zweryfikowanej; brak kompilatora lub inną blokadę zgłoś jawnie.
 
 ## Praca równoległa
 
