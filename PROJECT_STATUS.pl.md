@@ -3,9 +3,9 @@
 **English:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
 
 Ostatnia aktualizacja: **2026-12-07**  
-Bieżący etap: **Etap 1 z 13 — rdzeń, areny pamięci i deterministyczna pętla**
+Bieżący etap: **Etap 2 z 13 — diagnostyka, logi i profilowanie**
 
-Stan ogólny: **Etap 1 ukończony i zweryfikowany przez CI; oczekiwanie na zgodę użytkownika na Etap 2**
+Stan ogólny: **Etap 2 zaimplementowany; oczekiwanie na weryfikację CI na trzech kompilatorach**
 
 Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każdym ukończonym zadaniu, blokadzie, decyzji wpływającej na realizację i zmianie etapu. Polska i angielska wersja muszą być równoważne.
 
@@ -27,20 +27,24 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Zaimplementowano `EngineContext`, ręczne stałe ticki, pracę na wstrzykniętym zegarze, limit czasu klatki, interpolację i zamykanie.
 - [x] Dodano testy headless kontraktów aren, przełączania scratch, 1000 ticków, zegara i deterministycznego odtwarzania.
 - [x] GitHub Actions `47894858418` przeszło dla commita `0e6da01` na Windows/MSVC, Linux/GCC i macOS/Clang, w tym wszystkie testy pamięci i determinizmu.
+- [x] Zaimplementowano bufor pierścieniowy o stałej pojemności, kontekst źródła, filtrowanie poziomów i asercje kontekstowe.
+- [x] Zaimplementowano sześć sekcji profilowania i pomiary `frame`/`systems` w każdym ticku silnika.
+- [x] Dodano testy diagnostyki headless i dwujęzyczną dokumentację API.
 
 ## Niewykonane
 
 - [ ] Lokalne buildy pozostają niedostępne, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`; nie blokuje to zaakceptowanego zdalnego wyniku CI.
-- [ ] Etapy 2–12 nie zostały rozpoczęte.
+- [ ] Etap 2 nadal wymaga zaliczonego CI na trzech kompilatorach przed odbiorem.
+- [ ] Etapy 3–12 nie zostały rozpoczęte.
 - [ ] Areny, pętla fixed-timestep, ECS, refleksja, JSON, diagnostyka, moduły gameplay, rendering, audio, edytor i produkcyjny pipeline zasobów nie są jeszcze zaimplementowane.
 
 ## Bieżące blokady
 
-Nie ma pozostałej blokady odbioru Etapu 1. Lokalny kompilator C nadal jest niedostępny, ale pełny build i zestaw testów Etapu 1 przeszedł zdalnie na wszystkich trzech kompilatorach.
+Odbiór Etapu 2 oczekuje na zdalne CI. Lokalny kompilator C nadal jest niedostępny, dlatego kompilacja i testy są weryfikowane przez GitHub Actions.
 
 ## Następna proponowana czynność
 
-Zapytać użytkownika: **„Czy zacząć Etap 2 z 13 — diagnostyka, logi i profilowanie?”** Nie rozpoczynać przed uzyskaniem wyraźnej zgody.
+Opublikować Etap 2, potwierdzić buildy i testy MSVC/GCC/Clang, a następnie zapisać wynik. Przed Etapem 3 zapytać o zgodę; nie rozpoczynać go automatycznie.
 
 ## Rejestr etapów
 
@@ -48,7 +52,7 @@ Zapytać użytkownika: **„Czy zacząć Etap 2 z 13 — diagnostyka, logi i pro
 |---|---|---|
 | 0 | Kontrakty, szkielet i linia bazowa jakości | Ukończony; CI zaliczone na MSVC, GCC i Clang |
 | 1 | Rdzeń, areny i deterministyczna pętla | Ukończony; CI zaliczone na MSVC, GCC i Clang |
-| 2 | Diagnostyka, logi i profilowanie | Nierozpoczęty; wymaga zgody użytkownika |
+| 2 | Diagnostyka, logi i profilowanie | Zaimplementowany; oczekuje na CI |
 | 3 | ECS, refleksja i deterministyczny JSON | Nierozpoczęty; wymaga zgody użytkownika |
 | 4 | Zdarzenia, flagi świata, wejście i animacje | Nierozpoczęty; wymaga zgody użytkownika |
 | 5 | Tilemapy, chunki, kolizje i nawigacja | Nierozpoczęty; wymaga zgody użytkownika |
@@ -70,6 +74,7 @@ Zapytać użytkownika: **„Czy zacząć Etap 2 z 13 — diagnostyka, logi i pro
 | 2026-12-07 | `8e75d12` | Zapis publikacji pamięci; CI `47892618385` zakończone później sukcesem na trzech kompilatorach |
 | 2026-12-07 | `f2da15a` | Odbiór Etapu 0 zapisany po zweryfikowanym CI |
 | 2026-12-07 | `0e6da01` | Etap 1: areny, deterministyczna pętla, dokumentacja API i testy headless; CI `47894858418` zaliczone |
+| 2026-12-07 | `76bd653` | Zapisano odbiór Etapu 1 |
 
 ## Procedura aktualizacji
 

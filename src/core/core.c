@@ -65,6 +65,8 @@ EngineStatus ENGINE_CALL engine_init(EngineContext *ctx, const EngineConfig *con
 
     ctx->time_source = config->time_source;
     ctx->time_source_user_data = config->time_source_user_data;
+    diag_init(&ctx->diagnostics, config->time_source,
+              config->time_source_user_data);
     ctx->on_tick = config->on_tick;
     ctx->on_tick_user_data = config->on_tick_user_data;
     ctx->fixed_delta = config->fixed_delta > 0.0
@@ -76,6 +78,9 @@ EngineStatus ENGINE_CALL engine_init(EngineContext *ctx, const EngineConfig *con
 
 EngineStatus ENGINE_CALL engine_tick(EngineContext *ctx)
 {
+    DiagScope frame_scope;
+    DiagScope systems_scope;
+
     if (ctx == NULL) {
         return ENGINE_STATUS_INVALID_ARGUMENT;
     }
@@ -83,11 +88,15 @@ EngineStatus ENGINE_CALL engine_tick(EngineContext *ctx)
         return ENGINE_STATUS_INVALID_STATE;
     }
 
+    frame_scope = diag_scope_begin(&ctx->diagnostics, DIAG_SECTION_FRAME);
     scratch_swap(&ctx->scratch_arena);
+    systems_scope = diag_scope_begin(&ctx->diagnostics, DIAG_SECTION_SYSTEMS);
     if (ctx->on_tick != NULL) {
         ctx->on_tick(ctx, ctx->on_tick_user_data);
     }
+    diag_scope_end(&systems_scope);
     ctx->tick += 1u;
+    diag_scope_end(&frame_scope);
     return ENGINE_STATUS_OK;
 }
 

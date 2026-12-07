@@ -2,7 +2,7 @@
 
 **Polski:** [API_REFERENCE.pl.md](API_REFERENCE.pl.md)
 
-Current contract version: `0.2.0`, ABI generation `0`.
+Current contract version: `0.3.0`, ABI generation `0`.
 
 ## Memory ownership
 
@@ -74,3 +74,29 @@ void engine_shutdown(EngineContext *ctx);
 ```
 
 The memory executable validates alignment, overflow rejection, reset, scratch swapping, 1000 allocation-bearing ticks, the `0.25 s` clock clamp, and deterministic replay of two 600-tick simulations.
+
+## Diagnostics
+
+`Diagnostics` is embedded in `EngineContext` and initialized from the same injected clock. Its ring stores 64 entries with fixed 256-byte messages. Logging, assertions, and profiling perform no heap allocation.
+
+Each entry contains a sequence number, level, tick, entity ID, chunk coordinates, source file, line, and formatted message. `diag_log_get` reads entries chronologically. When full, the ring overwrites the oldest entry and increments `dropped_messages`.
+
+```c
+DIAG_LOG(&ctx->diagnostics, DIAG_LEVEL_INFO, "loaded %u tiles", count);
+DIAG_LOG_CONTEXT(&ctx->diagnostics, DIAG_LEVEL_WARN, &source, "entity issue");
+DIAG_ASSERT(&ctx->diagnostics, condition, "invalid entity %u", entity_id);
+```
+
+Levels are `TRACE`, `INFO`, `WARN`, and `ERROR`. `diag_set_minimum_level` filters lower-priority messages without consuming sequence numbers. A failed `DIAG_ASSERT` logs an error and returns zero; a successful assertion returns one.
+
+Profiling sections are `frame`, `input`, `physics`, `systems`, `render`, and `editor_ui`. `diag_scope_begin` returns a `DiagScope`, and `diag_scope_end` records calls, last, total, and maximum seconds. Negative elapsed time is clamped to zero. Every engine tick measures `frame` and `systems` when a time source is available.
+
+```c
+DiagScope scope = diag_scope_begin(&ctx->diagnostics, DIAG_SECTION_PHYSICS);
+physics_update(&ctx);
+diag_scope_end(&scope);
+```
+
+`diag_clear_logs` resets only the log ring. `diag_reset_profiling` resets only section statistics. Diagnostics state is not part of the deterministic gameplay result.
+
+Run `./build/engine_diagnostics_headless` to validate the ring, filtering, context, assertions, timing, and engine integration.

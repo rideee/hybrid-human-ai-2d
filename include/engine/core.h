@@ -3,12 +3,13 @@
 #define ENGINE_CORE_H
 
 #include "engine/arena.h"
+#include "engine/diagnostics.h"
 #include "engine/types.h"
 
 #include <stddef.h>
 #include <stdint.h>
 
-#define ENGINE_VERSION_STRING "0.2.0"
+#define ENGINE_VERSION_STRING "0.3.0"
 #define ENGINE_ABI_VERSION 0u
 #define ENGINE_DEFAULT_FIXED_DELTA (1.0 / 60.0)
 #define ENGINE_MAX_FRAME_TIME 0.25
@@ -33,6 +34,7 @@ struct EngineContext {
     Arena persistent_arena;
     Arena level_arena;
     ScratchArena scratch_arena;
+    Diagnostics diagnostics;
     EngineTimeSource time_source;
     void *time_source_user_data;
     EngineTickCallback on_tick;

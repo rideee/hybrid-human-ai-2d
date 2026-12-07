@@ -2,7 +2,7 @@
 
 **English:** [API_REFERENCE.md](API_REFERENCE.md)
 
-Aktualna wersja kontraktu: `0.2.0`, generacja ABI `0`.
+Aktualna wersja kontraktu: `0.3.0`, generacja ABI `0`.
 
 ## Własność pamięci
 
@@ -74,3 +74,29 @@ void engine_shutdown(EngineContext *ctx);
 ```
 
 Wykonywalny test pamięci sprawdza wyrównanie, odrzucanie przepełnienia, reset, przełączanie scratch, 1000 ticków z alokacjami, limit zegara `0,25 s` i deterministyczne odtworzenie dwóch symulacji po 600 ticków.
+
+## Diagnostyka
+
+`Diagnostics` jest osadzone w `EngineContext` i korzysta z tego samego wstrzykniętego zegara. Bufor pierścieniowy przechowuje 64 wpisy ze stałymi, 256-bajtowymi komunikatami. Logowanie, asercje i profilowanie nie przydzielają pamięci na stercie.
+
+Każdy wpis zawiera numer sekwencji, poziom, tick, ID encji, współrzędne chunka, plik źródłowy, linię i sformatowany komunikat. `diag_log_get` odczytuje wpisy chronologicznie. Pełny bufor nadpisuje najstarszy wpis i zwiększa `dropped_messages`.
+
+```c
+DIAG_LOG(&ctx->diagnostics, DIAG_LEVEL_INFO, "loaded %u tiles", count);
+DIAG_LOG_CONTEXT(&ctx->diagnostics, DIAG_LEVEL_WARN, &source, "entity issue");
+DIAG_ASSERT(&ctx->diagnostics, condition, "invalid entity %u", entity_id);
+```
+
+Poziomy to `TRACE`, `INFO`, `WARN` i `ERROR`. `diag_set_minimum_level` filtruje komunikaty bez zużywania numerów sekwencji. Niepowodzenie `DIAG_ASSERT` zapisuje błąd i zwraca zero; spełniona asercja zwraca jeden.
+
+Sekcje profilowania to `frame`, `input`, `physics`, `systems`, `render` i `editor_ui`. `diag_scope_begin` zwraca `DiagScope`, a `diag_scope_end` zapisuje liczbę wywołań oraz czas ostatni, całkowity i maksymalny. Ujemny czas jest ograniczany do zera. Każdy tick silnika mierzy `frame` i `systems`, jeśli dostępny jest zegar.
+
+```c
+DiagScope scope = diag_scope_begin(&ctx->diagnostics, DIAG_SECTION_PHYSICS);
+physics_update(&ctx);
+diag_scope_end(&scope);
+```
+
+`diag_clear_logs` resetuje wyłącznie bufor logów. `diag_reset_profiling` resetuje wyłącznie statystyki sekcji. Stan diagnostyki nie jest częścią deterministycznego wyniku rozgrywki.
+
+Uruchom `./build/engine_diagnostics_headless`, aby sprawdzić bufor, filtrowanie, kontekst, asercje, pomiary i integrację z silnikiem.
