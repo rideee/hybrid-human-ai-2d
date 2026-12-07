@@ -230,7 +230,7 @@ static void resolve_y(const Tilemap *map,
     int min_x = physics_floor(box->min.x + PHYSICS_EPSILON);
     int max_x = physics_floor(box->max.x - PHYSICS_EPSILON);
     int min_y = physics_floor(box->min.y);
-    int max_y = physics_floor(box->max.y - PHYSICS_EPSILON);
+    int max_y = physics_floor(box->max.y + PHYSICS_EPSILON);
     int x;
     int y;
     float best = delta >= 0.0f ? box->max.y : box->min.y;
