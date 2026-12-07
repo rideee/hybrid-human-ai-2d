@@ -151,6 +151,8 @@ static int test_script_replay_determinism(void)
     EventQueue replay_events;
     uint32_t first_jumps;
     uint32_t replay_jumps;
+    InputPhysicalState end_physical;
+    memset(&end_physical, 0, sizeof(end_physical));
     CHECK(arena_init(&arena, 65536u) == ENGINE_STATUS_OK);
     CHECK(input_script_init(&script, &arena, 6u) == ENGINE_STATUS_OK);
     CHECK(event_queue_init(&first_events, &arena, 8u) == ENGINE_STATUS_OK);
@@ -170,8 +172,7 @@ static int test_script_replay_determinism(void)
     CHECK(first_events.count == replay_events.count);
     CHECK(memcmp(first_events.events, replay_events.events,
                  sizeof(EngineEvent) * first_events.count) == 0);
-    CHECK(input_script_playback(&script, &(InputPhysicalState){{0}}) ==
-          ENGINE_STATUS_INVALID_STATE);
+    CHECK(input_script_playback(&script, &end_physical) == ENGINE_STATUS_INVALID_STATE);
     arena_free(&arena);
     return 0;
 }
