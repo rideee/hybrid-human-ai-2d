@@ -7,11 +7,11 @@ static int input_control_down(const InputPhysicalState *state,
                               const InputBinding *binding)
 {
     if (binding->device == INPUT_DEVICE_KEYBOARD && binding->control >= 0 &&
-        binding->control < INPUT_MAX_KEYS) {
+        (int32_t)binding->control < (int32_t)INPUT_MAX_KEYS) {
         return state->keys[binding->control] != 0u;
     }
     if (binding->device == INPUT_DEVICE_GAMEPAD && binding->control >= 0 &&
-        binding->control < INPUT_MAX_GAMEPAD_BUTTONS) {
+        (int32_t)binding->control < (int32_t)INPUT_MAX_GAMEPAD_BUTTONS) {
         return state->gamepad_buttons[binding->control] != 0u;
     }
     return 0;
@@ -32,8 +32,8 @@ EngineStatus ENGINE_CALL input_bind(InputActionMap *map,
     InputAction *entry;
     InputBinding *binding;
     if (map == NULL || action >= INPUT_MAX_ACTIONS || control < 0 ||
-        (device == INPUT_DEVICE_KEYBOARD && control >= INPUT_MAX_KEYS) ||
-        (device == INPUT_DEVICE_GAMEPAD && control >= INPUT_MAX_GAMEPAD_BUTTONS) ||
+        (device == INPUT_DEVICE_KEYBOARD && control >= (int32_t)INPUT_MAX_KEYS) ||
+        (device == INPUT_DEVICE_GAMEPAD && control >= (int32_t)INPUT_MAX_GAMEPAD_BUTTONS) ||
         (device != INPUT_DEVICE_KEYBOARD && device != INPUT_DEVICE_GAMEPAD)) {
         return ENGINE_STATUS_INVALID_ARGUMENT;
     }
