@@ -2,13 +2,14 @@ cmake_minimum_required(VERSION 3.20)
 
 project(
     HybridHumanAI2D
-    VERSION 0.6.0
+    VERSION 0.7.0
     DESCRIPTION "Modular C11 2D game engine with LLM-first tooling"
     LANGUAGES C
 )
 
 option(ENGINE_BUILD_HEADLESS "Build the headless validation executable" ON)
 option(ENGINE_BUILD_TESTS "Enable automated tests" ON)
+option(ENGINE_DEVELOPER "Enable development hot-reload" ON)
 
 add_library(cjson STATIC
     third_party/cjson/cJSON.c
@@ -32,7 +33,14 @@ add_library(engine_core STATIC
     src/tilemap/tilemap.c
     src/physics/physics.c
     src/navigation/navigation.c
+    src/assets/assets.c
+    src/save/save.c
 )
+if(ENGINE_DEVELOPER)
+    target_compile_definitions(engine_core PUBLIC DEVELOPER=1)
+else()
+    target_compile_definitions(engine_core PUBLIC DEVELOPER=0)
+endif()
 target_link_libraries(engine_core PUBLIC cjson)
 if(UNIX)
     target_link_libraries(engine_core PUBLIC m)
@@ -108,12 +116,19 @@ if(ENGINE_BUILD_TESTS)
     target_link_libraries(engine_tilemap_physics_headless PRIVATE HybridHumanAI2D::engine_core)
     engine_enable_warnings(engine_tilemap_physics_headless)
 
+    add_executable(engine_assets_save_headless
+        tools_cli/test_assets_save_headless.c
+    )
+    target_link_libraries(engine_assets_save_headless PRIVATE HybridHumanAI2D::engine_core)
+    engine_enable_warnings(engine_assets_save_headless)
+
     add_test(NAME headless_self_test COMMAND engine_headless --self-test)
     add_test(NAME memory_headless COMMAND engine_memory_headless)
     add_test(NAME diagnostics_headless COMMAND engine_diagnostics_headless)
     add_test(NAME ecs_json_headless COMMAND engine_ecs_json_headless)
     add_test(NAME gameplay_headless COMMAND engine_gameplay_headless)
     add_test(NAME tilemap_physics_headless COMMAND engine_tilemap_physics_headless)
+    add_test(NAME assets_save_headless COMMAND engine_assets_save_headless)
     add_test(NAME headless_version COMMAND engine_headless --version)
     set_tests_properties(headless_version PROPERTIES
         PASS_REGULAR_EXPRESSION "engine_headless ${PROJECT_VERSION}"

@@ -184,3 +184,20 @@ Tile flags are `SOLID`, `ONE_WAY`, `SLOPE_LEFT`, `SLOPE_RIGHT`, `BLOCKS_SIGHT`, 
 `navigation_find_path` uses four-way A* on non-solid Collision/Navigation cells. Neighbor order is up, left, right, down; equal scores select the lowest linear tile index. Paths include both start and goal and use caller-provided scratch storage. `navigation_validate_checkpoints` verifies each consecutive segment and rewinds scratch between segments. Missing paths return `ENGINE_STATUS_VALIDATION_ERROR`.
 
 Run `./build/engine_tilemap_physics_headless` for corners, chunk boundaries, autotiling, MTV, spatial deduplication, one-way platforms, slopes, raycasts, map bounds, deterministic A*, checkpoint reachability, malformed JSON, and unreachable exits.
+
+
+## Asset registry and hot-reload
+
+`AssetRegistry` stores fixed entries in a caller-owned arena. `AssetHandle` packs an 8-bit type, 12-bit index, and 12-bit generation. Supported types are texture, audio, tileset, and JSON. `asset_acquire` shares an active path/type entry and increments its reference count. `asset_release` invalidates the entry only after the last reference is released; `asset_release_scene` releases every active entry.
+
+Released generations are preserved across slot reuse, so stale handles cannot become valid again. `asset_data` returns current bytes and size only for a live handle. Assets own arena storage until the whole arena is reset; reload allocates replacement storage and never exposes a dangling pointer through a handle.
+
+With `ENGINE_DEVELOPER=ON` (`DEVELOPER=1`), `asset_hot_reload` reloads changed active files. A nonzero `force_all` bypasses timestamp checks. Handles and references remain stable across reload. Production builds return `ENGINE_STATUS_INVALID_STATE` and do not perform hot-reload.
+
+## Save/Load, CRC32, and migrations
+
+Save files contain only caller-provided dynamic state, never the static map definition. The fixed binary header contains magic, header size, `schema_version`, payload size, and CRC32. `save_write_file` writes `path.tmp`, flushes and closes it, then atomically replaces the destination with the platform replacement operation. Existing saves are preserved if writing fails before replacement.
+
+`save_read_file` validates magic, sizes, nonzero version, and CRC before returning arena-owned payload. Corruption, truncation, unsupported newer versions, and missing migrations return `ENGINE_STATUS_VALIDATION_ERROR`. Each migration converts exactly one version to the next through `SaveMigrationStep`; backward compatibility therefore requires an explicit, tested step for every supported old version. Current new saves should use the current game schema version.
+
+Run `./build/engine_assets_save_headless` for sharing, stale handles, scene release, forced hot-reload, dynamic-state round-trip without map mutation, CRC corruption, unsupported versions, and v1-to-v2 migration.

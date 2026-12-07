@@ -3,9 +3,9 @@
 **English:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
 
 Ostatnia aktualizacja: **2026-12-07**  
-Bieżący etap: **Etap 5 z 13 — Tilemapy, chunki, kolizje i nawigacja**
+Bieżący etap: **Etap 6 z 13 — Zasoby, hot-reload i Save/Load**
 
-Stan ogólny: **Etap 5 ukończony i zweryfikowany na MSVC, GCC i Clang; Etap 6 oczekuje na zgodę użytkownika**
+Stan ogólny: **Etap 6 zaimplementowany z testami headless; oczekiwanie na weryfikację CI na trzech kompilatorach**
 
 Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każdym ukończonym zadaniu, blokadzie, decyzji wpływającej na realizację i zmianie etapu. Polska i angielska wersja muszą być równoważne.
 
@@ -48,20 +48,25 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Dodano testy headless tilemap, fizyki, nawigacji, błędnego JSON i nieosiągalnego wyjścia.
 - [x] GitHub Actions `47913863143` przeszło dla commita `0ee41f5` na Windows/MSVC, Linux/GCC i macOS/Clang, w tym wszystkie testy tilemap, fizyki i nawigacji.
 - [x] Poprawiono skanowanie kafli pod spadającym AABB i geometryczne oczekiwania testów podczas weryfikacji CI.
+- [x] Zaimplementowano generacyjne typowane uchwyty zasobów, współdzielenie ścieżek, liczniki referencji i zwalnianie sceny.
+- [x] Zaimplementowano deweloperski hot-reload tekstur, audio, tilesetów i JSON bez unieważniania uchwytów.
+- [x] Zaimplementowano Save/Load stanu dynamicznego z wersjami, CRC32, atomową podmianą i jawnymi migracjami.
+- [x] Dodano testy round-trip, uszkodzeń, starych uchwytów, migracji i hot-reload oraz dwujęzyczną dokumentację.
 
 ## Niewykonane
 
 - [ ] Lokalne buildy pozostają niedostępne, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`; nie blokuje to zaakceptowanego zdalnego wyniku CI.
-- [ ] Etapy 6–12 nie zostały rozpoczęte.
-- [ ] Zasoby, Save/Load, rendering, audio, edytor i produkcyjny pipeline zasobów nie są jeszcze zaimplementowane.
+- [ ] Etap 6 wymaga zaliczonego CI na trzech kompilatorach przed odbiorem.
+- [ ] Etapy 7–12 nie zostały rozpoczęte.
+- [ ] Rendering, audio, edytor i produkcyjny pipeline zasobów nie są jeszcze zaimplementowane.
 
 ## Bieżące blokady
 
-Nie pozostały blokady odbioru etapu. Lokalny kompilator C nadal jest niedostępny, dlatego kompilacja i testy są weryfikowane przez GitHub Actions.
+Odbiór Etapu 6 oczekuje na zdalne CI. Lokalny kompilator C nadal jest niedostępny, dlatego kompilacja i testy są weryfikowane przez GitHub Actions.
 
 ## Następna proponowana czynność
 
-Zapytać o zgodę na Etap 6 — zasoby, hot-reload i Save/Load; nie rozpoczynać go automatycznie.
+Opublikować Etap 6, potwierdzić buildy i testy MSVC/GCC/Clang, a następnie zapisać wynik. Przed Etapem 7 zapytać o zgodę; nie rozpoczynać go automatycznie.
 
 ## Rejestr etapów
 
@@ -73,7 +78,7 @@ Zapytać o zgodę na Etap 6 — zasoby, hot-reload i Save/Load; nie rozpoczynać
 | 3 | ECS, refleksja i deterministyczny JSON | Ukończony; CI `47901108933` zaliczone na MSVC, GCC i Clang |
 | 4 | Zdarzenia, flagi świata, wejście i animacje | Ukończony; CI `47906005695` zaliczone na MSVC, GCC i Clang |
 | 5 | Tilemapy, chunki, kolizje i nawigacja | Ukończony; CI `47913863143` zaliczone na MSVC, GCC i Clang |
-| 6 | Zasoby, hot-reload i Save/Load | Nierozpoczęty; wymaga zgody użytkownika |
+| 6 | Zasoby, hot-reload i Save/Load | Zaimplementowany; oczekuje na CI |
 | 7 | Rendering, kamera i audio | Nierozpoczęty; wymaga zgody użytkownika |
 | 8 | Fundament edytora i Command Bus | Nierozpoczęty; wymaga zgody użytkownika |
 | 9 | Edytor map i dynamiczny Inspektor | Nierozpoczęty; wymaga zgody użytkownika |

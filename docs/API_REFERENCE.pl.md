@@ -184,3 +184,20 @@ Flagi kafli to `SOLID`, `ONE_WAY`, `SLOPE_LEFT`, `SLOPE_RIGHT`, `BLOCKS_SIGHT`, 
 `navigation_find_path` stosuje czterokierunkowe A* na niesolidnych kafelach Collision/Navigation. Kolejność sąsiadów to góra, lewo, prawo, dół; przy równym wyniku wybierany jest niższy liniowy indeks kafla. Ścieżka zawiera start i cel oraz korzysta ze scratch wywołującego. `navigation_validate_checkpoints` sprawdza każdy kolejny odcinek i zwija arenę scratch między odcinkami. Brak ścieżki zwraca `ENGINE_STATUS_VALIDATION_ERROR`.
 
 Uruchom `./build/engine_tilemap_physics_headless`, aby sprawdzić narożniki, granice chunków, autotiling, MTV, deduplikację spatial, platformy one-way, slopes, raycast, granice mapy, deterministyczne A*, osiągalność checkpointów, błędny JSON i nieosiągalne wyjście.
+
+
+## Rejestr zasobów i hot-reload
+
+`AssetRegistry` przechowuje wpisy o stałej pojemności w arenie wywołującego. `AssetHandle` zawiera 8-bitowy typ, 12-bitowy indeks i 12-bitową generację. Obsługiwane typy to tekstura, audio, tileset i JSON. `asset_acquire` współdzieli aktywny wpis ścieżki/typu i zwiększa licznik referencji. `asset_release` unieważnia wpis dopiero po zwolnieniu ostatniej referencji; `asset_release_scene` zwalnia wszystkie aktywne wpisy.
+
+Generacje zwolnionych wpisów są zachowywane przy ponownym użyciu slotu, dlatego stary uchwyt nie może ponownie stać się ważny. `asset_data` zwraca bieżące bajty i rozmiar tylko dla aktywnego uchwytu. Zasoby zajmują pamięć areny do jej resetu; reload przydziela nową pamięć i nie udostępnia wiszącego wskaźnika przez uchwyt.
+
+Przy `ENGINE_DEVELOPER=ON` (`DEVELOPER=1`) `asset_hot_reload` ponownie wczytuje zmienione aktywne pliki. Niezerowe `force_all` pomija kontrolę znaczników czasu. Uchwyty i referencje pozostają stabilne podczas reloadu. Build produkcyjny zwraca `ENGINE_STATUS_INVALID_STATE` i nie wykonuje hot-reload.
+
+## Save/Load, CRC32 i migracje
+
+Plik zapisu zawiera wyłącznie dynamiczny stan przekazany przez wywołującego, nigdy statyczną definicję mapy. Stały nagłówek binarny zawiera magic, rozmiar nagłówka, `schema_version`, rozmiar payloadu i CRC32. `save_write_file` zapisuje `path.tmp`, opróżnia i zamyka plik, a następnie atomowo podmienia cel operacją właściwą dla platformy. Błąd przed podmianą zachowuje istniejący zapis.
+
+`save_read_file` waliduje magic, rozmiary, niezerową wersję i CRC przed zwróceniem payloadu w arenie. Uszkodzenie, obcięcie, nieobsługiwana nowsza wersja i brak migracji zwracają `ENGINE_STATUS_VALIDATION_ERROR`. Każda migracja konwertuje dokładnie jedną wersję do następnej przez `SaveMigrationStep`; zgodność wsteczna wymaga jawnego, przetestowanego kroku dla każdej obsługiwanej starej wersji. Nowe zapisy powinny używać bieżącej wersji schematu gry.
+
+Uruchom `./build/engine_assets_save_headless`, aby sprawdzić współdzielenie, stare uchwyty, zwolnienie sceny, wymuszony hot-reload, round-trip dynamicznego stanu bez zmiany mapy, uszkodzone CRC, nieobsługiwane wersje i migrację v1 do v2.

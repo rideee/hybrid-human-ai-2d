@@ -3,9 +3,9 @@
 **Polski:** [PROJECT_STATUS.pl.md](PROJECT_STATUS.pl.md)
 
 Last updated: **2026-12-07**  
-Current stage: **Stage 5 of 13 — Tilemaps, chunks, collision, and navigation**
+Current stage: **Stage 6 of 13 — Assets, hot-reload, and Save/Load**
 
-Overall state: **Stage 5 completed and verified on MSVC, GCC, and Clang; Stage 6 awaits user approval**
+Overall state: **Stage 6 implemented with headless tests; awaiting three-compiler CI verification**
 
 This file is the repository's persistent project memory. Update it with every completed task, blocker, decision affecting delivery, and stage transition. Keep the Polish version equivalent.
 
@@ -48,20 +48,25 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Added tilemap, physics, navigation, malformed JSON, and unreachable-exit headless tests.
 - [x] GitHub Actions run `47913863143` passed for commit `0ee41f5` on Windows/MSVC, Linux/GCC, and macOS/Clang, including all tilemap, physics, and navigation tests.
 - [x] Fixed downward AABB tile scanning and corrected geometric expectations in tests through CI verification.
+- [x] Implemented generational typed asset handles, path sharing, reference counts, and scene release.
+- [x] Implemented development hot-reload for textures, audio, tilesets, and JSON without invalidating handles.
+- [x] Implemented dynamic-state Save/Load with schema versions, CRC32, atomic replacement, and explicit migrations.
+- [x] Added asset/save round-trip, corruption, stale-handle, migration, and hot-reload tests with bilingual documentation.
 
 ## Not completed
 
 - [ ] Local builds remain unavailable because no C compiler or `nmake` is installed on the development machine; this does not block the accepted remote CI result.
-- [ ] Stages 6–12 have not started.
-- [ ] Assets, Save/Load, rendering, audio, editor, and production asset pipeline are not implemented yet.
+- [ ] Stage 6 requires a passing three-compiler CI run before acceptance.
+- [ ] Stages 7–12 have not started.
+- [ ] Rendering, audio, editor, and production asset pipeline are not implemented yet.
 
 ## Current blockers
 
-No stage-acceptance blockers remain. A local C compiler remains unavailable, so compilation and tests are verified through GitHub Actions.
+Stage 6 acceptance is waiting for remote CI. A local C compiler remains unavailable, so compilation and tests are verified through GitHub Actions.
 
 ## Next proposed action
 
-Ask for approval before Stage 6 — assets, hot-reload, and Save/Load; do not start it automatically.
+Publish Stage 6, confirm successful MSVC/GCC/Clang builds and tests, then record the result. Ask for approval before Stage 7; do not start it automatically.
 
 ## Stage register
 
@@ -73,7 +78,7 @@ Ask for approval before Stage 6 — assets, hot-reload, and Save/Load; do not st
 | 3 | ECS, reflection, and deterministic JSON | Completed; CI run `47901108933` passed on MSVC, GCC, and Clang |
 | 4 | Events, world flags, input, and animation | Completed; CI run `47906005695` passed on MSVC, GCC, and Clang |
 | 5 | Tilemaps, chunks, collision, and navigation | Completed; CI run `47913863143` passed on MSVC, GCC, and Clang |
-| 6 | Assets, hot-reload, and Save/Load | Not started; requires user approval |
+| 6 | Assets, hot-reload, and Save/Load | Implemented; awaiting CI verification |
 | 7 | Rendering, camera, and audio | Not started; requires user approval |
 | 8 | Editor foundation and Command Bus | Not started; requires user approval |
 | 9 | Map editor and dynamic Inspector | Not started; requires user approval |
