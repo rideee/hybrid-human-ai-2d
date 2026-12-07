@@ -3,6 +3,7 @@
 #define ENGINE_CAMERA_H
 
 #include "engine/reflection.h"
+#include "engine/types.h"
 
 typedef struct Camera2D {
     Vector2 position;
