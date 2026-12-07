@@ -3,9 +3,9 @@
 **English:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
 
 Ostatnia aktualizacja: **2026-12-07**  
-Bieżący etap: **Etap 3 z 13 — ECS, refleksja i deterministyczny JSON**
+Bieżący etap: **Etap 4 z 13 — Zdarzenia, flagi świata, wejście i animacje**
 
-Stan ogólny: **Etap 3 ukończony i zweryfikowany na MSVC, GCC i Clang; Etap 4 oczekuje na zgodę użytkownika**
+Stan ogólny: **Etap 4 zaimplementowany z testami headless; oczekiwanie na weryfikację CI na trzech kompilatorach**
 
 Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każdym ukończonym zadaniu, blokadzie, decyzji wpływającej na realizację i zmianie etapu. Polska i angielska wersja muszą być równoważne.
 
@@ -36,20 +36,25 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Dodano testy ECS, round-trip, deterministycznego zapisu i błędnych danych oraz dwujęzyczną dokumentację API.
 - [x] GitHub Actions `47901108933` przeszło dla commita `718da77` na Windows/MSVC, Linux/GCC i macOS/Clang, w tym wszystkie testy ECS i JSON.
 - [x] Dodano ręczne uruchamianie CI po tym, jak GitHub nie utworzył uruchomień dla push; pierwsze ręczne uruchomienie zakończyło się błędem startu bez zadań, a ponowienie przeszło.
+- [x] Zaimplementowano zdarzenia FIFO o stałej pojemności i stabilnych sekwencjach oraz 256-bitowe flagi świata.
+- [x] Zaimplementowano mapowanie akcji logicznych, bufor wejścia, Coyote Time oraz nagrywanie/odtwarzanie wejścia na arenie.
+- [x] Zaimplementowano stany i przejścia animacji z LOOP, ONCE, PING_PONG i unikalnymi zdarzeniami oznaczonych klatek.
+- [x] Dodano testy determinizmu i granic gameplay oraz dwujęzyczną dokumentację API.
 
 ## Niewykonane
 
 - [ ] Lokalne buildy pozostają niedostępne, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`; nie blokuje to zaakceptowanego zdalnego wyniku CI.
-- [ ] Etapy 4–12 nie zostały rozpoczęte.
-- [ ] Moduły gameplay, rendering, audio, edytor i produkcyjny pipeline zasobów nie są jeszcze zaimplementowane.
+- [ ] Etap 4 wymaga zaliczonego CI na trzech kompilatorach przed odbiorem.
+- [ ] Etapy 5–12 nie zostały rozpoczęte.
+- [ ] Tilemapy, fizyka, rendering, audio, edytor i produkcyjny pipeline zasobów nie są jeszcze zaimplementowane.
 
 ## Bieżące blokady
 
-Nie pozostały blokady odbioru etapu. Lokalny kompilator C nadal jest niedostępny, dlatego kompilacja i testy są weryfikowane przez GitHub Actions.
+Odbiór Etapu 4 oczekuje na zdalne CI. Lokalny kompilator C nadal jest niedostępny, dlatego kompilacja i testy są weryfikowane przez GitHub Actions.
 
 ## Następna proponowana czynność
 
-Zapytać o zgodę na Etap 4 — zdarzenia, flagi świata, wejście i animacje; nie rozpoczynać go automatycznie.
+Opublikować Etap 4, potwierdzić buildy i testy MSVC/GCC/Clang, a następnie zapisać wynik. Przed Etapem 5 zapytać o zgodę; nie rozpoczynać go automatycznie.
 
 ## Rejestr etapów
 
@@ -59,7 +64,7 @@ Zapytać o zgodę na Etap 4 — zdarzenia, flagi świata, wejście i animacje; n
 | 1 | Rdzeń, areny i deterministyczna pętla | Ukończony; CI zaliczone na MSVC, GCC i Clang |
 | 2 | Diagnostyka, logi i profilowanie | Ukończony; CI zaliczone na MSVC, GCC i Clang |
 | 3 | ECS, refleksja i deterministyczny JSON | Ukończony; CI `47901108933` zaliczone na MSVC, GCC i Clang |
-| 4 | Zdarzenia, flagi świata, wejście i animacje | Nierozpoczęty; wymaga zgody użytkownika |
+| 4 | Zdarzenia, flagi świata, wejście i animacje | Zaimplementowany; oczekuje na CI |
 | 5 | Tilemapy, chunki, kolizje i nawigacja | Nierozpoczęty; wymaga zgody użytkownika |
 | 6 | Zasoby, hot-reload i Save/Load | Nierozpoczęty; wymaga zgody użytkownika |
 | 7 | Rendering, kamera i audio | Nierozpoczęty; wymaga zgody użytkownika |

@@ -138,3 +138,26 @@ status = json_read_struct(&CHARACTER_DESCRIPTOR, buffer, strlen(buffer), &restor
 `ENGINE_STATUS_VALIDATION_ERROR` oznacza nieprawidłowy JSON lub niezgodność ze schematem. `ENGINE_STATUS_BUFFER_TOO_SMALL` oznacza zbyt mały bufor wyjściowy. cJSON 1.7.19 jest dołączony na licencji MIT. Jego alokacje są ograniczone do parsowania i zapisu JSON poza tickiem symulacji; trwały bufor wyjściowy dostarcza wywołujący.
 
 Uruchom `./build/engine_ecs_json_headless`, aby sprawdzić generacje, sparse/dense, round-trip, determinizm i walidację.
+
+
+## Zdarzenia i flagi świata
+
+`EventQueue` jest inicjalizowana z bieżącej areny Frame/Scratch i ma stałą pojemność. Publikowanie dopisuje zdarzenie z monotonicznie rosnącym numerem sekwencji. `event_peek` i `event_consume` zachowują kolejność FIFO; konsumpcja przesuwa kursor i nigdy nie zwraca tego samego zdarzenia ponownie. `event_queue_clear` resetuje kolejkę dla nowej klatki. Wbudowane typy obejmują triggery, śmierć, interakcje, przełączniki i oznaczone klatki animacji; wartości od `ENGINE_EVENT_USER` są przeznaczone dla gry.
+
+`WorldFlags` zawiera dokładnie 256 bitów. `world_flags_set`, `world_flags_toggle` i `world_flags_get` korzystają ze stabilnych indeksów od 0 do 255. Mutacja poza zakresem zwraca `ENGINE_STATUS_INVALID_ARGUMENT`.
+
+## Wejście, buforowanie i replay
+
+`InputActionMap` przypisuje maksymalnie cztery kontrolki klawiatury lub gamepada do każdej z 64 akcji logicznych. Gameplay odczytuje akcje zamiast fizycznych kontrolek. `input_update` wywołuje się dokładnie raz na stały tick; funkcja wyznacza stan down, pressed, released i bufora. Naciśnięcie zapełnia skonfigurowany bufor wejścia; starsze wartości są starzone przed dodaniem nowych naciśnięć. `input_consume_buffer` blokuje ponowne użycie po zaakceptowaniu akcji przez grę.
+
+Coyote Time również działa na tickach. Wywołanie `input_update_coyote` z niezerową wartością grounded odnawia skonfigurowany przedział. Po opuszczeniu ziemi `input_update` starzeje licznik, a `input_can_use_coyote` zwraca pozostałe ticki.
+
+`InputScript` przechowuje pełne stany `InputPhysicalState` dla kolejnych klatek w arenie dostarczonej przez wywołującego. Nagrywanie i sekwencyjne odtwarzanie korzystają z tej samej logiki `input_update`, dzięki czemu klawiatura, gamepad i replay sterują tymi samymi systemami gry. Odtworzenie poza końcem nagrania zwraca `ENGINE_STATUS_INVALID_STATE`.
+
+## Animacje
+
+`AnimationClip` wskazuje klatki sprite sheet z niezerowym czasem trwania mierzonym w tickach. Tryby to `ANIMATION_LOOP`, `ANIMATION_ONCE` i `ANIMATION_PING_PONG`. `AnimationController` wybiera nazwane stany przez `animation_request_state`; żądanie aktywnego stanu niczego nie zmienia, a zmiana stanu restartuje nowy klip.
+
+`animation_update` przesuwa animację o jeden tick i publikuje `ENGINE_EVENT_ON_ANIM_FRAME` dokładnie raz przy wejściu w oznaczoną klatkę. ONCE zatrzymuje się na ostatniej klatce i ustawia `finished`; LOOP zawija odtwarzanie; PING_PONG odwraca kierunek na końcach bez duplikowania skrajnej klatki. Przy oznaczonych klatkach wywołujący musi dostarczyć poprawną kolejkę zdarzeń.
+
+Uruchom `./build/engine_gameplay_headless`, aby sprawdzić FIFO i pojemność, wszystkie pozycje 256 flag, granice bufora i Coyote Time, determinizm replay klawiatury/gamepada, przejścia stanów, LOOP, zakończenie ONCE, kolejność PING_PONG i unikalność zdarzeń animacji.

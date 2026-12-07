@@ -8,7 +8,7 @@ The complete goal, scope, and delivery plan are available in [PROJECT_GOAL.md](P
 
 ## Project status
 
-**Stages 0–3 are complete**. Arena-backed Sparse Set ECS, generational entities, reflection descriptors, and strict sorted JSON passed CI on MSVC, GCC, and Clang. Stage 4 awaits user approval.
+**Stages 0–3 are complete**. Stage 4 adds deterministic event queues, 256 world flags, keyboard/gamepad action mapping, input buffering, Coyote Time, input replay, and tick-based animation states. Stage 4 awaits CI verification.
 
 Further modules will be added according to the stages in the plan. The editor, Raylib, and Nuklear are not yet required to build the core; cJSON 1.7.19 is vendored for deterministic JSON.
 

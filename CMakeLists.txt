@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 
 project(
     HybridHumanAI2D
-    VERSION 0.4.0
+    VERSION 0.5.0
     DESCRIPTION "Modular C11 2D game engine with LLM-first tooling"
     LANGUAGES C
 )
@@ -24,8 +24,11 @@ add_library(engine_core STATIC
     src/core/arena.c
     src/core/core.c
     src/core/json.c
+    src/core/events.c
     src/diagnostics/diagnostics.c
     src/ecs/ecs.c
+    src/input/input.c
+    src/animation/animation.c
 )
 target_link_libraries(engine_core PUBLIC cjson)
 
@@ -87,10 +90,17 @@ if(ENGINE_BUILD_TESTS)
     target_link_libraries(engine_ecs_json_headless PRIVATE HybridHumanAI2D::engine_core)
     engine_enable_warnings(engine_ecs_json_headless)
 
+    add_executable(engine_gameplay_headless
+        tools_cli/test_gameplay_headless.c
+    )
+    target_link_libraries(engine_gameplay_headless PRIVATE HybridHumanAI2D::engine_core)
+    engine_enable_warnings(engine_gameplay_headless)
+
     add_test(NAME headless_self_test COMMAND engine_headless --self-test)
     add_test(NAME memory_headless COMMAND engine_memory_headless)
     add_test(NAME diagnostics_headless COMMAND engine_diagnostics_headless)
     add_test(NAME ecs_json_headless COMMAND engine_ecs_json_headless)
+    add_test(NAME gameplay_headless COMMAND engine_gameplay_headless)
     add_test(NAME headless_version COMMAND engine_headless --version)
     set_tests_properties(headless_version PROPERTIES
         PASS_REGULAR_EXPRESSION "engine_headless ${PROJECT_VERSION}"

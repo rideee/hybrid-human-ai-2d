@@ -8,7 +8,7 @@ Pełny cel, zakres i plan znajdują się w [CEL_PROJEKTU.md](CEL_PROJEKTU.md).
 
 ## Status projektu
 
-**Etapy 0–3 są ukończone**. Sparse Set ECS na arenie, generacje encji, deskryptory refleksji i ścisły sortowany JSON przeszły CI na MSVC, GCC i Clang. Etap 4 oczekuje na zgodę użytkownika.
+**Etapy 0–3 są ukończone**. Etap 4 dodaje deterministyczne kolejki zdarzeń, 256 flag świata, mapowanie akcji klawiatury/gamepada, buforowanie wejścia, Coyote Time, replay i animacje stanowe oparte na tickach. Etap 4 oczekuje na weryfikację CI.
 
 Kolejne moduły będą dodawane zgodnie z etapami w planie. Edytor, Raylib i Nuklear nie są jeszcze wymagane do zbudowania rdzenia; cJSON 1.7.19 jest dołączone do repozytorium na potrzeby deterministycznego JSON.
 

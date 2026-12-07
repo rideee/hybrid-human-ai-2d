@@ -138,3 +138,26 @@ status = json_read_struct(&CHARACTER_DESCRIPTOR, buffer, strlen(buffer), &restor
 `ENGINE_STATUS_VALIDATION_ERROR` reports invalid JSON or schema mismatch. `ENGINE_STATUS_BUFFER_TOO_SMALL` reports insufficient output capacity. cJSON 1.7.19 is vendored under its MIT license. Its allocations are confined to JSON parsing/printing outside the simulation tick; the caller supplies the persistent output buffer.
 
 Run `./build/engine_ecs_json_headless` for generation, sparse/dense, round-trip, determinism, and validation tests.
+
+
+## Events and world flags
+
+`EventQueue` is initialized from the current Frame/Scratch arena with fixed capacity. Publishing appends an event with a monotonically increasing sequence number. `event_peek` and `event_consume` preserve FIFO order; consumption advances a cursor and never returns the same event twice. `event_queue_clear` resets the queue for a new frame. Built-in types cover triggers, death, interaction, switches, and marked animation frames; values from `ENGINE_EVENT_USER` upward are game-specific.
+
+`WorldFlags` contains exactly 256 bits. `world_flags_set`, `world_flags_toggle`, and `world_flags_get` use stable indices from 0 through 255. Out-of-range mutation returns `ENGINE_STATUS_INVALID_ARGUMENT`.
+
+## Input, buffering, and replay
+
+`InputActionMap` maps up to four keyboard or gamepad controls to each of 64 logical actions. Gameplay reads actions rather than physical controls. `input_update` is called exactly once per fixed tick and derives down, pressed, released, and buffer state. A press fills the configured input buffer; older buffer values age before new presses are inserted. `input_consume_buffer` prevents reuse after the game accepts an action.
+
+Coyote Time is also tick-based. Call `input_update_coyote` with a nonzero grounded value to refresh the configured interval. Leaving the ground lets `input_update` age it; `input_can_use_coyote` reports remaining ticks.
+
+`InputScript` stores complete `InputPhysicalState` frames in caller-provided arena storage. Recording and sequential playback use identical `input_update` logic, so keyboard, gamepad, and replay can drive the same game systems. Playback past the recording returns `ENGINE_STATUS_INVALID_STATE`.
+
+## Animations
+
+An `AnimationClip` references sprite-sheet frames with nonzero durations measured in ticks. Modes are `ANIMATION_LOOP`, `ANIMATION_ONCE`, and `ANIMATION_PING_PONG`. `AnimationController` selects named states through `animation_request_state`; requesting the active state is a no-op, while changing states restarts the new clip.
+
+`animation_update` advances one tick and publishes `ENGINE_EVENT_ON_ANIM_FRAME` exactly once when entering a marked frame. ONCE stops on its last frame and sets `finished`; LOOP wraps; PING_PONG reverses at endpoints without duplicating an endpoint. Callers must provide a valid event queue when marked frames are used.
+
+Run `./build/engine_gameplay_headless` for FIFO/capacity, all 256 flag positions, input-buffer and Coyote boundaries, keyboard/gamepad replay determinism, state transitions, LOOP, ONCE completion, PING_PONG order, and animation-event uniqueness.

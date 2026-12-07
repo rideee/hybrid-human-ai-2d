@@ -3,9 +3,9 @@
 **Polski:** [PROJECT_STATUS.pl.md](PROJECT_STATUS.pl.md)
 
 Last updated: **2026-12-07**  
-Current stage: **Stage 3 of 13 — ECS, reflection, and deterministic JSON**
+Current stage: **Stage 4 of 13 — Events, world flags, input, and animation**
 
-Overall state: **Stage 3 completed and verified on MSVC, GCC, and Clang; Stage 4 awaits user approval**
+Overall state: **Stage 4 implemented with headless tests; awaiting three-compiler CI verification**
 
 This file is the repository's persistent project memory. Update it with every completed task, blocker, decision affecting delivery, and stage transition. Keep the Polish version equivalent.
 
@@ -36,20 +36,25 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Added ECS, round-trip, deterministic-output, and invalid-data tests with bilingual API documentation.
 - [x] GitHub Actions run `47901108933` passed for commit `718da77` on Windows/MSVC, Linux/GCC, and macOS/Clang, including all ECS and JSON tests.
 - [x] Added manual CI dispatch after GitHub failed to create push runs; an initial manual run failed at startup without creating jobs, and the retry passed.
+- [x] Implemented fixed-capacity FIFO events with stable sequence numbers and 256-bit world flags.
+- [x] Implemented logical action mapping, input buffering, Coyote Time, and arena-backed input recording/playback.
+- [x] Implemented animation states and transitions with LOOP, ONCE, PING_PONG, and unique marked-frame events.
+- [x] Added gameplay determinism/boundary tests and bilingual API documentation.
 
 ## Not completed
 
 - [ ] Local builds remain unavailable because no C compiler or `nmake` is installed on the development machine; this does not block the accepted remote CI result.
-- [ ] Stages 4–12 have not started.
-- [ ] Gameplay modules, rendering, audio, editor, and production asset pipeline are not implemented yet.
+- [ ] Stage 4 requires a passing three-compiler CI run before acceptance.
+- [ ] Stages 5–12 have not started.
+- [ ] Tilemaps, physics, rendering, audio, editor, and production asset pipeline are not implemented yet.
 
 ## Current blockers
 
-No stage-acceptance blockers remain. A local C compiler remains unavailable, so compilation and tests are verified through GitHub Actions.
+Stage 4 acceptance is waiting for remote CI. A local C compiler remains unavailable, so compilation and tests are verified through GitHub Actions.
 
 ## Next proposed action
 
-Ask for approval before Stage 4 — events, world flags, input, and animation; do not start it automatically.
+Publish Stage 4, confirm successful MSVC/GCC/Clang builds and tests, then record the result. Ask for approval before Stage 5; do not start it automatically.
 
 ## Stage register
 
@@ -59,7 +64,7 @@ Ask for approval before Stage 4 — events, world flags, input, and animation; d
 | 1 | Core, arenas, and deterministic loop | Completed; CI passed on MSVC, GCC, and Clang |
 | 2 | Diagnostics, logging, and profiling | Completed; CI passed on MSVC, GCC, and Clang |
 | 3 | ECS, reflection, and deterministic JSON | Completed; CI run `47901108933` passed on MSVC, GCC, and Clang |
-| 4 | Events, world flags, input, and animation | Not started; requires user approval |
+| 4 | Events, world flags, input, and animation | Implemented; awaiting CI verification |
 | 5 | Tilemaps, chunks, collision, and navigation | Not started; requires user approval |
 | 6 | Assets, hot-reload, and Save/Load | Not started; requires user approval |
 | 7 | Rendering, camera, and audio | Not started; requires user approval |
