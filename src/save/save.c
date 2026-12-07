@@ -108,7 +108,6 @@ EngineStatus ENGINE_CALL save_read_file(const char *path,
                                        SaveData *save)
 {
     FILE *file;
-    unsigned char header[SAVE_HEADER_SIZE];
     unsigned char *file_data = NULL;
     void *payload;
     size_t file_size;
