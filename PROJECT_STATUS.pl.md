@@ -5,7 +5,7 @@
 Ostatnia aktualizacja: **2026-12-07**  
 Bieżący etap: **Etap 7 z 13 — Rendering, kamera i audio**
 
-Stan ogólny: **Etap 7 zaimplementowany; kompilacja i testy oczekują na weryfikację GitHub Actions**
+Stan ogólny: **Etap 7 ukończony i zweryfikowany na MSVC, GCC i Clang; Etap 8 oczekuje na zgodę użytkownika**
 
 Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każdym ukończonym zadaniu, blokadzie, decyzji wpływającej na realizację i zmianie etapu. Polska i angielska wersja muszą być równoważne.
 
@@ -58,21 +58,23 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Zaimplementowano wygładzanie, deadzone, clamp, deterministyczny shake, parallaksę i konwersję screen-to-world kamery.
 - [x] Zaimplementowano głosy PCM o stałej pojemności, grupy MUSIC/SFX/UI, głośność, miksowanie mono/stereo, pętle, saturację i zatrzymywanie sceny.
 - [x] Dołączono Raylib 5.5 i nieprzezroczysty opcjonalny adapter platformy dla tekstur, dźwięków i strumieniowanej muzyki z rejestru zasobów.
-- [x] Dodano testy render/audio headless i kompilację opcjonalnego adaptera w CI; wyniki nie są jeszcze zweryfikowane.
+- [x] Dodano testy render/audio headless i kompilację opcjonalnego adaptera w CI.
+- [x] GitHub Actions `47925837695` przeszło dla commita `e4eeb85` na Windows/MSVC, Linux/GCC i macOS/Clang, w tym wszystkie dziewięć testów i kompilację adaptera Raylib.
+- [x] Poprawiono metadane pakietu dostawcy, zależność nagłówka kamery i test offsetów batchy uwzględniający culling podczas weryfikacji CI.
 
 ## Niewykonane
 
 - [ ] Lokalne buildy pozostają niedostępne, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`; nie blokuje to zaakceptowanego zdalnego wyniku CI.
-- [ ] Etap 7 nie przeszedł CI i nie został odebrany; etapy 8–12 nie zostały rozpoczęte.
+- [ ] Etapy 8–12 nie zostały rozpoczęte.
 - [ ] Edytor i produkcyjny pipeline zasobów nie są jeszcze zaimplementowane.
 
 ## Bieżące blokady
 
-Lokalny kompilator C nadal jest niedostępny. Odbiór Etapu 7 oczekuje na sukces GitHub Actions na MSVC, GCC i Clang, w tym kompilację adaptera Raylib.
+Nie pozostały blokady odbioru etapu. Lokalny kompilator C nadal jest niedostępny, dlatego kompilacja i testy są weryfikowane przez GitHub Actions.
 
 ## Następna proponowana czynność
 
-Opublikować Etap 7, uruchomić CI, poprawić błędy i zapisać odbiór dopiero po sukcesie wszystkich trzech zadań.
+Zapytać o zgodę na Etap 8 — fundament edytora i Command Bus; nie rozpoczynać go automatycznie.
 
 ## Rejestr etapów
 
@@ -85,7 +87,7 @@ Opublikować Etap 7, uruchomić CI, poprawić błędy i zapisać odbiór dopiero
 | 4 | Zdarzenia, flagi świata, wejście i animacje | Ukończony; CI `47906005695` zaliczone na MSVC, GCC i Clang |
 | 5 | Tilemapy, chunki, kolizje i nawigacja | Ukończony; CI `47913863143` zaliczone na MSVC, GCC i Clang |
 | 6 | Zasoby, hot-reload i Save/Load | Ukończony; CI `47920999329` zaliczone na MSVC, GCC i Clang |
-| 7 | Rendering, kamera i audio | Zaimplementowany; oczekuje na weryfikację CI |
+| 7 | Rendering, kamera i audio | Ukończony; CI `47925837695` zaliczone na MSVC, GCC i Clang |
 | 8 | Fundament edytora i Command Bus | Nierozpoczęty; wymaga zgody użytkownika |
 | 9 | Edytor map i dynamiczny Inspektor | Nierozpoczęty; wymaga zgody użytkownika |
 | 10 | On-Demand Tooling i narzędzie wzorcowe | Nierozpoczęty; wymaga zgody użytkownika |
@@ -118,6 +120,8 @@ Opublikować Etap 7, uruchomić CI, poprawić błędy i zapisać odbiór dopiero
 | 2026-12-07 | `622c324` | Zapisano odbiór Etapu 5 |
 | 2026-12-07 | `d9d6229` | Etap 6: zasoby, hot-reload, wersjonowane zapisy, testy i dwujęzyczna dokumentacja API |
 | 2026-12-07 | `b4998ea` | Końcowe przenośne poprawki zasobów/zapisów; CI `47920999329` zaliczone na trzech kompilatorach |
+| 2026-12-07 | `607aa64` | Etap 7: rendering, kamera, audio, adapter Raylib, testy i dwujęzyczna dokumentacja |
+| 2026-12-07 | `e4eeb85` | Końcowe poprawki CI Etapu 7; uruchomienie `47925837695` zaliczone na trzech kompilatorach |
 
 ## Procedura aktualizacji
 

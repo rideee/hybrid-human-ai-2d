@@ -246,13 +246,13 @@ Each stage ends with a working, compiling, and verified increment. The next stag
 
 **Scope**
 
-- [ ] Integrate Raylib 5.5 exclusively in the platform layer.
-- [ ] Implement sprite and tile batching sorted by Z layer and texture.
-- [ ] Add position interpolation between ticks.
-- [ ] Implement the camera: smoothing, deadzone, clamp, and screen-shake.
-- [ ] Add SFX and music playback, PCM buffers, and a channel mixer.
-- [ ] Add basic volume control, audio groups, and stopping sounds on scene change.
-- [ ] Integrate the Asset Registry with textures and audio.
+- [x] Integrate Raylib 5.5 exclusively in the platform layer.
+- [x] Implement sprite and tile batching sorted by Z layer and texture.
+- [x] Add position interpolation between ticks.
+- [x] Implement the camera: smoothing, deadzone, clamp, and screen-shake.
+- [x] Add SFX and music playback, PCM buffers, and a channel mixer.
+- [x] Add basic volume control, audio groups, and stopping sounds on scene change.
+- [x] Integrate the Asset Registry with textures and audio.
 
 **Acceptance Criteria**
 

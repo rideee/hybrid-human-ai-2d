@@ -8,7 +8,7 @@ The complete goal, scope, and delivery plan are available in [PROJECT_GOAL.md](P
 
 ## Project status
 
-**Stages 0–6 are complete and verified**. Stage 7 is implemented and awaiting CI acceptance: deterministic sprite/tile batching, camera controls, PCM mixing, and an optional Raylib 5.5 adapter.
+**Stages 0–7 are complete and verified**. Deterministic sprite/tile batching, camera controls, PCM mixing, and the optional Raylib 5.5 adapter passed CI on MSVC, GCC, and Clang. Stage 8 awaits user approval.
 
 Raylib and Nuklear are not required to build the core. Raylib 5.5 is vendored for the optional platform target; cJSON 1.7.19 is vendored for deterministic JSON.
 

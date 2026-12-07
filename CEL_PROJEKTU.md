@@ -246,13 +246,13 @@ Każdy etap kończy się działającym, kompilującym i sprawdzonym przyrostem. 
 
 **Zakres**
 
-- [ ] Zintegrować Raylib 5.5 wyłącznie w warstwie platformowej.
-- [ ] Zaimplementować batching sprite’ów i kafelków z sortowaniem po warstwie Z i teksturze.
-- [ ] Dodać interpolację pozycji między tickami.
-- [ ] Zaimplementować kamerę: smoothing, deadzone, clamp i screen-shake.
-- [ ] Dodać odtwarzanie SFX i muzyki, bufory PCM oraz mikser kanałowy.
-- [ ] Dodać podstawową kontrolę głośności, grup audio i zatrzymywanie dźwięków przy zmianie sceny.
-- [ ] Zintegrować Asset Registry z teksturami i audio.
+- [x] Zintegrować Raylib 5.5 wyłącznie w warstwie platformowej.
+- [x] Zaimplementować batching sprite’ów i kafelków z sortowaniem po warstwie Z i teksturze.
+- [x] Dodać interpolację pozycji między tickami.
+- [x] Zaimplementować kamerę: smoothing, deadzone, clamp i screen-shake.
+- [x] Dodać odtwarzanie SFX i muzyki, bufory PCM oraz mikser kanałowy.
+- [x] Dodać podstawową kontrolę głośności, grup audio i zatrzymywanie dźwięków przy zmianie sceny.
+- [x] Zintegrować Asset Registry z teksturami i audio.
 
 **Kryteria odbioru**
 
