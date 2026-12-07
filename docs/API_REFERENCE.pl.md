@@ -2,7 +2,7 @@
 
 **English:** [API_REFERENCE.md](API_REFERENCE.md)
 
-Aktualna wersja kontraktu: `0.8.0`, generacja ABI `0`.
+Aktualna wersja kontraktu: `0.9.0`, generacja ABI `0`.
 
 ## Własność pamięci
 
@@ -226,3 +226,22 @@ Konfiguracja z `-DENGINE_WITH_RAYLIB=ON` buduje `engine_raylib`. Domyślny build
 Adapter wczytuje tekstury, dźwięki i muzykę z bieżących bajtów rejestru, używając rozszerzenia ścieżki zasobu. `raylib_platform_draw` przekazuje zakończoną kolejkę w trybie kamery 2D Raylib, stosując ten sam culling i grupowanie Z/tekstura co `render_measure`. SFX/UI używają `Sound`, a muzyka strumieniowanego `Music`. Zastosuj głośności miksera przez `raylib_platform_set_volumes`, obsługuj strumienie przez `raylib_platform_update_audio`, a przed zwolnieniem zasobów sceny zatrzymaj odtwarzanie przez `raylib_platform_stop_scene`. Po hot-reload zasobu wywołaj `raylib_platform_unload` i odpowiednią funkcję wczytującą, aby odświeżyć dane GPU/audio. Raylib 5.5 jest dołączony na licencji zlib.
 
 Uruchom `./build/engine_render_audio_headless`, aby sprawdzić kolejność, batching atlasów, culling, interpolację, granice kamery, deadzone, deterministyczny shake, parallaksę, konwersję współrzędnych, kanały PCM, grupy, głośność, pętle, saturację, zatrzymanie sceny i stare uchwyty. CI kompiluje także opcjonalny adapter na MSVC, GCC i Clang.
+
+
+## Fundament edytora i Command Bus
+
+`engine_editor_core` zawiera logikę edytora niezależną od GUI i nie jest linkowany do `engine_core` ani `engine_game`. `EditorCommand` dostarcza trwałe callbacki `execute`/`undo` i dane użytkownika. `EditorCommandBus` przechowuje historię o stałej pojemności w arenie wywołującego. Wykonanie komendy po Undo odcina gałąź redo; nieudana akcja nie przesuwa historii, a pełna historia odrzuca komendę przed wykonaniem.
+
+`editor_edit_tile` jest ścieżką edycji mapy: zachowuje poprzedni kafel, wykonuje zmianę przez bus i obsługuje Undo/Redo bez drugiej ścieżki mutacji w edytorze. Zmiana selekcji i overlayów jest stanem widoku, a nie komendą edycji świata.
+
+`EditorState` rozpoczyna w EDIT. `editor_enter_play` zapisuje migawkę bajtów dynamicznej sceny wywołującego. PLAY wykonuje kroki przez `editor_advance`; PAUSE pozwala na dokładnie jeden callback przez `editor_step_frame`; `editor_resume` wznawia PLAY. `editor_return_to_edit` przywraca migawkę, pozostawiając edytowaną mapę i historię komend. Funkcje edycji świata i historii odrzucają wywołania poza EDIT.
+
+`EditorSelection` identyfikuje encję albo kafel/warstwę. Bity overlayów obejmują Grid, Hitboxes, AI Paths, Trigger Zones i Light Bounds. `editor_project_write_json` serializuje wersję schematu, selekcję i overlaye przez `EDITOR_PROJECT_DESCRIPTOR`; `editor_save_project` atomowo zapisuje deterministyczny JSON z posortowanymi kluczami.
+
+## Edytor Nuklear i Release gry
+
+Przy `ENGINE_WITH_RAYLIB=ON`, `ENGINE_BUILD_EDITOR=ON` i `ENGINE_DEVELOPER=ON` CMake buduje `engine_editor`. Nuklear występuje wyłącznie w jego celu wsparcia i pliku wykonywalnym. Edytor udostępnia scenę kafli, wybór encji/kafli, Inspector, kontrolę trybów, Step Frame, Undo/Redo, pędzle kafli, przełączniki overlayów i zapis projektu jedną komendą. `EditorNuklear` jest nieprzezroczysty; konwersja wierzchołków oraz backend wejścia/renderowania Raylib pozostają poza rdzeniem.
+
+`engine_game` linkuje wyłącznie `engine_core`. CI konfiguruje i buduje ten cel z `ENGINE_DEVELOPER=OFF`, `ENGINE_WITH_RAYLIB=OFF` i wyłączonymi testami, sprawdzając, że Release gry nie wymaga edytora ani Nuklear.
+
+Uruchom `./build/engine_editor_headless`, aby sprawdzić rozgałęzienia komend, Do/Undo/Redo kafli, przywracanie migawki PLAY, PAUSE i Step, selekcję, wszystkie overlaye, walidację/determinizm JSON i atomowy zapis.

@@ -40,3 +40,9 @@ jobs:
 
       - name: Test
         run: ctest --test-dir build -C Debug --output-on-failure
+
+      - name: Configure editor-free Release game
+        run: cmake -S . -B build-release -DENGINE_DEVELOPER=OFF -DENGINE_WITH_RAYLIB=OFF -DENGINE_BUILD_EDITOR=ON -DENGINE_BUILD_TESTS=OFF -DENGINE_BUILD_GAME=ON
+
+      - name: Build editor-free Release game
+        run: cmake --build build-release --target engine_game --config Release

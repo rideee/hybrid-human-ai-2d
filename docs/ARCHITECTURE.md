@@ -10,13 +10,10 @@ Silnik jest podzielony na niezależny rdzeń symulacji, warstwę danych i zasob�
 
 ```text
 engine_core (static C11) ─┬── engine_headless
-                          └── engine_raylib (opcjonalny adapter Raylib 5.5)
-
-W kolejnych etapach:
-engine_core ─┬── engine_headless
-             ├── engine_raylib
-             ├── engine_editor (Raylib + Nuklear, DEVELOPER=1)
-             └── engine_game (Release, bez edytora i hot-reloadu)
+                          ├── engine_game (Release, bez edytora)
+                          ├── engine_raylib (opcjonalny adapter Raylib 5.5)
+                          └── engine_editor_core ── engine_editor
+                                                   (Raylib + Nuklear, DEVELOPER=1)
 ```
 
 `engine_core` jest biblioteką statyczną. `engine_headless` stanowi podstawę automatycznej walidacji i zwraca niezerowy kod wyjścia przy błędzie. Cele graficzne nie mogą być wymagane do zbudowania testów rdzenia.

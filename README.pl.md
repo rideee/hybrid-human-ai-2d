@@ -8,7 +8,7 @@ Pełny cel, zakres i plan znajdują się w [CEL_PROJEKTU.md](CEL_PROJEKTU.md).
 
 ## Status projektu
 
-**Etapy 0–7 są ukończone i zweryfikowane**. Deterministyczny batching sprite’ów/kafli, sterowanie kamerą, mikser PCM i opcjonalny adapter Raylib 5.5 przeszły CI na MSVC, GCC i Clang. Etap 8 oczekuje na zgodę użytkownika.
+**Etapy 0–7 są ukończone i zweryfikowane**. Etap 8 jest zaimplementowany i oczekuje na odbiór CI: tryby i migawki edytora, Undo/Redo Command Bus, selekcja, overlaye, deterministyczny zapis projektu i cel edytora Nuklear.
 
 Raylib i Nuklear nie są wymagane do zbudowania rdzenia. Raylib 5.5 jest dołączony do repozytorium dla opcjonalnego celu platformowego, a cJSON 1.7.19 dla deterministycznego JSON.
 

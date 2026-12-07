@@ -3,9 +3,9 @@
 **Polski:** [PROJECT_STATUS.pl.md](PROJECT_STATUS.pl.md)
 
 Last updated: **2026-12-07**  
-Current stage: **Stage 7 of 13 — Rendering, camera, and audio**
+Current stage: **Stage 8 of 13 — Editor foundation and Command Bus**
 
-Overall state: **Stage 7 completed and verified on MSVC, GCC, and Clang; Stage 8 awaits user approval**
+Overall state: **Stage 8 implemented; compilation and tests await GitHub Actions verification**
 
 This file is the repository's persistent project memory. Update it with every completed task, blocker, decision affecting delivery, and stage transition. Keep the Polish version equivalent.
 
@@ -61,20 +61,25 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Added render/audio headless tests and enabled optional adapter compilation in CI.
 - [x] GitHub Actions run `47925837695` passed for commit `e4eeb85` on Windows/MSVC, Linux/GCC, and macOS/Clang, including all nine tests and Raylib adapter compilation.
 - [x] Corrected vendored package metadata, a camera header dependency, and the culling-aware batch-offset test during CI verification.
+- [x] Implemented fixed-capacity Command Bus history, branch truncation, tile Do/Undo/Redo, and GUI-independent editor state.
+- [x] Implemented EDIT/PLAY/PAUSE/Step modes with dynamic-scene snapshot restoration, entity/tile selection, and five debug overlays.
+- [x] Implemented deterministic reflected project JSON and atomic editor saving.
+- [x] Added the Nuklear/Raylib `engine_editor` with scene, Inspector, mode controls, brushes, and saving.
+- [x] Added an editor-free `engine_game` target, Release CI check, and editor headless tests; results are not yet verified.
 
 ## Not completed
 
 - [ ] Local builds remain unavailable because no C compiler or `nmake` is installed on the development machine; this does not block the accepted remote CI result.
-- [ ] Stages 8–12 have not started.
-- [ ] Editor and production asset pipeline are not implemented yet.
+- [ ] Stage 8 has not passed CI and has not been accepted; stages 9–12 have not started.
+- [ ] The production asset pipeline and advanced map/Inspector editing are not implemented yet.
 
 ## Current blockers
 
-No stage-acceptance blockers remain. A local C compiler remains unavailable, so compilation and tests are verified through GitHub Actions.
+A local C compiler remains unavailable. Stage 8 acceptance is pending successful GitHub Actions jobs on MSVC, GCC, and Clang, including Nuklear editor and editor-free Release game builds.
 
 ## Next proposed action
 
-Ask for approval before Stage 8 — editor foundation and Command Bus; do not start it automatically.
+Publish Stage 8, dispatch CI, correct any failures, and record acceptance only after all three jobs pass.
 
 ## Stage register
 
@@ -88,7 +93,7 @@ Ask for approval before Stage 8 — editor foundation and Command Bus; do not st
 | 5 | Tilemaps, chunks, collision, and navigation | Completed; CI run `47913863143` passed on MSVC, GCC, and Clang |
 | 6 | Assets, hot-reload, and Save/Load | Completed; CI run `47920999329` passed on MSVC, GCC, and Clang |
 | 7 | Rendering, camera, and audio | Completed; CI run `47925837695` passed on MSVC, GCC, and Clang |
-| 8 | Editor foundation and Command Bus | Not started; requires user approval |
+| 8 | Editor foundation and Command Bus | Implemented; CI verification pending |
 | 9 | Map editor and dynamic Inspector | Not started; requires user approval |
 | 10 | On-Demand Tooling and reference tool | Not started; requires user approval |
 | 11 | Production pipeline and vertical slice | Not started; requires user approval |

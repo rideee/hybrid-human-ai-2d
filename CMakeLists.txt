@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 
 project(
     HybridHumanAI2D
-    VERSION 0.8.0
+    VERSION 0.9.0
     DESCRIPTION "Modular C11 2D game engine with LLM-first tooling"
     LANGUAGES C
 )
@@ -11,6 +11,8 @@ option(ENGINE_BUILD_HEADLESS "Build the headless validation executable" ON)
 option(ENGINE_BUILD_TESTS "Enable automated tests" ON)
 option(ENGINE_DEVELOPER "Enable development hot-reload" ON)
 option(ENGINE_WITH_RAYLIB "Build the optional Raylib 5.5 platform adapter" OFF)
+option(ENGINE_BUILD_EDITOR "Build the Nuklear editor when Raylib and DEVELOPER are enabled" ON)
+option(ENGINE_BUILD_GAME "Build the editor-free game target" ON)
 
 add_library(cjson STATIC
     third_party/cjson/cJSON.c
@@ -75,6 +77,24 @@ endfunction()
 
 engine_enable_warnings(engine_core)
 
+add_library(engine_editor_core STATIC
+    src/editor/editor.c
+)
+target_link_libraries(engine_editor_core PUBLIC HybridHumanAI2D::engine_core)
+target_compile_features(engine_editor_core PUBLIC c_std_11)
+set_target_properties(engine_editor_core PROPERTIES
+    C_EXTENSIONS OFF
+    C_STANDARD_REQUIRED ON
+)
+engine_enable_warnings(engine_editor_core)
+add_library(HybridHumanAI2D::engine_editor_core ALIAS engine_editor_core)
+
+if(ENGINE_BUILD_GAME)
+    add_executable(engine_game tools_cli/engine_game.c)
+    target_link_libraries(engine_game PRIVATE HybridHumanAI2D::engine_core)
+    engine_enable_warnings(engine_game)
+endif()
+
 if(ENGINE_WITH_RAYLIB)
     set(BUILD_EXAMPLES OFF CACHE BOOL "Build Raylib examples" FORCE)
     set(BUILD_GAMES OFF CACHE BOOL "Build Raylib games" FORCE)
@@ -90,6 +110,23 @@ if(ENGINE_WITH_RAYLIB)
     )
     engine_enable_warnings(engine_raylib)
     add_library(HybridHumanAI2D::engine_raylib ALIAS engine_raylib)
+
+    if(ENGINE_BUILD_EDITOR AND ENGINE_DEVELOPER)
+        add_library(engine_editor_support STATIC
+            src/editor/nuklear_raylib.c
+        )
+        target_include_directories(engine_editor_support PRIVATE third_party/nuklear)
+        target_link_libraries(engine_editor_support PUBLIC HybridHumanAI2D::engine_raylib)
+
+        add_executable(engine_editor tools_cli/engine_editor.c)
+        target_include_directories(engine_editor PRIVATE third_party/nuklear)
+        target_link_libraries(engine_editor PRIVATE
+            HybridHumanAI2D::engine_editor_core
+            engine_editor_support
+        )
+        target_compile_definitions(engine_editor PRIVATE DEVELOPER=1)
+        engine_enable_warnings(engine_editor)
+    endif()
 endif()
 
 if(ENGINE_BUILD_HEADLESS)
@@ -150,6 +187,12 @@ if(ENGINE_BUILD_TESTS)
     target_link_libraries(engine_render_audio_headless PRIVATE HybridHumanAI2D::engine_core)
     engine_enable_warnings(engine_render_audio_headless)
 
+    add_executable(engine_editor_headless
+        tools_cli/test_editor_headless.c
+    )
+    target_link_libraries(engine_editor_headless PRIVATE HybridHumanAI2D::engine_editor_core)
+    engine_enable_warnings(engine_editor_headless)
+
     add_test(NAME headless_self_test COMMAND engine_headless --self-test)
     add_test(NAME memory_headless COMMAND engine_memory_headless)
     add_test(NAME diagnostics_headless COMMAND engine_diagnostics_headless)
@@ -158,6 +201,7 @@ if(ENGINE_BUILD_TESTS)
     add_test(NAME tilemap_physics_headless COMMAND engine_tilemap_physics_headless)
     add_test(NAME assets_save_headless COMMAND engine_assets_save_headless)
     add_test(NAME render_audio_headless COMMAND engine_render_audio_headless)
+    add_test(NAME editor_headless COMMAND engine_editor_headless)
     add_test(NAME headless_version COMMAND engine_headless --version)
     set_tests_properties(headless_version PROPERTIES
         PASS_REGULAR_EXPRESSION "engine_headless ${PROJECT_VERSION}"

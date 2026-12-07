@@ -10,13 +10,10 @@ The engine is divided into an independent simulation core, a data and asset laye
 
 ```text
 engine_core (static C11) ─┬── engine_headless
-                          └── engine_raylib (optional Raylib 5.5 adapter)
-
-In subsequent stages:
-engine_core ─┬── engine_headless
-             ├── engine_raylib
-             ├── engine_editor (Raylib + Nuklear, DEVELOPER=1)
-             └── engine_game (Release, without editor or hot-reload)
+                          ├── engine_game (Release, editor-free)
+                          ├── engine_raylib (optional Raylib 5.5 adapter)
+                          └── engine_editor_core ── engine_editor
+                                                   (Raylib + Nuklear, DEVELOPER=1)
 ```
 
 `engine_core` is a static library. `engine_headless` is the foundation of automated validation and returns a nonzero exit code on error. Graphics targets must not be required to build core tests.

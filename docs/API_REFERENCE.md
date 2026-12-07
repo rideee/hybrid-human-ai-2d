@@ -2,7 +2,7 @@
 
 **Polski:** [API_REFERENCE.pl.md](API_REFERENCE.pl.md)
 
-Current contract version: `0.8.0`, ABI generation `0`.
+Current contract version: `0.9.0`, ABI generation `0`.
 
 ## Memory ownership
 
@@ -226,3 +226,22 @@ Configure with `-DENGINE_WITH_RAYLIB=ON` to build `engine_raylib`. The default b
 The adapter loads textures, sounds, and music from current registry bytes using each asset path's extension. `raylib_platform_draw` submits a finalized queue inside Raylib 2D camera mode, using the same culling and Z/texture grouping as `render_measure`. SFX/UI use `Sound`; music uses streamed `Music`. Apply mixer volumes with `raylib_platform_set_volumes`, pump music with `raylib_platform_update_audio`, and stop playback with `raylib_platform_stop_scene` before scene asset release. After an asset hot-reload, call `raylib_platform_unload` and the appropriate load function to refresh GPU/audio data. Raylib 5.5 is vendored under its zlib license.
 
 Run `./build/engine_render_audio_headless` for ordering, atlas batching, culling, interpolation, camera bounds, deadzone, deterministic shake, parallax, coordinate conversion, PCM channels, groups, volume, looping, saturation, scene stop, and stale-handle tests. CI also compiles the optional adapter on MSVC, GCC, and Clang.
+
+
+## Editor foundation and Command Bus
+
+`engine_editor_core` contains GUI-independent editor logic and is not linked into `engine_core` or `engine_game`. `EditorCommand` supplies persistent `execute`/`undo` callbacks and user data. `EditorCommandBus` stores a fixed history in a caller-provided arena. Executing after Undo truncates the redo branch; failed actions do not advance history, and a full history rejects the command before execution.
+
+`editor_edit_tile` is the map-editing path: it captures the previous tile, executes through the bus, and supports Undo/Redo without exposing a second mutation route in the editor. Selection changes and overlay toggles are view state rather than world-edit commands.
+
+`EditorState` starts in EDIT. `editor_enter_play` snapshots the caller-provided dynamic scene bytes. PLAY advances through `editor_advance`; PAUSE allows exactly one callback through `editor_step_frame`; `editor_resume` continues PLAY. `editor_return_to_edit` restores the snapshot and leaves the edited map and command history intact. World-edit and history functions reject calls outside EDIT.
+
+`EditorSelection` identifies an entity or tile/layer. Overlay bits cover Grid, Hitboxes, AI Paths, Trigger Zones, and Light Bounds. `editor_project_write_json` serializes schema version, selection, and overlays through `EDITOR_PROJECT_DESCRIPTOR`; `editor_save_project` atomically saves the deterministic JSON with sorted keys.
+
+## Nuklear editor and Release game
+
+With `ENGINE_WITH_RAYLIB=ON`, `ENGINE_BUILD_EDITOR=ON`, and `ENGINE_DEVELOPER=ON`, CMake builds `engine_editor`. Nuklear appears only in its support target and executable. The editor provides a tile scene, entity/tile selection, Inspector, mode controls, Step Frame, Undo/Redo, tile brushes, overlay toggles, and one-command project saving. `EditorNuklear` is opaque; its vertex conversion and Raylib input/render backend remain outside the core.
+
+`engine_game` links only `engine_core`. CI configures and builds this target with `ENGINE_DEVELOPER=OFF`, `ENGINE_WITH_RAYLIB=OFF`, and tests disabled, verifying that neither editor nor Nuklear is required by the Release game.
+
+Run `./build/engine_editor_headless` for command branching, tile Do/Undo/Redo, PLAY snapshot restoration, PAUSE and Step, selection, all overlays, JSON validation/determinism, and atomic save tests.
