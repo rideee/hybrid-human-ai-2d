@@ -1,0 +1,29 @@
+# Build outputs
+build/
+out/
+cmake-build-*/
+
+# Generated binaries
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.obj
+*.o
+*.pdb
+
+# IDE and OS files
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local source material and extracted working copies
+source/
+
+# Local logs and crash dumps
+*.log
+*.dmp

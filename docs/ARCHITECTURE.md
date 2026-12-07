@@ -1,0 +1,48 @@
+# Architektura
+
+## Kierunek
+
+Silnik jest podzielony na niezależny rdzeń symulacji, warstwę danych i zasobów oraz odłączalne narzędzia deweloperskie. Logika świata pozostaje wykonywalna bez okna, renderowania i urządzeń fizycznych.
+
+## Cele builda
+
+```text
+engine_core (static C11)
+└── engine_headless
+
+W kolejnych etapach:
+engine_core ─┬── engine_headless
+             ├── engine_editor (Raylib + Nuklear, DEVELOPER=1)
+             └── engine_game (Release, bez edytora i hot-reloadu)
+```
+
+`engine_core` jest biblioteką statyczną. `engine_headless` stanowi podstawę automatycznej walidacji i zwraca niezerowy kod wyjścia przy błędzie. Cele graficzne nie mogą być wymagane do zbudowania testów rdzenia.
+
+## Granice modułów
+
+| Moduł | Odpowiedzialność | Nie może zależeć od |
+|---|---|---|
+| core | cykl życia silnika, pętla, areny | GUI i renderingu |
+| diagnostics | logi, asercje, pomiary sekcji | edytora |
+| ecs | encje, generacje, komponenty Sparse Set | Raylib |
+| reflection | metadane typów i pól | Nuklear |
+| input | akcje logiczne, bufory, replay | konkretnych systemów gry |
+| animation | klipy, stany, zdarzenia klatek | renderera |
+| assets | uchwyty, referencje, hot-reload DEV | edytora |
+| tilemap | warstwy, chunki, autotiling | GUI |
+| physics | broadphase, AABB, zbocza, raycast | renderera |
+| save | dynamiczny stan, wersje, CRC32 | edytora |
+| render/audio | integracja Raylib i prezentacja | logiki gry |
+| editor | GUI, Command Bus, Undo/Redo, EditorTool | builda Release |
+
+## Pamięć
+
+Docelowo `EngineContext` będzie posiadał jawne areny Persistent, Level/Scene i Frame/Scratch. Obiekty nie mogą żyć dłużej niż arena, z której pochodzą. Szczegółowy kontrakt zostanie zaimplementowany i udokumentowany w Etapie 1.
+
+## Determinizm
+
+Stały krok symulacji, jawna kolejność systemów, bezpieczne generacje identyfikatorów i deterministyczny zapis danych stanowią wspólny kontrakt. Testy headless odtwarzają wejścia i porównują wynik po ustalonej liczbie ticków.
+
+## Decyzje architektoniczne
+
+Decyzje o trwałym wpływie na projekt są zapisywane w `docs/adr/`. Pierwsza decyzja ustala standard, cele builda i zależności bazowe.
