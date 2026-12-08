@@ -295,3 +295,52 @@ if (asset_pack_load("game.hha", &level_arena, &pack) == ENGINE_STATUS_OK)
 ```
 
 Release `engine_game --pack game.hha [report.json]` wykonuje scenariusz referencyjny. Zobacz `PRODUCTION_PIPELINE.pl.md` i `DATA_FORMATS.pl.md`.
+
+
+## Pełny indeks nagłówków i pozostałe kontrakty
+
+Ta sekcja uzupełnia szczegółowe opisy powyżej; razem indeksują wszystkie publiczne funkcje z `include/engine/`. Funkcje zwracają `ENGINE_STATUS_INVALID_ARGUMENT` dla nieprawidłowych wymaganych wskaźników/zakresów, chyba że nagłówek stanowi inaczej.
+
+### Rdzeń, diagnostyka i ECS
+
+- `engine_version`, `engine_abi_version` i `engine_status_string` zwracają statyczne etykiety wersji, ABI i stanu.
+- `diag_init` ustawia jawny stan diagnostyki i opcjonalny zegar; `diag_log_count` zwraca liczbę zachowanych wpisów; `diag_level_name` i `diag_section_name` zwracają statyczne etykiety; `diag_stats` udostępnia liczniki/czasy sekcji; `diag_assert_msg` jest funkcją za `DIAG_ASSERT`.
+- `ecs_entity_index` i `ecs_entity_generation` dekodują identyfikatory; `ecs_has_component` sprawdza aktywną przynależność bez zwracania magazynu.
+
+### Zasoby i Save/Load
+
+- `asset_registry_init` rezerwuje stałe wpisy na arenie. `asset_handle_valid` sprawdza typ/indeks/generację i aktywne referencje. `asset_reference_count` raportuje współdzielenie. `asset_handle_type`, `asset_handle_index` i `asset_handle_generation` dekodują uchwyt.
+- `save_crc32` implementuje wspólne CRC32 zapisów i archiwów zasobów.
+
+### Wejście, animacja i zdarzenia
+
+- `input_action_map_clear` inicjuje pustą mapę; `input_bind` dodaje powiązanie klawiatury/gamepada; `input_configure_timing` ustawia ticki bufora/coyote; `input_init` rozpoczyna stan logiczny.
+- `input_action_down`, `input_action_pressed` i `input_action_released` odczytują bieżący tick; `input_buffer_remaining` zwraca pozostały czas bufora.
+- `input_script_init` rezerwuje ramki nagrania; `input_script_record` dopisuje jedną ramkę fizyczną; `input_script_rewind` resetuje odtwarzanie; `input_script_playback` zwraca kolejne ramki i zgłasza koniec.
+- `animation_init` wybiera stan początkowy; `animation_current_frame` odczytuje aktywną klatkę; `animation_restart` przewija aktywny klip.
+- `event_queue_init` rezerwuje stały FIFO w pamięci klatki; `event_publish` dopisuje zdarzenie z sekwencją; `event_pending_count` zwraca liczbę nieskonsumowanych; `world_flags_clear` czyści wszystkie 256 flag.
+
+### Tilemapa, fizyka i rendering
+
+- `tilemap_in_bounds` sprawdza współrzędne całkowite; `tilemap_get` i `tilemap_get_const` zwracają kafel warstwy do zapisu/odczytu albo `NULL`; `tile_autotile4` i `tile_autotile8` obliczają maski bez zmiany magazynu; `tilemap_validate_exit` sprawdza nawigację start–wyjście.
+- `aabb_overlap` wykonuje ścisły test nakładania. `spatial_hash_init` rezerwuje kubelki/węzły; `spatial_hash_clear` opróżnia węzły bez realokacji; `spatial_hash_insert` dodaje box encji; `spatial_hash_query` zwraca unikalne encje w kolejności wstawiania.
+- `render_queue_init` rezerwuje sprite’y w pamięci klatki; `render_queue_clear` rozpoczyna puste zgłoszenie, zachowując pojemność.
+
+### Kamera i audio
+
+- `camera_init` ustawia pozycję, viewport i granice świata; `camera_set_deadzone` ustawia tolerancję śledzenia; `camera_shake` restartuje deterministyczny shake z seedem; `camera_update` wygładza/ogranicza ruch; `camera_clamp_position` uwzględnia viewport; `camera_parallax` przelicza pozycję świata według współczynnika.
+- `audio_mixer_init` rezerwuje stałe głosy; `audio_set_volume` ustawia grupę; `audio_set_master_volume` ustawia wzmocnienie główne; `audio_play` uruchamia PCM z rejestru.
+
+### Edytor i narzędzia
+
+- `editor_command_bus_init` rezerwuje historię; `editor_command_execute` wykonuje i zapisuje komendę, obcinając redo; `editor_command_undo`/`editor_command_redo` poruszają historię; `editor_command_can_undo`/`editor_command_can_redo` sprawdzają dostępność.
+- `editor_init` tworzy stan EDIT i posiada migawkę sceny na dostarczonej arenie. `editor_pause` zatrzymuje PLAY. `editor_select_entity`, `editor_select_tile` i `editor_clear_selection` zmieniają selekcję; `editor_set_overlay` przełącza flagę debug; `editor_undo` i `editor_redo` używają magistrali stanu.
+- `editor_inspector_init` rezerwuje powiązania komponentów; `editor_inspector_binding` znajduje metadane/domyślne; `trigger_switch_init` rezerwuje relacje i inicjuje stabilne ID.
+
+### Opcjonalne adaptery Nuklear i Raylib
+
+Te funkcje są niedostępne w buildzie samego rdzenia i nigdy nie są wymagane przez Release `engine_game`.
+
+- `editor_nuklear_size` zwraca rozmiar nieprzezroczystego magazynu; `editor_nuklear_init`/`editor_nuklear_shutdown` zarządzają czasem życia backendu; `editor_nuklear_context` ujawnia kontekst GUI tylko aplikacji edytora; `editor_nuklear_input` zbiera wejście platformy; `editor_nuklear_render` przekazuje dane rysowania.
+- `raylib_platform_init` rezerwuje nieprzezroczyste zasoby urządzenia; `raylib_platform_shutdown` je zwalnia; `raylib_platform_load_texture`, `raylib_platform_load_sound` i `raylib_platform_load_music` przesyłają poprawne zasoby rejestru.
+- `raylib_platform_play_sfx` uruchamia dźwięk grupy; `raylib_platform_play_music` uruchamia/zatrzymuje strumieniowaną muzykę z opcjonalną pętlą.

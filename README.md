@@ -24,6 +24,8 @@ Raylib and Nuklear are not required to build the core. Raylib 5.5 is vendored fo
 | [Tool creation guide](docs/TOOL_CREATION_GUIDE.md) | [Tworzenie narzędzi](docs/TOOL_CREATION_GUIDE.pl.md) | EditorTool, Command Bus, gizmos, JSON, and tests |
 | [Production pipeline](docs/PRODUCTION_PIPELINE.md) | [Pipeline produkcyjny](docs/PRODUCTION_PIPELINE.pl.md) | Dev/Release, packing, demo, and measurements |
 | [Data formats](docs/DATA_FORMATS.md) | [Formaty danych](docs/DATA_FORMATS.pl.md) | Binary archives, maps, and saves |
+| [LLM engine manual](docs/LLM_ENGINE_MANUAL.md) | [Podręcznik LLM](docs/LLM_ENGINE_MANUAL.pl.md) | Development contracts and implementation workflow |
+| [User/LLM workflow](docs/USER_LLM_WORKFLOW.md) | [Workflow użytkownika i LLM](docs/USER_LLM_WORKFLOW.pl.md) | Starting prompt, acceptance, and build route |
 | [ADR 0001](docs/adr/0001-technology-foundation.md) | [ADR 0001](docs/adr/0001-fundament-technologiczny.md) | Technology foundation decision |
 
 ## Requirements

@@ -295,3 +295,52 @@ if (asset_pack_load("game.hha", &level_arena, &pack) == ENGINE_STATUS_OK)
 ```
 
 Release `engine_game --pack game.hha [report.json]` executes the reference scenario. See `PRODUCTION_PIPELINE.md` and `DATA_FORMATS.md`.
+
+
+## Complete header index and remaining contracts
+
+This section complements the detailed contracts above; together they index every public function in `include/engine/`. All functions return `ENGINE_STATUS_INVALID_ARGUMENT` for invalid required pointers/ranges unless their header states otherwise.
+
+### Core, diagnostics, and ECS
+
+- `engine_version`, `engine_abi_version`, and `engine_status_string` return static version, ABI, and status labels.
+- `diag_init` installs explicit diagnostics state and an optional clock; `diag_log_count` returns retained entries; `diag_level_name` and `diag_section_name` return static labels; `diag_stats` exposes section counters/timings; `diag_assert_msg` is the function behind `DIAG_ASSERT`.
+- `ecs_entity_index` and `ecs_entity_generation` decode identifiers; `ecs_has_component` tests live membership without returning storage.
+
+### Assets and Save/Load
+
+- `asset_registry_init` reserves fixed entries in an arena. `asset_handle_valid` checks type/index/generation and active references. `asset_reference_count` reports sharing. `asset_handle_type`, `asset_handle_index`, and `asset_handle_generation` decode a handle.
+- `save_crc32` implements the common CRC32 used by saves and asset packs.
+
+### Input, animation, and events
+
+- `input_action_map_clear` initializes an empty map; `input_bind` adds a keyboard/gamepad binding; `input_configure_timing` sets buffer/coyote ticks; `input_init` starts logical state.
+- `input_action_down`, `input_action_pressed`, and `input_action_released` query the current tick; `input_buffer_remaining` reports buffered press lifetime.
+- `input_script_init` reserves recorded frames; `input_script_record` appends one physical frame; `input_script_rewind` resets playback; `input_script_playback` returns sequential frames and reports exhaustion.
+- `animation_init` selects an initial state; `animation_current_frame` reads the active frame; `animation_restart` rewinds the active clip.
+- `event_queue_init` reserves fixed FIFO storage in frame memory; `event_publish` appends a sequenced event; `event_pending_count` is unconsumed count; `world_flags_clear` clears all 256 flags.
+
+### Tilemap, physics, and rendering
+
+- `tilemap_in_bounds` validates integer coordinates; `tilemap_get` and `tilemap_get_const` return mutable/read-only layer tiles or `NULL`; `tile_autotile4` and `tile_autotile8` calculate masks without changing storage; `tilemap_validate_exit` checks start-to-exit navigation.
+- `aabb_overlap` performs a strict overlap test. `spatial_hash_init` reserves buckets/nodes; `spatial_hash_clear` empties nodes without reallocating; `spatial_hash_insert` adds one entity box; `spatial_hash_query` returns unique entities in insertion order.
+- `render_queue_init` reserves sprite storage in frame memory; `render_queue_clear` starts an empty submission while retaining capacity.
+
+### Camera and audio
+
+- `camera_init` configures position, viewport, and world bounds; `camera_set_deadzone` sets follow tolerance; `camera_shake` restarts seeded deterministic shake; `camera_update` smooths/clamps motion; `camera_clamp_position` applies viewport-aware bounds; `camera_parallax` converts a world position using a factor.
+- `audio_mixer_init` reserves fixed voices; `audio_set_volume` sets one group; `audio_set_master_volume` sets master gain; `audio_play` starts registry-backed PCM.
+
+### Editor and tools
+
+- `editor_command_bus_init` reserves history; `editor_command_execute` executes and records a command, truncating redo; `editor_command_undo`/`editor_command_redo` move history; `editor_command_can_undo`/`editor_command_can_redo` query availability.
+- `editor_init` creates EDIT state and owns its scene snapshot in the supplied arena. `editor_pause` freezes PLAY. `editor_select_entity`, `editor_select_tile`, and `editor_clear_selection` update selection; `editor_set_overlay` toggles a debug flag; `editor_undo` and `editor_redo` dispatch through the state bus.
+- `editor_inspector_init` reserves component bindings; `editor_inspector_binding` finds metadata/defaults; `trigger_switch_init` reserves relation storage and initializes stable IDs.
+
+### Optional Nuklear and Raylib adapters
+
+These functions are unavailable in a core-only build and are never required by Release `engine_game`.
+
+- `editor_nuklear_size` returns opaque storage size; `editor_nuklear_init`/`editor_nuklear_shutdown` manage backend lifetime; `editor_nuklear_context` exposes the GUI context only to the editor application; `editor_nuklear_input` collects platform input; `editor_nuklear_render` submits draw data.
+- `raylib_platform_init` reserves opaque device/resource caches; `raylib_platform_shutdown` unloads them; `raylib_platform_load_texture`, `raylib_platform_load_sound`, and `raylib_platform_load_music` upload valid registry assets.
+- `raylib_platform_play_sfx` starts a grouped sound; `raylib_platform_play_music` starts/stops streamed music with optional looping.

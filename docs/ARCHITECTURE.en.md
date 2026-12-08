@@ -10,6 +10,7 @@ The engine is divided into an independent simulation core, a data and asset laye
 
 ```text
 engine_core (static C11) ─┬── engine_headless
+                          ├── engine_pack (production archive compiler)
                           ├── engine_game (Release, editor-free)
                           ├── engine_raylib (optional Raylib 5.5 adapter)
                           └── engine_editor_core ── engine_editor
@@ -47,3 +48,14 @@ A fixed simulation time step, explicit system order, safe identifier generations
 ## Architectural Decisions
 
 Decisions with a lasting impact on the project are recorded in `docs/adr/`. The first decision establishes the standard, build targets, and baseline dependencies.
+
+
+## Configuration and production data flow
+
+`ENGINE_DEVELOPER=ON` selects hot-reload and permits the editor; `ENGINE_WITH_RAYLIB=ON` adds presentation and device adapters; tests and headless validation are independently selectable. Release configures both developer and Raylib options OFF. `engine_editor_core` is built as a separate static library, but no editor object is linked into `engine_game`.
+
+Development reads loose JSON/assets. `engine_pack` validates a manifest and writes sorted `HHA2PAK1` records with per-entry CRC32. Release loads an archive into a level arena and uses the same typed generational registry as development. Packed entries cannot be replaced by loose-file hot-reload. The game owns its map, ECS, gameplay trigger logic, input, animation, physics, render/audio submission, and dynamic save.
+
+## Validation layers
+
+Unit-style headless executables cover individual contracts. CTest fixtures then compile the demo manifest and execute the packed game. CI repeats this on MSVC, GCC, and Clang, builds the optional editor/adapter in Debug, and executes editor-free Release. Measurements are environment-labelled observations, not simulation inputs or determinism assertions.

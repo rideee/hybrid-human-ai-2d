@@ -4,7 +4,7 @@
 
 ## Contract Priority
 
-Before making a change, read `CEL_PROJEKTU.md`, `docs/ARCHITECTURE.md`, the relevant headers in `include/engine/`, and the tests. Do not guess existing APIs or change public contracts without an explicit rationale and a documentation update.
+Before making a change, read `PROJECT_GOAL.md`, `docs/ARCHITECTURE.en.md`, `docs/LLM_ENGINE_MANUAL.md`, the relevant headers in `include/engine/`, and the tests. Do not guess existing APIs or change public contracts without an explicit rationale and a documentation update.
 
 ## Code Standard
 

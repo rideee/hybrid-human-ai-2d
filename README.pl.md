@@ -24,6 +24,8 @@ Raylib i Nuklear nie są wymagane do zbudowania rdzenia. Raylib 5.5 jest dołąc
 | [Tool creation guide](docs/TOOL_CREATION_GUIDE.md) | [Tworzenie narzędzi](docs/TOOL_CREATION_GUIDE.pl.md) | EditorTool, Command Bus, gizmos, JSON i testy |
 | [Production pipeline](docs/PRODUCTION_PIPELINE.md) | [Pipeline produkcyjny](docs/PRODUCTION_PIPELINE.pl.md) | Dev/Release, pakowanie, demo i pomiary |
 | [Data formats](docs/DATA_FORMATS.md) | [Formaty danych](docs/DATA_FORMATS.pl.md) | Archiwa binarne, mapy i zapisy |
+| [LLM engine manual](docs/LLM_ENGINE_MANUAL.md) | [Podręcznik LLM](docs/LLM_ENGINE_MANUAL.pl.md) | Kontrakty rozwoju i implementacji |
+| [User/LLM workflow](docs/USER_LLM_WORKFLOW.md) | [Workflow użytkownika i LLM](docs/USER_LLM_WORKFLOW.pl.md) | Prompt startowy, odbiór i build |
 | [ADR 0001](docs/adr/0001-technology-foundation.md) | [ADR 0001](docs/adr/0001-fundament-technologiczny.md) | Decyzja o fundamencie technologicznym |
 
 ## Wymagania

@@ -3,9 +3,9 @@
 **Polski:** [PROJECT_STATUS.pl.md](PROJECT_STATUS.pl.md)
 
 Last updated: **2026-12-08**
-Current stage: **Stage 11 of 13 — completed; awaiting approval for Stage 12**
+Current stage: **Stage 12 of 13 — Final Documentation and Stabilization**
 
-Overall state: **Stage 11 verified by CI run `48027327988` on MSVC, GCC, and Clang; Stage 12 requires user approval**
+Overall state: **Stage 11 verified; Stage 12 documentation audit and manuals implemented, final consistency review and CI pending**
 
 This file is the repository's persistent project memory. Update it with every completed task, blocker, decision affecting delivery, and stage transition. Keep the Polish version equivalent.
 
@@ -86,7 +86,7 @@ This file is the repository's persistent project memory. Update it with every co
 ## Not completed
 
 - [ ] Local builds remain unavailable because no C compiler or `nmake` is installed on the development machine; this does not block the accepted remote CI result.
-- [ ] Stage 12 has not started and requires explicit user approval.
+- [ ] Stage 12 fresh-session review and final CI acceptance are pending.
 
 ## Current blockers
 
@@ -112,7 +112,7 @@ Ask for approval before Stage 12 — final documentation and stabilization; do n
 | 9 | Map editor and dynamic Inspector | Completed; CI run `48012754075` passed on MSVC, GCC, and Clang |
 | 10 | On-Demand Tooling and reference tool | Completed; CI run `48018978321` passed on MSVC, GCC, and Clang |
 | 11 | Production pipeline and vertical slice | Completed; CI run `48027327988` passed on MSVC, GCC, and Clang |
-| 12 | Final documentation and stabilization | Not started; requires user approval |
+| 12 | Final documentation and stabilization | In progress; manuals and complete API/data index implemented |
 
 ## Delivery history
 

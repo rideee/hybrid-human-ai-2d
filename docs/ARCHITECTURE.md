@@ -10,6 +10,7 @@ Silnik jest podzielony na niezależny rdzeń symulacji, warstwę danych i zasob�
 
 ```text
 engine_core (static C11) ─┬── engine_headless
+                          ├── engine_pack (kompilator archiwów produkcyjnych)
                           ├── engine_game (Release, bez edytora)
                           ├── engine_raylib (opcjonalny adapter Raylib 5.5)
                           └── engine_editor_core ── engine_editor
@@ -47,3 +48,14 @@ Stały krok symulacji, jawna kolejność systemów, bezpieczne generacje identyf
 ## Decyzje architektoniczne
 
 Decyzje o trwałym wpływie na projekt są zapisywane w `docs/adr/`. Pierwsza decyzja ustala standard, cele builda i zależności bazowe.
+
+
+## Konfiguracja i przepływ danych produkcyjnych
+
+`ENGINE_DEVELOPER=ON` włącza hot-reload i dopuszcza edytor; `ENGINE_WITH_RAYLIB=ON` dodaje adaptery prezentacji i urządzeń; testy i walidację headless wybiera się niezależnie. Release ustawia opcje developer i Raylib na OFF. `engine_editor_core` jest osobną biblioteką statyczną, ale żaden obiekt edytora nie jest linkowany do `engine_game`.
+
+Development czyta luźne JSON/zasoby. `engine_pack` waliduje manifest i zapisuje posortowane rekordy `HHA2PAK1` z CRC32 każdego wpisu. Release wczytuje archiwum do areny poziomu i używa tych samych typowanych uchwytów generacyjnych co development. Hot-reload nie może podmienić wpisów z archiwum luźnymi plikami. Gra posiada mapę, ECS, logikę triggerów, wejście, animacje, fizykę, zgłoszenia render/audio i dynamiczny zapis.
+
+## Warstwy walidacji
+
+Wykonywalne testy headless sprawdzają poszczególne kontrakty. Następnie fixtures CTest kompilują manifest demo i wykonują grę z archiwum. CI powtarza to na MSVC, GCC i Clang, buduje opcjonalny edytor/adapter w Debug oraz wykonuje Release bez edytora. Pomiary są obserwacjami opisanymi środowiskiem, nie wejściem symulacji ani asercjami determinizmu.

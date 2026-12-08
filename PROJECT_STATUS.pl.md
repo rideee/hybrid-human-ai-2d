@@ -3,9 +3,9 @@
 **English:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
 
 Ostatnia aktualizacja: **2026-12-08**
-Bieżący etap: **Etap 11 z 13 — ukończony; oczekiwanie na zgodę na Etap 12**
+Bieżący etap: **Etap 12 z 13 — Dokumentacja końcowa i stabilizacja**
 
-Stan ogólny: **Etap 11 zweryfikowany przez CI `48027327988` na MSVC, GCC i Clang; Etap 12 wymaga zgody użytkownika**
+Stan ogólny: **Etap 11 zweryfikowany; audyt i podręczniki Etapu 12 zaimplementowane, końcowy przegląd zgodności i CI w toku**
 
 Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każdym ukończonym zadaniu, blokadzie, decyzji wpływającej na realizację i zmianie etapu. Polska i angielska wersja muszą być równoważne.
 
@@ -86,7 +86,7 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 ## Niewykonane
 
 - [ ] Lokalne buildy pozostają niedostępne, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`; nie blokuje to zaakceptowanego zdalnego wyniku CI.
-- [ ] Etap 12 nie został rozpoczęty i wymaga wyraźnej zgody użytkownika.
+- [ ] Przegląd świeżej sesji i końcowy odbiór CI Etapu 12 pozostają do wykonania.
 
 ## Bieżące blokady
 
@@ -112,7 +112,7 @@ Zapytać o zgodę na Etap 12 — dokumentacja końcowa i stabilizacja; nie rozpo
 | 9 | Edytor map i dynamiczny Inspektor | Ukończony; CI `48012754075` zaliczone na MSVC, GCC i Clang |
 | 10 | On-Demand Tooling i narzędzie wzorcowe | Ukończony; CI `48018978321` zaliczone na MSVC, GCC i Clang |
 | 11 | Pipeline produkcyjny i vertical slice | Ukończony; CI `48027327988` zaliczone na MSVC, GCC i Clang |
-| 12 | Dokumentacja końcowa i stabilizacja | Nierozpoczęty; wymaga zgody użytkownika |
+| 12 | Dokumentacja końcowa i stabilizacja | W realizacji; podręczniki i pełny indeks API/danych zaimplementowane |
 
 ## Historia realizacji
 

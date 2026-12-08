@@ -4,7 +4,7 @@
 
 ## Priorytet kontraktów
 
-Przed zmianą przeczytaj `CEL_PROJEKTU.md`, `docs/ARCHITECTURE.md`, istotne nagłówki z `include/engine/` oraz testy. Nie zgaduj istniejących API i nie zmieniaj publicznych kontraktów bez jawnego uzasadnienia oraz aktualizacji dokumentacji.
+Przed zmianą przeczytaj `CEL_PROJEKTU.md`, `docs/ARCHITECTURE.md`, `docs/LLM_ENGINE_MANUAL.pl.md`, istotne nagłówki z `include/engine/` oraz testy. Nie zgaduj istniejących API i nie zmieniaj publicznych kontraktów bez jawnego uzasadnienia oraz aktualizacji dokumentacji.
 
 ## Standard kodu
 
