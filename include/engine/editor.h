@@ -8,6 +8,7 @@
 #include "engine/tilemap.h"
 #include "engine/types.h"
 
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 
@@ -39,6 +40,40 @@ typedef struct EditorSelection {
 } EditorSelection;
 
 typedef EngineStatus (ENGINE_CALL *EditorCommandAction)(void *user_data);
+
+typedef enum EditorBrushType {
+    EDITOR_BRUSH_SINGLE = 0,
+    EDITOR_BRUSH_RECTANGLE = 1,
+    EDITOR_BRUSH_FLOOD_FILL = 2,
+    EDITOR_BRUSH_ERASER = 3,
+    EDITOR_BRUSH_PREFAB = 4
+} EditorBrushType;
+
+typedef struct EditorPrefab {
+    Tile layers[TILE_LAYER_COUNT];
+} EditorPrefab;
+
+typedef struct EditorComponentBinding {
+    uint32_t component_id;
+    const StructDescriptor *descriptor;
+    const void *defaults;
+} EditorComponentBinding;
+
+typedef struct EditorInspector {
+    Ecs *ecs;
+    EditorComponentBinding *bindings;
+    uint32_t capacity;
+    uint32_t count;
+} EditorInspector;
+
+typedef union EditorFieldValue {
+    int32_t integer;
+    float floating;
+    bool boolean;
+    const char *string;
+    Vector2 vector;
+    Color color;
+} EditorFieldValue;
 
 typedef struct EditorCommand {
     EditorCommandAction execute;
@@ -118,6 +153,58 @@ EngineStatus ENGINE_CALL editor_edit_tile(EditorState *editor,
                                          int32_t x,
                                          int32_t y,
                                          const Tile *tile);
+/* Applies a complete brush stroke as one undoable command. */
+EngineStatus ENGINE_CALL editor_apply_brush(EditorState *editor,
+                                           Tilemap *map,
+                                           EditorBrushType brush,
+                                           TileLayer layer,
+                                           TilePoint start,
+                                           TilePoint end,
+                                           const Tile *tile,
+                                           const EditorPrefab *prefab,
+                                           uint32_t *changed_tiles);
+/* Pipette only copies view data and never modifies history. */
+EngineStatus ENGINE_CALL editor_pick_tile(const Tilemap *map,
+                                         TileLayer layer,
+                                         TilePoint point,
+                                         Tile *output);
+EngineStatus ENGINE_CALL editor_map_write_json(const Tilemap *map,
+                                              char *output,
+                                              size_t output_capacity);
+EngineStatus ENGINE_CALL editor_map_load_json(Tilemap *map,
+                                             Arena *arena,
+                                             const char *json,
+                                             size_t length);
+EngineStatus ENGINE_CALL editor_save_map(const Tilemap *map,
+                                        const char *path);
+
+EngineStatus ENGINE_CALL editor_inspector_init(EditorInspector *inspector,
+                                              Arena *arena,
+                                              Ecs *ecs,
+                                              uint32_t component_capacity);
+EngineStatus ENGINE_CALL editor_inspector_register(EditorInspector *inspector,
+                                                  uint32_t component_id,
+                                                  const StructDescriptor *descriptor,
+                                                  const void *defaults);
+const EditorComponentBinding *ENGINE_CALL editor_inspector_binding(
+    const EditorInspector *inspector, uint32_t component_id);
+EngineStatus ENGINE_CALL editor_inspector_edit_field(EditorState *editor,
+                                                    const EditorInspector *inspector,
+                                                    Entity entity,
+                                                    uint32_t component_id,
+                                                    size_t field_index,
+                                                    const EditorFieldValue *value);
+EngineStatus ENGINE_CALL editor_inspector_add_component(EditorState *editor,
+                                                       const EditorInspector *inspector,
+                                                       Entity entity,
+                                                       uint32_t component_id);
+EngineStatus ENGINE_CALL editor_inspector_remove_component(EditorState *editor,
+                                                          const EditorInspector *inspector,
+                                                          Entity entity,
+                                                          uint32_t component_id);
+EngineStatus ENGINE_CALL editor_inspector_delete_entity(EditorState *editor,
+                                                       EditorInspector *inspector,
+                                                       Entity entity);
 EngineStatus ENGINE_CALL editor_undo(EditorState *editor);
 EngineStatus ENGINE_CALL editor_redo(EditorState *editor);
 

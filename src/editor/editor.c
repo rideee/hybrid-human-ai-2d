@@ -241,16 +241,29 @@ void ENGINE_CALL editor_set_overlay(EditorState *editor,
     }
 }
 
+static EngineStatus editor_tile_apply(EditorTileCommand *command, const Tile *tile)
+{
+    EngineStatus status = tilemap_set(command->map, command->layer, command->x, command->y, tile);
+    TileRect refresh;
+    if (status != ENGINE_STATUS_OK) return status;
+    refresh.x = command->x - 1;
+    refresh.y = command->y - 1;
+    refresh.width = 3;
+    refresh.height = 3;
+    return tilemap_process_visible_chunks(command->map, refresh) > 0u
+               ? ENGINE_STATUS_OK : ENGINE_STATUS_FAILURE;
+}
+
 static EngineStatus ENGINE_CALL editor_tile_execute(void *user_data)
 {
     EditorTileCommand *command = (EditorTileCommand *)user_data;
-    return tilemap_set(command->map, command->layer, command->x, command->y, &command->next);
+    return editor_tile_apply(command, &command->next);
 }
 
 static EngineStatus ENGINE_CALL editor_tile_undo(void *user_data)
 {
     EditorTileCommand *command = (EditorTileCommand *)user_data;
-    return tilemap_set(command->map, command->layer, command->x, command->y, &command->previous);
+    return editor_tile_apply(command, &command->previous);
 }
 
 EngineStatus ENGINE_CALL editor_edit_tile(EditorState *editor,
