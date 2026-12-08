@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 #include "engine/editor.h"
 #include "engine/editor_nuklear.h"
+#include "engine/editor_tool.h"
 
 #define Vector2 RaylibVector2
 #define Color RaylibColor
@@ -46,6 +47,7 @@ typedef struct EditorUiState {
     Tile tile;
     int rectangle_active;
     TilePoint rectangle_start;
+    int show_trigger_tool;
 } EditorUiState;
 
 typedef struct EditorDemo {
@@ -54,6 +56,11 @@ typedef struct EditorDemo {
     EditorInspector inspector;
     Entity player;
     Entity enemy;
+    TriggerSwitchGraph triggers;
+    TriggerSwitchTool trigger_tool;
+    EditorToolRegistry tools;
+    EventQueue trigger_events;
+    WorldFlags trigger_flags;
 } EditorDemo;
 
 static const char *const DEMO_MODES[] = {"Idle", "Patrol", "Chase"};
@@ -72,8 +79,10 @@ static const StructDescriptor DEMO_DESCRIPTOR = {
 
 static void ENGINE_CALL demo_tick(void *user_data)
 {
-    EditorDemoScene *scene = (EditorDemoScene *)user_data;
-    scene->ticks += 1u;
+    EditorDemo *demo = (EditorDemo *)user_data;
+    demo->scene.ticks += 1u;
+    while (event_consume(&demo->trigger_events) != NULL) {
+    }
 }
 
 static void overlay_checkbox(struct nk_context *ctx, const char *label,
@@ -105,7 +114,7 @@ static void editor_toolbar(struct nk_context *ctx, EditorState *editor,
             else (void)editor_enter_play(editor);
         }
         if (nk_button_label(ctx, "PAUSE")) (void)editor_pause(editor);
-        if (nk_button_label(ctx, "STEP")) (void)editor_step_frame(editor, demo_tick, &demo->scene);
+        if (nk_button_label(ctx, "STEP")) (void)editor_step_frame(editor, demo_tick, demo);
         if (nk_button_label(ctx, "Undo")) (void)editor_undo(editor);
         if (nk_button_label(ctx, "Redo")) (void)editor_redo(editor);
         if (nk_button_label(ctx, "Save all")) {
@@ -125,6 +134,7 @@ static void editor_toolbar(struct nk_context *ctx, EditorState *editor,
         if (nk_button_label(ctx, "Eraser")) ui->brush = EDITOR_BRUSH_ERASER;
         if (nk_button_label(ctx, "Pipette")) ui->brush = 5;
         if (nk_button_label(ctx, "Prefab")) ui->brush = EDITOR_BRUSH_PREFAB;
+        if (nk_button_label(ctx, "Trigger links")) ui->show_trigger_tool = !ui->show_trigger_tool;
         nk_layout_row_dynamic(ctx, 20.0f, 1);
         ui->layer = nk_combo(ctx, (const char *const[]){"Ground", "Props", "Collision/Nav",
                              "Triggers", "Overhead"}, TILE_LAYER_COUNT, ui->layer, 18,
@@ -321,6 +331,74 @@ static void editor_inspector(struct nk_context *ctx, EditorState *editor,
     nk_end(ctx);
 }
 
+static void trigger_tool_panel(struct nk_context *ctx, EditorState *editor,
+                               EditorDemo *demo, EditorUiState *ui)
+{
+    char text[128];
+    uint32_t index;
+    if (!ui->show_trigger_tool) return;
+    if (nk_begin(ctx, "Trigger Switch Tool", nk_rect(300.0f, 116.0f, 360.0f, 360.0f),
+                 NK_WINDOW_BORDER | NK_WINDOW_TITLE | NK_WINDOW_CLOSABLE)) {
+        nk_layout_row_dynamic(ctx, 22.0f, 1);
+        nk_label(ctx, "Select source, then gate in the scene", NK_TEXT_LEFT);
+        snprintf(text, sizeof(text), "Source: %u", demo->trigger_tool.selected_source);
+        nk_label(ctx, text, NK_TEXT_LEFT);
+        snprintf(text, sizeof(text), "Gate: %u", demo->trigger_tool.selected_gate);
+        nk_label(ctx, text, NK_TEXT_LEFT);
+        demo->trigger_tool.kind = nk_combo(ctx, (const char *const[]){"Lever", "Pressure plate"},
+                                          2, demo->trigger_tool.kind, 20,
+                                          nk_vec2(180.0f, 80.0f));
+        {
+            int flag = (int)demo->trigger_tool.flag_index;
+            nk_property_int(ctx, "World flag", 0, &flag, 255, 1, 1.0f);
+            demo->trigger_tool.flag_index = (uint32_t)flag;
+        }
+        {
+            nk_bool inverted = demo->trigger_tool.inverted != 0 ? nk_true : nk_false;
+            nk_checkbox_label(ctx, "Inverted", &inverted);
+            demo->trigger_tool.inverted = inverted == nk_true;
+        }
+        nk_layout_row_dynamic(ctx, 26.0f, 2);
+        if (nk_button_label(ctx, "Link") && demo->trigger_tool.selected_source != 0u &&
+            demo->trigger_tool.selected_gate != 0u) {
+            TriggerSwitchRelation relation;
+            memset(&relation, 0, sizeof(relation));
+            relation.source = demo->trigger_tool.selected_source;
+            relation.gate = demo->trigger_tool.selected_gate;
+            relation.flag_index = demo->trigger_tool.flag_index;
+            relation.kind = demo->trigger_tool.kind;
+            relation.inverted = demo->trigger_tool.inverted;
+            (void)trigger_switch_add(editor, &demo->triggers, &relation, NULL);
+        }
+        if (nk_button_label(ctx, "Save JSON")) {
+            (void)trigger_switch_save(&demo->triggers, "trigger_switches.json");
+        }
+        if (editor->mode != EDITOR_MODE_EDIT && demo->trigger_tool.selected_source != 0u &&
+            nk_button_label(ctx, "Pulse source in PLAY")) {
+            uint32_t type = demo->trigger_tool.kind == TRIGGER_SWITCH_PRESSURE_PLATE
+                                ? ENGINE_EVENT_TRIGGER : ENGINE_EVENT_INTERACTION;
+            (void)event_publish(&demo->trigger_events, type, demo->scene.ticks,
+                                demo->trigger_tool.selected_source, 0u, 1, 0u);
+            (void)trigger_switch_update(&demo->triggers, &demo->trigger_events,
+                                        &demo->trigger_flags);
+        }
+        nk_layout_row_dynamic(ctx, 22.0f, 1);
+        for (index = 0u; index < demo->triggers.count; ++index) {
+            TriggerSwitchRelation *relation = &demo->triggers.relations[index];
+            snprintf(text, sizeof(text), "#%u  %u -> %u  flag %u%s", relation->id,
+                     relation->source, relation->gate, relation->flag_index,
+                     relation->inverted ? " inverted" : "");
+            nk_label(ctx, text, NK_TEXT_LEFT);
+            snprintf(text, sizeof(text), "Remove #%u", relation->id);
+            if (nk_button_label(ctx, text)) {
+                (void)trigger_switch_remove(editor, &demo->triggers, relation->id);
+                break;
+            }
+        }
+    }
+    nk_end(ctx);
+}
+
 static RaylibColor tile_color(uint32_t id, TileLayer layer)
 {
     if (layer == TILE_LAYER_TRIGGERS && id != 0u) return (RaylibColor){80, 220, 160, 150};
@@ -467,6 +545,25 @@ static int demo_init(EditorDemo *demo, Arena *arena)
     return ecs_add_component(&demo->ecs, demo->enemy, DEMO_COMPONENT, &component) == ENGINE_STATUS_OK;
 }
 
+static int demo_tools_init(EditorDemo *demo, EditorState *editor, Arena *arena, Tilemap *map)
+{
+    EditorToolContext context;
+    EditorTool tool;
+    memset(&context, 0, sizeof(context));
+    if (trigger_switch_init(&demo->triggers, arena, 64u) != ENGINE_STATUS_OK ||
+        event_queue_init(&demo->trigger_events, arena, 64u) != ENGINE_STATUS_OK) return 0;
+    world_flags_clear(&demo->trigger_flags);
+    demo->trigger_tool.graph = &demo->triggers;
+    demo->trigger_tool.ecs = &demo->ecs;
+    context.editor = editor;
+    context.ecs = &demo->ecs;
+    context.reflection = &demo->inspector;
+    context.tilemap = map;
+    if (editor_tool_registry_init(&demo->tools, arena, 8u, &context) != ENGINE_STATUS_OK) return 0;
+    editor_tool_trigger_switch(&tool, &demo->trigger_tool);
+    return editor_tool_register(&demo->tools, &tool) == ENGINE_STATUS_OK;
+}
+
 int main(void)
 {
     Arena arena;
@@ -481,7 +578,8 @@ int main(void)
     ui.tile = make_tile(1);
     if (!demo_init(&demo, &arena) ||
         tilemap_init(&map, &arena, EDITOR_MAP_WIDTH, EDITOR_MAP_HEIGHT, 4u) != ENGINE_STATUS_OK ||
-        editor_init(&editor, &arena, 256u, &demo.scene, sizeof(demo.scene)) != ENGINE_STATUS_OK) {
+        editor_init(&editor, &arena, 256u, &demo.scene, sizeof(demo.scene)) != ENGINE_STATUS_OK ||
+        !demo_tools_init(&demo, &editor, &arena, &map)) {
         arena_free(&arena);
         return 1;
     }
@@ -499,10 +597,12 @@ int main(void)
     }
     ctx = editor_nuklear_context(backend);
     while (!WindowShouldClose()) {
-        if (editor.mode == EDITOR_MODE_PLAY) (void)editor_advance(&editor, demo_tick, &demo.scene);
+        if (editor.mode == EDITOR_MODE_PLAY) (void)editor_advance(&editor, demo_tick, &demo);
         editor_nuklear_input(backend);
         editor_toolbar(ctx, &editor, &demo, &map, &ui);
         editor_inspector(ctx, &editor, &demo, &map);
+        editor_tool_run_gui(&demo.tools);
+        trigger_tool_panel(ctx, &editor, &demo, &ui);
         scene_input(ctx, &editor, &demo, &map, &ui);
         BeginDrawing();
         ClearBackground((RaylibColor){12, 15, 20, 255});
@@ -511,6 +611,7 @@ int main(void)
         EndDrawing();
     }
     editor_nuklear_shutdown(backend);
+    editor_tool_registry_shutdown(&demo.tools);
     CloseWindow();
     arena_free(&arena);
     return 0;

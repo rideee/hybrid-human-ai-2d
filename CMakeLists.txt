@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 
 project(
     HybridHumanAI2D
-    VERSION 0.10.0
+    VERSION 0.11.0
     DESCRIPTION "Modular C11 2D game engine with LLM-first tooling"
     LANGUAGES C
 )
@@ -81,6 +81,8 @@ add_library(engine_editor_core STATIC
     src/editor/editor.c
     src/editor/editor_map.c
     src/editor/editor_inspector.c
+    src/editor/editor_tool.c
+    src/editor/tools/tool_trigger_switch.c
 )
 target_link_libraries(engine_editor_core PUBLIC HybridHumanAI2D::engine_core)
 target_compile_features(engine_editor_core PUBLIC c_std_11)
@@ -201,6 +203,12 @@ if(ENGINE_BUILD_TESTS)
     target_link_libraries(engine_editor_map_headless PRIVATE HybridHumanAI2D::engine_editor_core)
     engine_enable_warnings(engine_editor_map_headless)
 
+    add_executable(engine_editor_tool_headless
+        tools_cli/test_editor_tool_headless.c
+    )
+    target_link_libraries(engine_editor_tool_headless PRIVATE HybridHumanAI2D::engine_editor_core)
+    engine_enable_warnings(engine_editor_tool_headless)
+
     add_test(NAME headless_self_test COMMAND engine_headless --self-test)
     add_test(NAME memory_headless COMMAND engine_memory_headless)
     add_test(NAME diagnostics_headless COMMAND engine_diagnostics_headless)
@@ -211,6 +219,7 @@ if(ENGINE_BUILD_TESTS)
     add_test(NAME render_audio_headless COMMAND engine_render_audio_headless)
     add_test(NAME editor_headless COMMAND engine_editor_headless)
     add_test(NAME editor_map_headless COMMAND engine_editor_map_headless)
+    add_test(NAME editor_tool_headless COMMAND engine_editor_tool_headless)
     add_test(NAME headless_version COMMAND engine_headless --version)
     set_tests_properties(headless_version PROPERTIES
         PASS_REGULAR_EXPRESSION "engine_headless ${PROJECT_VERSION}"

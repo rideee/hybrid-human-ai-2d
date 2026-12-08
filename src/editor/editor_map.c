@@ -288,14 +288,17 @@ EngineStatus ENGINE_CALL editor_map_write_json(const Tilemap *map,
     layers = cJSON_CreateArray();
     if (root == NULL || layers == NULL ||
         cJSON_AddNumberToObject(root, "chunk_size", map->chunk_size) == NULL ||
-        cJSON_AddNumberToObject(root, "height", map->height) == NULL ||
-        cJSON_AddNumberToObject(root, "schema_version", 1.0) == NULL ||
-        cJSON_AddNumberToObject(root, "width", map->width) == NULL) {
+        cJSON_AddNumberToObject(root, "height", map->height) == NULL) {
         cJSON_Delete(root);
         cJSON_Delete(layers);
         return ENGINE_STATUS_OUT_OF_MEMORY;
     }
     cJSON_AddItemToObject(root, "layers", layers);
+    if (cJSON_AddNumberToObject(root, "schema_version", 1.0) == NULL ||
+        cJSON_AddNumberToObject(root, "width", map->width) == NULL) {
+        cJSON_Delete(root);
+        return ENGINE_STATUS_OUT_OF_MEMORY;
+    }
     for (layer = TILE_LAYER_GROUND; layer < TILE_LAYER_COUNT; ++layer) {
         cJSON *layer_object = cJSON_CreateObject();
         cJSON *tiles = cJSON_CreateArray();
@@ -452,14 +455,17 @@ EngineStatus ENGINE_CALL editor_save_map(const Tilemap *map, const char *path)
     layers = cJSON_CreateArray();
     if (root == NULL || layers == NULL ||
         cJSON_AddNumberToObject(root, "chunk_size", map->chunk_size) == NULL ||
-        cJSON_AddNumberToObject(root, "height", map->height) == NULL ||
-        cJSON_AddNumberToObject(root, "schema_version", 1.0) == NULL ||
-        cJSON_AddNumberToObject(root, "width", map->width) == NULL) {
+        cJSON_AddNumberToObject(root, "height", map->height) == NULL) {
         cJSON_Delete(root);
         cJSON_Delete(layers);
         return ENGINE_STATUS_OUT_OF_MEMORY;
     }
     cJSON_AddItemToObject(root, "layers", layers);
+    if (cJSON_AddNumberToObject(root, "schema_version", 1.0) == NULL ||
+        cJSON_AddNumberToObject(root, "width", map->width) == NULL) {
+        cJSON_Delete(root);
+        return ENGINE_STATUS_OUT_OF_MEMORY;
+    }
     for (layer = TILE_LAYER_GROUND; layer < TILE_LAYER_COUNT; ++layer) {
         cJSON *object = cJSON_CreateObject();
         cJSON *tiles = cJSON_CreateArray();
