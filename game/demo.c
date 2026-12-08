@@ -13,6 +13,7 @@
 
 #include <string.h>
 #include <time.h>
+#include <stdio.h>
 
 #define DEMO_TICKS 180u
 #define DEMO_COMPONENT_BODY 1u
@@ -172,13 +173,14 @@ static EngineStatus demo_save_round_trip(DemoContext *demo, const char *save_pat
 {
     DemoDynamicState state, restored;
     SaveData save, loaded;
+    EngineStatus status;
     state.x = demo->body.min.x; state.y = demo->body.min.y;
     memcpy(state.gate_flags, demo->flags.bits, sizeof(state.gate_flags)); state.ticks = DEMO_TICKS;
     save.schema_version = 1u; save.data = &state; save.size = sizeof(state);
-    if (save_write_file(save_path, &save) != ENGINE_STATUS_OK) return ENGINE_STATUS_FAILURE;
+    if (save_write_file(save_path, &save) != ENGINE_STATUS_OK) { fprintf(stderr, "demo save write failed\n"); return ENGINE_STATUS_FAILURE; }
     memset(&state, 0, sizeof(state));
-    if (save_read_file(save_path, 1u, NULL, 0u, &demo->scratch, &loaded) != ENGINE_STATUS_OK ||
-        loaded.size != sizeof(restored)) return ENGINE_STATUS_FAILURE;
+    status = save_read_file(save_path, 1u, NULL, 0u, &demo->scratch, &loaded);
+    if (status != ENGINE_STATUS_OK || loaded.size != sizeof(restored)) { fprintf(stderr, "demo save read failed: %d size=%llu expected=%llu\n", (int)status, (unsigned long long)loaded.size, (unsigned long long)sizeof(restored)); return ENGINE_STATUS_FAILURE; }
     memcpy(&restored, loaded.data, sizeof(restored));
     *verified = restored.x == demo->body.min.x && restored.y == demo->body.min.y &&
                 restored.ticks == DEMO_TICKS && memcmp(restored.gate_flags, demo->flags.bits, sizeof(state.gate_flags)) == 0;
