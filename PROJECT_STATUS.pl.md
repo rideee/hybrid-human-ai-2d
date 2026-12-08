@@ -182,6 +182,7 @@ Po zgodzie użytkownika rozpocząć **Etap 2 z 8 edytora webowego — Kompletny 
 | 2026-12-08 | `d0d8b97` | Przenośna poprawka wejścia strzałek; CI `48065286772` zaliczone na MSVC, GCC i Clang |
 | 2026-12-08 | `5fd1eec` | Zatwierdzony ośmioetapowy plan edytora webowego orkiestrowanego przez LLM i dwujęzyczna dokumentacja |
 | 2026-12-08 | `d2f581e` | Polityka weryfikacji przede wszystkim lokalnej; pełne CI dla konkretnej potrzeby lub release |
+| 2026-12-08 | `c5ffc11` | Etap 1 edytora webowego: fundament, bezpieczny JSON/revision, orkiestracja LLM, UI PL/EN, 6/6 testów, build produkcyjny i dwujęzyczny przewodnik |
 
 ## Procedura aktualizacji
 

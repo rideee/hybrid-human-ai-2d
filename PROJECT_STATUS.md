@@ -182,6 +182,7 @@ After user approval, begin **web editor Stage 2 of 8 — Complete map editor and
 | 2026-12-08 | `d0d8b97` | Portable arrow-key input fix; CI run `48065286772` passed on MSVC, GCC, and Clang |
 | 2026-12-08 | `5fd1eec` | Approved eight-stage LLM-orchestrated web editor plan and bilingual documentation |
 | 2026-12-08 | `d2f581e` | Local-first verification policy; full CI reserved for concrete need or release |
+| 2026-12-08 | `c5ffc11` | Web editor Stage 1 foundation, secure JSON/revisions, LLM orchestration, PL/EN UI, 6/6 tests, production build, and bilingual guide |
 
 ## Update protocol
 
