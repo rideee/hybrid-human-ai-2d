@@ -240,7 +240,7 @@ if(ENGINE_BUILD_TESTS)
             WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
             FIXTURES_SETUP production_archive)
         add_test(NAME production_vertical_slice
-            COMMAND engine_game --pack ${CMAKE_CURRENT_BINARY_DIR}/demo.hha ${CMAKE_CURRENT_BINARY_DIR}/demo-report.json)
+            COMMAND engine_game --pack ${CMAKE_CURRENT_BINARY_DIR}/demo.hha)
         set_tests_properties(production_vertical_slice PROPERTIES
             FIXTURES_REQUIRED production_archive
             PASS_REGULAR_EXPRESSION "\"completed\": true")
