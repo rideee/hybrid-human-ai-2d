@@ -185,6 +185,7 @@ Po zgodzie użytkownika rozpocząć **Etap 3 z 8 edytora webowego — Scena, enc
 | 2026-12-08 | `5fd1eec` | Zatwierdzony ośmioetapowy plan edytora webowego orkiestrowanego przez LLM i dwujęzyczna dokumentacja |
 | 2026-12-08 | `d2f581e` | Polityka weryfikacji przede wszystkim lokalnej; pełne CI dla konkretnej potrzeby lub release |
 | 2026-12-08 | `c5ffc11` | Etap 1 edytora webowego: fundament, bezpieczny JSON/revision, orkiestracja LLM, UI PL/EN, 6/6 testów, build produkcyjny i dwujęzyczny przewodnik |
+| 2026-12-08 | `2bcfd61` | Etap 2 edytora webowego: wizualny Canvas, sześć pędzli, dokładne Undo/Redo, schematy kompaktowy/pięciowarstwowy, wieś LLM, 15/15 testów edytora i 7/7 testów zgodności C |
 
 ## Procedura aktualizacji
 

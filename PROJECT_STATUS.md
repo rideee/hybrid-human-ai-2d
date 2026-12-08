@@ -185,6 +185,7 @@ After user approval, begin **web editor Stage 3 of 8 — Scene, entities, Inspec
 | 2026-12-08 | `5fd1eec` | Approved eight-stage LLM-orchestrated web editor plan and bilingual documentation |
 | 2026-12-08 | `d2f581e` | Local-first verification policy; full CI reserved for concrete need or release |
 | 2026-12-08 | `c5ffc11` | Web editor Stage 1 foundation, secure JSON/revisions, LLM orchestration, PL/EN UI, 6/6 tests, production build, and bilingual guide |
+| 2026-12-08 | `2bcfd61` | Web editor Stage 2 visual Canvas map workflow, six brushes, exact Undo/Redo, compact/five-layer schemas, LLM village, 15/15 editor tests, and 7/7 focused C compatibility tests |
 
 ## Update protocol
 
