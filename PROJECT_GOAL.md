@@ -336,14 +336,14 @@ Each stage ends with a working, compiling, and verified increment. The next stag
 
 **Scope**
 
-- [ ] Complete `docs/LLM_ENGINE_MANUAL.md` with architecture, memory, ECS, JSON, and development procedures.
-- [ ] Document every public header and function in `docs/API_REFERENCE.md`.
-- [ ] Describe data versions and schemas in `docs/DATA_FORMATS.md`.
-- [ ] Describe creating `EditorTool`, GUI, and Undo/Redo in `docs/TOOL_CREATION_GUIDE.md`.
-- [ ] Prepare `docs/USER_LLM_WORKFLOW.md` with initial prompts and an acceptance checklist.
-- [ ] Update `docs/AGENTS.md` and `docs/ARCHITECTURE.md` to match the actual implementation.
-- [ ] Perform full regression, clean-build tests, and a review of documentation consistency with the API.
-- [ ] Verify that a new LLM session can work using only the documentation and specified headers.
+- [x] Complete `docs/LLM_ENGINE_MANUAL.md` with architecture, memory, ECS, JSON, and development procedures.
+- [x] Document every public header and function in `docs/API_REFERENCE.md`.
+- [x] Describe data versions and schemas in `docs/DATA_FORMATS.md`.
+- [x] Describe creating `EditorTool`, GUI, and Undo/Redo in `docs/TOOL_CREATION_GUIDE.md`.
+- [x] Prepare `docs/USER_LLM_WORKFLOW.md` with initial prompts and an acceptance checklist.
+- [x] Update `docs/AGENTS.md` and `docs/ARCHITECTURE.md` to match the actual implementation.
+- [x] Perform full regression, clean-build tests, and a review of documentation consistency with the API.
+- [x] Verify that a new LLM session can work using only the documentation and specified headers.
 
 **Acceptance Criteria**
 

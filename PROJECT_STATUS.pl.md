@@ -3,9 +3,9 @@
 **English:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
 
 Ostatnia aktualizacja: **2026-12-08**
-Bieżący etap: **Etap 12 z 13 — Dokumentacja końcowa i stabilizacja**
+Bieżący etap: **Etap 12 z 13 — ukończony; wszystkie planowane etapy dostarczone**
 
-Stan ogólny: **Etap 11 zweryfikowany; audyt i podręczniki Etapu 12 zaimplementowane, końcowy przegląd zgodności i CI w toku**
+Stan ogólny: **Etapy 0–12 ukończone; CI Etapu 12 `48033072819` zaliczone na MSVC, GCC i Clang**
 
 Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każdym ukończonym zadaniu, blokadzie, decyzji wpływającej na realizację i zmianie etapu. Polska i angielska wersja muszą być równoważne.
 
@@ -83,10 +83,14 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 
 - [x] GitHub Actions `48027327988` przeszło dla commita `de23d8b` na MSVC, GCC i Clang: wszystkie 15 testów, build edytora, pakowanie Release i wykonanie vertical slice z archiwum.
 
+- [x] Dodano dwujęzyczne podręczniki LLM/użytkownika, prompty startowe, workflow odbioru, pełne pokrycie nazw API, schematy danych i zaktualizowaną architekturę/zasady agentów.
+- [x] Potwierdzono 0 nieudokumentowanych nazw funkcji i 0 uszkodzonych odnośników w 26 plikach Markdown; zapisano próbę wdrożenia komponentu/systemu/testu/narzędzia i ograniczenie braku niezależnej sesji.
+- [x] GitHub Actions `48033072819` przeszło dla commita `ef10a05` na MSVC, GCC i Clang: wszystkie 15 testów, build edytora i wykonanie Release z archiwum.
+
 ## Niewykonane
 
 - [ ] Lokalne buildy pozostają niedostępne, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`; nie blokuje to zaakceptowanego zdalnego wyniku CI.
-- [ ] Przegląd świeżej sesji i końcowy odbiór CI Etapu 12 pozostają do wykonania.
+- [ ] Nie pozostały planowane etapy. Opcjonalne pakowanie/tagowanie wydania nie zostało zlecone.
 
 ## Bieżące blokady
 
@@ -94,7 +98,7 @@ Nie pozostały blokady odbioru etapu. Lokalny kompilator C nadal jest niedostęp
 
 ## Następna proponowana czynność
 
-Zapytać o zgodę na Etap 12 — dokumentacja końcowa i stabilizacja; nie rozpoczynać go automatycznie.
+Wszystkie 13 planowanych etapów jest ukończonych. Opcjonalnie, wyłącznie na zlecenie użytkownika: przygotować wydanie `v0.12.0`.
 
 ## Rejestr etapów
 
@@ -112,7 +116,7 @@ Zapytać o zgodę na Etap 12 — dokumentacja końcowa i stabilizacja; nie rozpo
 | 9 | Edytor map i dynamiczny Inspektor | Ukończony; CI `48012754075` zaliczone na MSVC, GCC i Clang |
 | 10 | On-Demand Tooling i narzędzie wzorcowe | Ukończony; CI `48018978321` zaliczone na MSVC, GCC i Clang |
 | 11 | Pipeline produkcyjny i vertical slice | Ukończony; CI `48027327988` zaliczone na MSVC, GCC i Clang |
-| 12 | Dokumentacja końcowa i stabilizacja | W realizacji; podręczniki i pełny indeks API/danych zaimplementowane |
+| 12 | Dokumentacja końcowa i stabilizacja | Ukończony; CI `48033072819` zaliczone na MSVC, GCC i Clang |
 
 ## Historia realizacji
 
@@ -151,6 +155,8 @@ Zapytać o zgodę na Etap 12 — dokumentacja końcowa i stabilizacja; nie rozpo
 | 2026-12-08 | `85bb871` | Dwujęzyczny przewodnik narzędzi i regresja self-retrigger; CI `48018978321` zaliczone na trzech kompilatorach |
 
 | 2026-12-08 | `de23d8b` | Etap 11: archiwa, vertical slice, pomiary i dwujęzyczna dokumentacja produkcji; CI `48027327988` zaliczone |
+
+| 2026-12-08 | `ef10a05` | Etap 12: dwujęzyczne podręczniki, pełny indeks API/danych, architektura i walidacja dokumentacji; CI `48033072819` zaliczone |
 
 ## Procedura aktualizacji
 

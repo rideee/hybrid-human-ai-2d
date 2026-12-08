@@ -336,14 +336,14 @@ Każdy etap kończy się działającym, kompilującym i sprawdzonym przyrostem. 
 
 **Zakres**
 
-- [ ] Uzupełnić `docs/LLM_ENGINE_MANUAL.md` o architekturę, pamięć, ECS, JSON i procedury rozwoju.
-- [ ] Udokumentować każdy publiczny nagłówek i funkcję w `docs/API_REFERENCE.md`.
-- [ ] Opisać wersje i schematy danych w `docs/DATA_FORMATS.md`.
-- [ ] Opisać tworzenie `EditorTool`, GUI i Undo/Redo w `docs/TOOL_CREATION_GUIDE.md`.
-- [ ] Przygotować `docs/USER_LLM_WORKFLOW.md` z promptami startowymi i checklistą odbioru.
-- [ ] Zaktualizować `docs/AGENTS.md` i `docs/ARCHITECTURE.md` do stanu rzeczywistej implementacji.
-- [ ] Przeprowadzić pełną regresję, testy czystego builda i przegląd zgodności dokumentacji z API.
-- [ ] Sprawdzić pracę nowej sesji LLM wyłącznie na dokumentacji i wskazanych nagłówkach.
+- [x] Uzupełnić `docs/LLM_ENGINE_MANUAL.md` o architekturę, pamięć, ECS, JSON i procedury rozwoju.
+- [x] Udokumentować każdy publiczny nagłówek i funkcję w `docs/API_REFERENCE.md`.
+- [x] Opisać wersje i schematy danych w `docs/DATA_FORMATS.md`.
+- [x] Opisać tworzenie `EditorTool`, GUI i Undo/Redo w `docs/TOOL_CREATION_GUIDE.md`.
+- [x] Przygotować `docs/USER_LLM_WORKFLOW.md` z promptami startowymi i checklistą odbioru.
+- [x] Zaktualizować `docs/AGENTS.md` i `docs/ARCHITECTURE.md` do stanu rzeczywistej implementacji.
+- [x] Przeprowadzić pełną regresję, testy czystego builda i przegląd zgodności dokumentacji z API.
+- [x] Sprawdzić pracę nowej sesji LLM wyłącznie na dokumentacji i wskazanych nagłówkach.
 
 **Kryteria odbioru**
 

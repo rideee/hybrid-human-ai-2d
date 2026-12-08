@@ -3,9 +3,9 @@
 **Polski:** [PROJECT_STATUS.pl.md](PROJECT_STATUS.pl.md)
 
 Last updated: **2026-12-08**
-Current stage: **Stage 12 of 13 — Final Documentation and Stabilization**
+Current stage: **Stage 12 of 13 — completed; all planned stages delivered**
 
-Overall state: **Stage 11 verified; Stage 12 documentation audit and manuals implemented, final consistency review and CI pending**
+Overall state: **Stages 0–12 complete; Stage 12 CI run `48033072819` passed on MSVC, GCC, and Clang**
 
 This file is the repository's persistent project memory. Update it with every completed task, blocker, decision affecting delivery, and stage transition. Keep the Polish version equivalent.
 
@@ -83,10 +83,14 @@ This file is the repository's persistent project memory. Update it with every co
 
 - [x] GitHub Actions run `48027327988` passed for commit `de23d8b` on MSVC, GCC, and Clang: all 15 tests, editor build, Release packer, and packed vertical slice execution.
 
+- [x] Added bilingual LLM/user manuals, startup prompts, acceptance workflow, complete public API name coverage, full data schemas, and updated architecture/agent guidance.
+- [x] Verified 0 undocumented public function names and 0 broken local links across 26 Markdown files; recorded a documentation-only component/system/test/tool onboarding rehearsal and its non-independent-session limitation.
+- [x] GitHub Actions run `48033072819` passed for commit `ef10a05` on MSVC, GCC, and Clang: all 15 tests, editor build, and packed Release execution.
+
 ## Not completed
 
 - [ ] Local builds remain unavailable because no C compiler or `nmake` is installed on the development machine; this does not block the accepted remote CI result.
-- [ ] Stage 12 fresh-session review and final CI acceptance are pending.
+- [ ] No planned stages remain. Optional release packaging/tagging has not been requested.
 
 ## Current blockers
 
@@ -94,7 +98,7 @@ No stage-acceptance blockers remain. A local C compiler remains unavailable, so 
 
 ## Next proposed action
 
-Ask for approval before Stage 12 — final documentation and stabilization; do not start it automatically.
+All 13 planned stages are complete. Optional next action, only on user request: prepare a `v0.12.0` release.
 
 ## Stage register
 
@@ -112,7 +116,7 @@ Ask for approval before Stage 12 — final documentation and stabilization; do n
 | 9 | Map editor and dynamic Inspector | Completed; CI run `48012754075` passed on MSVC, GCC, and Clang |
 | 10 | On-Demand Tooling and reference tool | Completed; CI run `48018978321` passed on MSVC, GCC, and Clang |
 | 11 | Production pipeline and vertical slice | Completed; CI run `48027327988` passed on MSVC, GCC, and Clang |
-| 12 | Final documentation and stabilization | In progress; manuals and complete API/data index implemented |
+| 12 | Final documentation and stabilization | Completed; CI run `48033072819` passed on MSVC, GCC, and Clang |
 
 ## Delivery history
 
@@ -151,6 +155,8 @@ Ask for approval before Stage 12 — final documentation and stabilization; do n
 | 2026-12-08 | `85bb871` | Bilingual tool guide and self-retrigger regression; CI run `48018978321` passed on all three compilers |
 
 | 2026-12-08 | `de23d8b` | Stage 11 asset packs, vertical slice, measurements, and bilingual production docs; CI run `48027327988` passed |
+
+| 2026-12-08 | `ef10a05` | Stage 12 bilingual manuals, complete API/data index, architecture updates, and documentation validation; CI run `48033072819` passed |
 
 ## Update protocol
 

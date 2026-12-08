@@ -8,7 +8,7 @@ The complete goal, scope, and delivery plan are available in [PROJECT_GOAL.md](P
 
 ## Project status
 
-**Stages 0–11 are complete and verified**. Version `0.12.0` provides CRC32-checked `HHA2PAK1` archives, `engine_pack`, and a measured 180-tick editor-free vertical slice. CI run `48027327988` passed all 15 tests, the editor build, and the packed Release scenario on MSVC, GCC, and Clang.
+**Stages 0–12 are complete and verified**. Version `0.12.0` provides the deterministic C11 core, visual editor, production asset pipeline, measured vertical slice, and complete bilingual user/LLM documentation. Stage 12 implementation passed CI run `48033072819` on MSVC, GCC, and Clang.
 
 Raylib and Nuklear are not required to build the core. Raylib 5.5 is vendored for the optional platform target; cJSON 1.7.19 is vendored for deterministic JSON.
 
