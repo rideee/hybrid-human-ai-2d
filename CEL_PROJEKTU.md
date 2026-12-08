@@ -284,12 +284,12 @@ Każdy etap kończy się działającym, kompilującym i sprawdzonym przyrostem. 
 
 **Zakres**
 
-- [ ] Dodać pędzle: pojedynczy, prostokątny, flood-fill, gumkę, pipetę i prefaby.
-- [ ] Dodać edycję warstw, triggerów, prefabów i właściwości kafelków.
-- [ ] Generować Inspektor z `FieldDescriptor` dla pól skalarnych, Vec2, Color i Enum.
-- [ ] Obsłużyć limity `min_val`/`max_val`, dodawanie komponentów i usuwanie encji.
-- [ ] Rejestrować zmiany pól jako komendy Undo/Redo.
-- [ ] Odświeżać autotiling i widoczne chunki po edycji bez pełnego przeładowania mapy.
+- [x] Dodać pędzle: pojedynczy, prostokątny, flood-fill, gumkę, pipetę i prefaby.
+- [x] Dodać edycję warstw, triggerów, prefabów i właściwości kafelków.
+- [x] Generować Inspektor z `FieldDescriptor` dla pól skalarnych, Vec2, Color i Enum.
+- [x] Obsłużyć limity `min_val`/`max_val`, dodawanie komponentów i usuwanie encji.
+- [x] Rejestrować zmiany pól jako komendy Undo/Redo.
+- [x] Odświeżać autotiling i widoczne chunki po edycji bez pełnego przeładowania mapy.
 
 **Kryteria odbioru**
 

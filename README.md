@@ -8,7 +8,7 @@ The complete goal, scope, and delivery plan are available in [PROJECT_GOAL.md](P
 
 ## Project status
 
-**Stages 0–8 are complete and verified**. **Stage 9 of 13 — map editor and dynamic Inspector** is in progress: brushes, reflected fields, undoable ECS operations, and map saving are implemented and published, but the stage remains under CI verification.
+**Stages 0–9 are complete and verified**. The map editor supports six brushes, all layers, and prefabs; the dynamic Inspector generates fields from reflection and supports Undo/Redo for fields, components, and entities. All 11 tests, the editor build, and the Release game passed CI on MSVC, GCC, and Clang. Stage 10 awaits user approval.
 
 Raylib and Nuklear are not required to build the core. Raylib 5.5 is vendored for the optional platform target; cJSON 1.7.19 is vendored for deterministic JSON.
 

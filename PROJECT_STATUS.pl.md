@@ -2,10 +2,10 @@
 
 **English:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
 
-Ostatnia aktualizacja: **2026-12-07**  
-Bieżący etap: **Etap 8 z 13 — Fundament edytora i Command Bus**
+Ostatnia aktualizacja: **2026-12-08**
+Bieżący etap: **Etap 9 z 13 — Edytor map i dynamiczny Inspektor**
 
-Stan ogólny: **Etap 8 ukończony i zweryfikowany na MSVC, GCC i Clang; Etap 9 oczekuje na zgodę użytkownika**
+Stan ogólny: **Etap 9 ukończony i zweryfikowany na MSVC, GCC i Clang; Etap 10 oczekuje na zgodę użytkownika**
 
 Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każdym ukończonym zadaniu, blokadzie, decyzji wpływającej na realizację i zmianie etapu. Polska i angielska wersja muszą być równoważne.
 
@@ -68,12 +68,16 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Dodano cel `engine_game` bez edytora, kontrolę Release w CI i testy edytora headless.
 - [x] GitHub Actions `47930332770` przeszło dla commita `f14ced7` na Windows/MSVC, Linux/GCC i macOS/Clang, w tym wszystkie dziesięć testów, build edytora Nuklear i Release gry bez edytora.
 - [x] Poprawiono przenośne kontrakty edytora, izolację ostrzeżeń zależności i prywatne linkowanie STB podczas weryfikacji CI.
+- [x] Zaimplementowano pojedynczy, prostokątny, flood-fill, gumkę, pipetę i prefaby jako odwracalne operacje mapy; flood-fill jest jedną komendą.
+- [x] Dodano edycję wszystkich warstw, triggerów, właściwości kafli, deterministyczny round-trip pełnej mapy i odświeżanie autotilingu/chunków.
+- [x] Zaimplementowano refleksyjny Inspector dla wszystkich typów pól, limitów, komponentów i usuwania encji z dokładnym przywracaniem ECS.
+- [x] GitHub Actions `48012754075` przeszło dla commita `96a0ea9` na Windows/MSVC, Linux/GCC i macOS/Clang, w tym wszystkie jedenaście testów, build edytora i Release gry.
 
 ## Niewykonane
 
 - [ ] Lokalne buildy pozostają niedostępne, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`; nie blokuje to zaakceptowanego zdalnego wyniku CI.
-- [ ] Etapy 9–12 nie zostały rozpoczęte.
-- [ ] Produkcyjny pipeline zasobów i zaawansowana edycja mapy/Inspectora nie są jeszcze zaimplementowane.
+- [ ] Etapy 10–12 nie zostały rozpoczęte.
+- [ ] Produkcyjny pipeline zasobów i wzorcowy vertical slice nie są jeszcze zaimplementowane.
 
 ## Bieżące blokady
 
@@ -81,7 +85,7 @@ Nie pozostały blokady odbioru etapu. Lokalny kompilator C nadal jest niedostęp
 
 ## Następna proponowana czynność
 
-Zapytać o zgodę na Etap 9 — edytor map i dynamiczny Inspektor; nie rozpoczynać go automatycznie.
+Zapytać o zgodę na Etap 10 — On-Demand Tooling i wzorcowe narzędzie; nie rozpoczynać go automatycznie.
 
 ## Rejestr etapów
 
@@ -96,7 +100,7 @@ Zapytać o zgodę na Etap 9 — edytor map i dynamiczny Inspektor; nie rozpoczyn
 | 6 | Zasoby, hot-reload i Save/Load | Ukończony; CI `47920999329` zaliczone na MSVC, GCC i Clang |
 | 7 | Rendering, kamera i audio | Ukończony; CI `47925837695` zaliczone na MSVC, GCC i Clang |
 | 8 | Fundament edytora i Command Bus | Ukończony; CI `47930332770` zaliczone na MSVC, GCC i Clang |
-| 9 | Edytor map i dynamiczny Inspektor | Nierozpoczęty; wymaga zgody użytkownika |
+| 9 | Edytor map i dynamiczny Inspektor | Ukończony; CI `48012754075` zaliczone na MSVC, GCC i Clang |
 | 10 | On-Demand Tooling i narzędzie wzorcowe | Nierozpoczęty; wymaga zgody użytkownika |
 | 11 | Pipeline produkcyjny i vertical slice | Nierozpoczęty; wymaga zgody użytkownika |
 | 12 | Dokumentacja końcowa i stabilizacja | Nierozpoczęty; wymaga zgody użytkownika |
@@ -131,6 +135,9 @@ Zapytać o zgodę na Etap 9 — edytor map i dynamiczny Inspektor; nie rozpoczyn
 | 2026-12-07 | `e4eeb85` | Końcowe poprawki CI Etapu 7; uruchomienie `47925837695` zaliczone na trzech kompilatorach |
 | 2026-12-07 | `7372ac7` | Etap 8: fundament edytora, Command Bus, edytor Nuklear, testy i dwujęzyczna dokumentacja |
 | 2026-12-07 | `f14ced7` | Końcowe poprawki przenośności/linkowania Etapu 8; CI `47930332770` zaliczone na trzech kompilatorach |
+| 2026-12-08 | `463ee67` | Etap 9: pędzle mapy, pełny zapis mapy, refleksyjny Inspector, operacje ECS i testy headless |
+| 2026-12-08 | `a49703a` | Poprawiono inicjalizację granic pędzla i oczekiwania testu prefabu po CI |
+| 2026-12-08 | `96a0ea9` | Naprawiono przywracanie kolejności swap-remove w Undo encji; CI `48012754075` zaliczone na trzech kompilatorach |
 
 ## Procedura aktualizacji
 

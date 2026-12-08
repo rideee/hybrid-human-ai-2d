@@ -284,12 +284,12 @@ Each stage ends with a working, compiling, and verified increment. The next stag
 
 **Scope**
 
-- [ ] Add brushes: single, rectangle, flood-fill, eraser, eyedropper, and prefabs.
-- [ ] Add editing of layers, triggers, prefabs, and tile properties.
-- [ ] Generate the Inspector from `FieldDescriptor` for scalar, Vec2, Color, and Enum fields.
-- [ ] Support `min_val`/`max_val` limits, adding components, and deleting entities.
-- [ ] Record field changes as Undo/Redo commands.
-- [ ] Refresh autotiling and visible chunks after editing without fully reloading the map.
+- [x] Add brushes: single, rectangle, flood-fill, eraser, eyedropper, and prefabs.
+- [x] Add editing of layers, triggers, prefabs, and tile properties.
+- [x] Generate the Inspector from `FieldDescriptor` for scalar, Vec2, Color, and Enum fields.
+- [x] Support `min_val`/`max_val` limits, adding components, and deleting entities.
+- [x] Record field changes as Undo/Redo commands.
+- [x] Refresh autotiling and visible chunks after editing without fully reloading the map.
 
 **Acceptance Criteria**
 

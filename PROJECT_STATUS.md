@@ -2,10 +2,10 @@
 
 **Polski:** [PROJECT_STATUS.pl.md](PROJECT_STATUS.pl.md)
 
-Last updated: **2026-12-07**  
-Current stage: **Stage 8 of 13 — Editor foundation and Command Bus**
+Last updated: **2026-12-08**
+Current stage: **Stage 9 of 13 — Map editor and dynamic Inspector**
 
-Overall state: **Stage 8 completed and verified on MSVC, GCC, and Clang; Stage 9 awaits user approval**
+Overall state: **Stage 9 completed and verified on MSVC, GCC, and Clang; Stage 10 awaits user approval**
 
 This file is the repository's persistent project memory. Update it with every completed task, blocker, decision affecting delivery, and stage transition. Keep the Polish version equivalent.
 
@@ -68,12 +68,16 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Added an editor-free `engine_game` target, Release CI check, and editor headless tests.
 - [x] GitHub Actions run `47930332770` passed for commit `f14ced7` on Windows/MSVC, Linux/GCC, and macOS/Clang, including all ten tests, the Nuklear editor build, and the editor-free Release game build.
 - [x] Corrected portable editor contracts, third-party warning isolation, and private STB linkage during CI verification.
+- [x] Implemented single, rectangle, flood-fill, eraser, eyedropper, and prefab brushes as undoable map operations; flood-fill is one command.
+- [x] Added editing for all layers, triggers, tile properties, deterministic full-map round-trip, and autotiling/chunk refresh.
+- [x] Implemented the reflected Inspector for every field type, limits, components, and entity deletion with exact ECS restoration.
+- [x] GitHub Actions run `48012754075` passed for commit `96a0ea9` on Windows/MSVC, Linux/GCC, and macOS/Clang, including all eleven tests, the editor build, and the Release game build.
 
 ## Not completed
 
 - [ ] Local builds remain unavailable because no C compiler or `nmake` is installed on the development machine; this does not block the accepted remote CI result.
-- [ ] Stages 9–12 have not started.
-- [ ] The production asset pipeline and advanced map/Inspector editing are not implemented yet.
+- [ ] Stages 10–12 have not started.
+- [ ] The production asset pipeline and reference vertical slice are not implemented yet.
 
 ## Current blockers
 
@@ -81,7 +85,7 @@ No stage-acceptance blockers remain. A local C compiler remains unavailable, so 
 
 ## Next proposed action
 
-Ask for approval before Stage 9 — map editor and dynamic Inspector; do not start it automatically.
+Ask for approval before Stage 10 — On-Demand Tooling and reference tool; do not start it automatically.
 
 ## Stage register
 
@@ -96,7 +100,7 @@ Ask for approval before Stage 9 — map editor and dynamic Inspector; do not sta
 | 6 | Assets, hot-reload, and Save/Load | Completed; CI run `47920999329` passed on MSVC, GCC, and Clang |
 | 7 | Rendering, camera, and audio | Completed; CI run `47925837695` passed on MSVC, GCC, and Clang |
 | 8 | Editor foundation and Command Bus | Completed; CI run `47930332770` passed on MSVC, GCC, and Clang |
-| 9 | Map editor and dynamic Inspector | Not started; requires user approval |
+| 9 | Map editor and dynamic Inspector | Completed; CI run `48012754075` passed on MSVC, GCC, and Clang |
 | 10 | On-Demand Tooling and reference tool | Not started; requires user approval |
 | 11 | Production pipeline and vertical slice | Not started; requires user approval |
 | 12 | Final documentation and stabilization | Not started; requires user approval |
@@ -131,6 +135,9 @@ Ask for approval before Stage 9 — map editor and dynamic Inspector; do not sta
 | 2026-12-07 | `e4eeb85` | Final Stage 7 CI corrections; run `47925837695` passed on all three compilers |
 | 2026-12-07 | `7372ac7` | Stage 8 editor foundation, Command Bus, Nuklear editor, tests, and bilingual documentation |
 | 2026-12-07 | `f14ced7` | Final Stage 8 portability/linkage corrections; CI run `47930332770` passed on all three compilers |
+| 2026-12-08 | `463ee67` | Stage 9 map brushes, full-map saving, reflected Inspector, ECS operations, and headless tests |
+| 2026-12-08 | `a49703a` | Corrected brush-bound initialization and prefab test expectations after CI |
+| 2026-12-08 | `96a0ea9` | Fixed swap-remove ordering during entity Undo; CI run `48012754075` passed on all three compilers |
 
 ## Update protocol
 

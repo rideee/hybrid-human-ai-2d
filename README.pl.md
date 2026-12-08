@@ -8,7 +8,7 @@ Pełny cel, zakres i plan znajdują się w [CEL_PROJEKTU.md](CEL_PROJEKTU.md).
 
 ## Status projektu
 
-**Etapy 0–8 są ukończone i zweryfikowane**. Trwa **Etap 9 z 13 — edytor map i dynamiczny Inspektor**: implementacja pędzli, refleksyjnych pól, odwracalnych operacji ECS i zapisu map jest opublikowana, ale etap pozostaje w trakcie weryfikacji CI.
+**Etapy 0–9 są ukończone i zweryfikowane**. Edytor map obsługuje sześć pędzli, wszystkie warstwy i prefaby; dynamiczny Inspektor generuje pola z refleksji oraz obsługuje Undo/Redo pól, komponentów i encji. Wszystkie 11 testów, build edytora i Release gry przeszły CI na MSVC, GCC i Clang. Etap 10 oczekuje na zgodę użytkownika.
 
 Raylib i Nuklear nie są wymagane do zbudowania rdzenia. Raylib 5.5 jest dołączony do repozytorium dla opcjonalnego celu platformowego, a cJSON 1.7.19 dla deterministycznego JSON.
 
