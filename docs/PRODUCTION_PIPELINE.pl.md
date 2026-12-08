@@ -24,4 +24,4 @@ Dwa kroki CTest wykonują `engine_pack assets/demo.manifest demo.hha`, a następ
 
 Gra sprawdza osiągalność mapy, a następnie wykonuje nagrane 180 ticków wejścia. Używa ECS, animacji LOOP i ONCE, kolizji AABB z podłogą, triggera wyjścia/flagi świata/zdarzenia, tekstury i PCM z archiwum, batchingu renderingu, miksowania audio oraz round-trip Save/Load.
 
-Raport JSON zawiera zużycie pamięci trwałej i szczyt scratch, łączne czasy input/physics/systems/render, draw calls, kompilator, wersję silnika i wynik scenariusza. Czasy są pomiarami, a nie deterministycznymi wartościami ani uniwersalnymi obietnicami wydajności. CI wskazuje kompilator i system w nazwie zadania; nie ma jeszcze bazowego profilu do porównań między maszynami.
+Raport JSON zawiera zużycie pamięci trwałej i szczyt scratch, łączne czasy input/physics/systems/render, draw calls, kompilator, wersję silnika i wynik scenariusza. Czasy są pomiarami, a nie deterministycznymi wartościami ani uniwersalnymi obietnicami wydajności. CI wskazuje kompilator i system w nazwie zadania. Początkowe wyniki zachowano w [PERFORMANCE_STAGE11.pl.md](PERFORMANCE_STAGE11.pl.md); nie są one bazą do porównań między maszynami.

@@ -24,4 +24,4 @@ The two CTest steps run `engine_pack assets/demo.manifest demo.hha`, then `engin
 
 The game validates map reachability, then executes a recorded 180-tick input sequence. It uses ECS, LOOP and ONCE animation, AABB floor collision, an exit trigger/world flag/event, packed texture and PCM data, render batching, audio mixing, and a Save/Load round trip.
 
-The JSON report includes persistent and peak scratch bytes, cumulative input/physics/systems/render timings, draw calls, compiler, engine version, and scenario status. Timings are measurements, not deterministic values or universal performance promises. CI records the compiler/OS combination in its job name and archives no cross-machine baseline yet.
+The JSON report includes persistent and peak scratch bytes, cumulative input/physics/systems/render timings, draw calls, compiler, engine version, and scenario status. Timings are measurements, not deterministic values or universal performance promises. CI records the compiler/OS combination in its job name. The initial results are preserved in [PERFORMANCE_STAGE11.md](PERFORMANCE_STAGE11.md); they are not a cross-machine baseline.
