@@ -194,6 +194,7 @@ void ENGINE_CALL editor_nuklear_render(EditorNuklear *backend)
         const EditorNkVertex *vertices =
             (const EditorNkVertex *)nk_buffer_memory_const(&backend->vertices);
         if (command->elem_count == 0u) continue;
+        rlDrawRenderBatchActive();
         BeginScissorMode((int)command->clip_rect.x, (int)command->clip_rect.y,
                          (int)command->clip_rect.w, (int)command->clip_rect.h);
         rlSetTexture((unsigned int)command->texture.id);
@@ -201,13 +202,42 @@ void ENGINE_CALL editor_nuklear_render(EditorNuklear *backend)
         for (element = 0u; element < command->elem_count; ++element) {
             const EditorNkVertex *vertex = &vertices[indices[element]];
             rlColor4ub(vertex->color[0], vertex->color[1], vertex->color[2], vertex->color[3]);
+            rlNormal3f(0.0f, 0.0f, 1.0f);
             rlTexCoord2f(vertex->uv[0], vertex->uv[1]);
             rlVertex2f(vertex->position[0], vertex->position[1]);
         }
         rlEnd();
+        rlDrawRenderBatchActive();
         rlSetTexture(0u);
         EndScissorMode();
         indices += command->elem_count;
+    }
+    {
+        const struct nk_command *raw;
+        Rectangle clip = {-8192.0f, -8192.0f, 16384.0f, 16384.0f};
+        nk_foreach(raw, &backend->context) {
+            if (raw->type == NK_COMMAND_SCISSOR) {
+                const struct nk_command_scissor *scissor = (const struct nk_command_scissor *)raw;
+                clip.x = (float)scissor->x;
+                clip.y = (float)scissor->y;
+                clip.width = (float)scissor->w;
+                clip.height = (float)scissor->h;
+            } else if (raw->type == NK_COMMAND_TEXT) {
+                const struct nk_command_text *text = (const struct nk_command_text *)raw;
+                char buffer[512];
+                int length = text->length;
+                Color color = {text->foreground.r, text->foreground.g,
+                               text->foreground.b, text->foreground.a};
+                if (length < 0) continue;
+                if (length > (int)sizeof(buffer) - 1) length = (int)sizeof(buffer) - 1;
+                memcpy(buffer, text->string, (size_t)length);
+                buffer[length] = '\0';
+                BeginScissorMode((int)clip.x, (int)clip.y, (int)clip.width, (int)clip.height);
+                DrawTextEx(GetFontDefault(), buffer, (Vector2){(float)text->x, (float)text->y},
+                           text->height, 1.0f, color);
+                EndScissorMode();
+            }
+        }
     }
     nk_clear(&backend->context);
 }

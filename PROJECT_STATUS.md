@@ -98,6 +98,8 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Added focused platformer tests: deterministic replay, complete no-death bot playthrough, jump/stomp/objective/completion, checkpoint save round-trip, corrupted-save rejection, and packed-map validation.
 - [x] Verified local Debug and Release graphical smoke launches, packed Release startup, and all three platformer tests in both configurations.
 - [x] Fixed Raylib arrow-key translation found by Clang; GitHub Actions run `48065286772` passed for `d0d8b97` on MSVC, GCC, and Clang with all 18 tests.
+- [x] Launched the graphical editor locally, detected and fixed invisible Nuklear labels by rendering the text layer through Raylib; verified the scene, toolbar, Inspector, and Select player interaction through screenshots.
+- [x] All three local headless editor tests passed after the GUI backend fix; the interactive editor remains open for user acceptance.
 
 ## Not completed
 

@@ -98,6 +98,8 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Dodano skoncentrowane testy platformówki: deterministyczny replay, pełne przejście bota bez śmierci, skok/stomp/cel/ukończenie, round-trip zapisu checkpointu, odrzucenie uszkodzonego zapisu i walidację mapy z paczki.
 - [x] Zweryfikowano lokalne graficzne uruchomienia dymne Debug i Release, start Release z paczki oraz wszystkie trzy testy platformówki w obu konfiguracjach.
 - [x] Naprawiono tłumaczenie strzałek Raylib wykryte przez Clang; GitHub Actions `48065286772` przeszło dla `d0d8b97` na MSVC, GCC i Clang ze wszystkimi 18 testami.
+- [x] Uruchomiono lokalnie graficzny edytor, wykryto i naprawiono niewidoczne napisy Nuklear przez renderowanie warstwy tekstu w Raylib; zweryfikowano zrzutami scenę, toolbar, Inspector i kliknięcie Select player.
+- [x] Po poprawce backendu GUI wszystkie trzy lokalne testy edytora headless zakończyły się sukcesem; interaktywny edytor pozostał uruchomiony do odbioru przez użytkownika.
 
 ## Niewykonane
 
