@@ -3,7 +3,7 @@
 **Polski:** [PROJECT_STATUS.pl.md](PROJECT_STATUS.pl.md)
 
 Last updated: **2026-12-08**
-Current stage: **Playable demo Stages 1–6 implemented; user gameplay acceptance pending**
+Current stage: **LLM-orchestrated web editor plan approved; Stage 1 of 8 awaits approval to begin**
 
 Overall state: **Engine `v0.12.0` released; Lantern Run playable demo implemented with local Debug/Release verification**
 
@@ -100,11 +100,14 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Fixed Raylib arrow-key translation found by Clang; GitHub Actions run `48065286772` passed for `d0d8b97` on MSVC, GCC, and Clang with all 18 tests.
 - [x] Launched the graphical editor locally, detected and fixed invisible Nuklear labels by rendering the text layer through Raylib; verified the scene, toolbar, Inspector, and Select player interaction through screenshots.
 - [x] All three local headless editor tests passed after the GUI backend fix; the interactive editor remains open for user acceptance.
+- [x] Approved the local React/TypeScript/Node web editor architecture: complete editing scope, shared JSON with C, automatic synchronization, LLM tool orchestration, PL/EN, and Nuklear removal after parity.
+- [x] Recorded the complete eight-stage plan in `docs/WEB_EDITOR_PLAN.md` and its Polish equivalent, including contracts, security, tests, and acceptance criteria; implementation has not started.
 
 ## Not completed
 
 - [ ] No original engine stages or `v0.12.0` release tasks remain.
 - [ ] Lantern Run implementation and technical verification are complete; human gameplay acceptance and any post-acceptance demo release remain.
+- [ ] Web editor Stages 1–8 have not started; `docs/WEB_EDITOR_PLAN.md` defines the work and acceptance criteria.
 
 ## Current blockers
 
@@ -112,7 +115,7 @@ No implementation, stage-acceptance, or local-validation blockers remain. Remote
 
 ## Next proposed action
 
-Run `play_demo.bat`, test the complete level and controls, and report gameplay issues or accept the demo. A separate demo release can be published after acceptance.
+After user approval, begin **Stage 1 of 8 — Foundation, contracts, and application shell** according to `docs/WEB_EDITOR_PLAN.md`. Lantern Run gameplay acceptance remains a separate open item.
 
 ## Stage register
 

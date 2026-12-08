@@ -3,7 +3,7 @@
 **English:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
 
 Ostatnia aktualizacja: **2026-12-08**
-Bieżący etap: **Etapy 1–6 grywalnego demo zaimplementowane; oczekiwany odbiór rozgrywki przez użytkownika**
+Bieżący etap: **Plan edytora webowego orkiestrowanego przez LLM zatwierdzony; Etap 1 z 8 oczekuje na zgodę rozpoczęcia**
 
 Stan ogólny: **Silnik `v0.12.0` wydany; grywalne demo Lantern Run zaimplementowane z lokalną weryfikacją Debug/Release**
 
@@ -100,11 +100,14 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Naprawiono tłumaczenie strzałek Raylib wykryte przez Clang; GitHub Actions `48065286772` przeszło dla `d0d8b97` na MSVC, GCC i Clang ze wszystkimi 18 testami.
 - [x] Uruchomiono lokalnie graficzny edytor, wykryto i naprawiono niewidoczne napisy Nuklear przez renderowanie warstwy tekstu w Raylib; zweryfikowano zrzutami scenę, toolbar, Inspector i kliknięcie Select player.
 - [x] Po poprawce backendu GUI wszystkie trzy lokalne testy edytora headless zakończyły się sukcesem; interaktywny edytor pozostał uruchomiony do odbioru przez użytkownika.
+- [x] Uzgodniono architekturę lokalnego edytora webowego React/TypeScript/Node: pełny zakres edycji, wspólne JSON z C, automatyczna synchronizacja, orkiestracja narzędzi przez LLM, PL/EN i usunięcie Nukleara po równoważności.
+- [x] Zapisano kompletny ośmioetapowy plan w `docs/WEB_EDITOR_PLAN.pl.md` i równoważnej wersji angielskiej, z kontraktami, bezpieczeństwem, testami i kryteriami odbioru; implementacja nie została rozpoczęta.
 
 ## Niewykonane
 
 - [ ] Nie pozostały pierwotne etapy silnika ani zadania wydania `v0.12.0`.
 - [ ] Implementacja i techniczna weryfikacja Lantern Run są ukończone; pozostał odbiór rozgrywki przez człowieka i opcjonalne wydanie demo po akceptacji.
+- [ ] Etapy 1–8 edytora webowego nie zostały rozpoczęte; szczegóły i odbiór opisuje `docs/WEB_EDITOR_PLAN.pl.md`.
 
 ## Bieżące blokady
 
@@ -112,7 +115,7 @@ Nie pozostały blokady implementacji, odbioru etapu ani lokalnej weryfikacji. Zd
 
 ## Następna proponowana czynność
 
-Uruchomić `play_demo.bat`, przetestować pełny poziom i sterowanie oraz zgłosić problemy lub zaakceptować demo. Osobne wydanie demo można opublikować po akceptacji.
+Po zgodzie użytkownika rozpocząć **Etap 1 z 8 — Fundament, kontrakty i szkielet aplikacji** według `docs/WEB_EDITOR_PLAN.pl.md`. Odbiór rozgrywki Lantern Run pozostaje osobnym otwartym zadaniem.
 
 ## Rejestr etapów
 
