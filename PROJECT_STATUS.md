@@ -5,7 +5,7 @@
 Last updated: **2026-12-08**
 Current stage: **Stage 12 of 13 — completed; all planned stages delivered**
 
-Overall state: **Stages 0–12 complete; Stage 12 CI run `48033072819` passed on MSVC, GCC, and Clang**
+Overall state: **Stages 0–12 complete; official public release `v0.12.0` published from verified commit `5ad76eb`**
 
 This file is the repository's persistent project memory. Update it with every completed task, blocker, decision affecting delivery, and stage transition. Keep the Polish version equivalent.
 
@@ -87,10 +87,12 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Verified 0 undocumented public function names and 0 broken local links across 26 Markdown files; recorded a documentation-only component/system/test/tool onboarding rehearsal and its non-independent-session limitation.
 - [x] GitHub Actions run `48033072819` passed for commit `ef10a05` on MSVC, GCC, and Clang: all 15 tests, editor build, and packed Release execution.
 
+- [x] Published annotated tag `v0.12.0` at `5ad76eb` and public GitHub release ID `473530364` with bilingual release notes.
+
 ## Not completed
 
 - [ ] Local builds remain unavailable because no C compiler or `nmake` is installed on the development machine; this does not block the accepted remote CI result.
-- [ ] No planned stages remain. Optional release packaging/tagging has not been requested.
+- [ ] No planned stages or release tasks remain.
 
 ## Current blockers
 
@@ -98,7 +100,7 @@ No stage-acceptance blockers remain. A local C compiler remains unavailable, so 
 
 ## Next proposed action
 
-All 13 planned stages are complete. Optional next action, only on user request: prepare a `v0.12.0` release.
+All planned stages and release `v0.12.0` are complete. Continue with maintenance or a new scoped milestone only on user request.
 
 ## Stage register
 

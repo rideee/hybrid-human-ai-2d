@@ -8,6 +8,8 @@ Pełny cel, zakres i plan znajdują się w [CEL_PROJEKTU.md](CEL_PROJEKTU.md).
 
 ## Status projektu
 
+**Oficjalne wydanie:** [v0.12.0](https://github.com/rideee/hybrid-human-ai-2d/releases/tag/v0.12.0), tag wskazuje zweryfikowany commit `5ad76eb`.
+
 **Etapy 0–12 są ukończone i zweryfikowane**. Wersja `0.12.0` zapewnia deterministyczny rdzeń C11, edytor wizualny, produkcyjny pipeline zasobów, mierzony vertical slice i kompletną dwujęzyczną dokumentację użytkownika/LLM. Implementacja Etapu 12 przeszła CI `48033072819` na MSVC, GCC i Clang.
 
 Raylib i Nuklear nie są wymagane do zbudowania rdzenia. Raylib 5.5 jest dołączony do repozytorium dla opcjonalnego celu platformowego, a cJSON 1.7.19 dla deterministycznego JSON.

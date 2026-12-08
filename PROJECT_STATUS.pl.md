@@ -5,7 +5,7 @@
 Ostatnia aktualizacja: **2026-12-08**
 Bieżący etap: **Etap 12 z 13 — ukończony; wszystkie planowane etapy dostarczone**
 
-Stan ogólny: **Etapy 0–12 ukończone; CI Etapu 12 `48033072819` zaliczone na MSVC, GCC i Clang**
+Stan ogólny: **Etapy 0–12 ukończone; oficjalne publiczne wydanie `v0.12.0` opublikowane ze zweryfikowanego commita `5ad76eb`**
 
 Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każdym ukończonym zadaniu, blokadzie, decyzji wpływającej na realizację i zmianie etapu. Polska i angielska wersja muszą być równoważne.
 
@@ -87,10 +87,12 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Potwierdzono 0 nieudokumentowanych nazw funkcji i 0 uszkodzonych odnośników w 26 plikach Markdown; zapisano próbę wdrożenia komponentu/systemu/testu/narzędzia i ograniczenie braku niezależnej sesji.
 - [x] GitHub Actions `48033072819` przeszło dla commita `ef10a05` na MSVC, GCC i Clang: wszystkie 15 testów, build edytora i wykonanie Release z archiwum.
 
+- [x] Opublikowano tag annotowany `v0.12.0` na `5ad76eb` i publiczne wydanie GitHub ID `473530364` z dwujęzycznymi notatkami.
+
 ## Niewykonane
 
 - [ ] Lokalne buildy pozostają niedostępne, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`; nie blokuje to zaakceptowanego zdalnego wyniku CI.
-- [ ] Nie pozostały planowane etapy. Opcjonalne pakowanie/tagowanie wydania nie zostało zlecone.
+- [ ] Nie pozostały planowane etapy ani zadania wydania.
 
 ## Bieżące blokady
 
@@ -98,7 +100,7 @@ Nie pozostały blokady odbioru etapu. Lokalny kompilator C nadal jest niedostęp
 
 ## Następna proponowana czynność
 
-Wszystkie 13 planowanych etapów jest ukończonych. Opcjonalnie, wyłącznie na zlecenie użytkownika: przygotować wydanie `v0.12.0`.
+Wszystkie planowane etapy i wydanie `v0.12.0` są ukończone. Kontynuować utrzymanie lub nowy kamień milowy wyłącznie na zlecenie użytkownika.
 
 ## Rejestr etapów
 
