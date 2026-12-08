@@ -149,7 +149,7 @@ static EngineStatus demo_tick(DemoContext *demo, uint64_t tick)
     if (render_queue_push(&demo->render, &sprite) != ENGINE_STATUS_OK ||
         render_queue_finish(&demo->render, 0.0f) != ENGINE_STATUS_OK) return ENGINE_STATUS_FAILURE;
     {
-        Aabb view = {{0.0f, 0.0f}, {12.0f, 5.0f}};
+        Aabb view = {{0.0f, 0.0f}, {12.0f, 20.0f}};
         stats = render_measure(&demo->render, view, batches, counts, 8u);
     }
     diag_scope_end(&scope);
@@ -184,10 +184,6 @@ static EngineStatus demo_save_round_trip(DemoContext *demo, const char *save_pat
     memcpy(&restored, loaded.data, sizeof(restored));
     *verified = restored.x == demo->body.min.x && restored.y == demo->body.min.y &&
                 restored.ticks == DEMO_TICKS && memcmp(restored.gate_flags, demo->flags.bits, sizeof(state.gate_flags)) == 0;
-    fprintf(stderr, "demo restored x=%.9g/%.9g y=%.9g/%.9g ticks=%llu flags=%llu/%llu\n",
-            (double)restored.x, (double)demo->body.min.x, (double)restored.y, (double)demo->body.min.y,
-            (unsigned long long)restored.ticks, (unsigned long long)restored.gate_flags[0],
-            (unsigned long long)demo->flags.bits[0]);
     return *verified ? ENGINE_STATUS_OK : ENGINE_STATUS_VALIDATION_ERROR;
 }
 

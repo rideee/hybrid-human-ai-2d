@@ -18,7 +18,7 @@ cmake --build build-release --target engine_game engine_pack --config Release
 ctest --test-dir build-release -C Release -R "production_(pack|vertical_slice)" --output-on-failure
 ```
 
-Dwa kroki CTest wykonują `engine_pack assets/demo.manifest demo.hha`, a następnie `engine_game --pack demo.hha demo-report.json`. Żaden wygenerowany plik nie wymaga ręcznych poprawek.
+Dwa kroki CTest wykonują `engine_pack assets/demo.manifest demo.hha`, a następnie `engine_game --pack demo.hha`, który wypisuje raport JSON. Żaden wygenerowany plik nie wymaga ręcznych poprawek.
 
 ## Scenariusz referencyjny i pomiary
 
