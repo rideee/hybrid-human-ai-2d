@@ -5,7 +5,7 @@
 Status: **zatwierdzone założenia; plan gotowy, implementacja nierozpoczęta**  
 Projekt: Hybrid Human AI 2D  
 Pierwszy kompletny odbiór: **Lantern Run**  
-Model realizacji: **8 etapów**, każdy kończy się lokalną weryfikacją, testami CI, dokumentacją, commitem, publikacją i zgodą użytkownika przed kolejnym etapem.
+Model realizacji: **8 etapów**, każdy kończy się przede wszystkim lokalną weryfikacją, dokumentacją, commitem, publikacją i zgodą użytkownika przed kolejnym etapem. Pełne CI uruchamiamy przed releasem lub gdy wynika to z konkretnej potrzeby.
 
 ## 1. Cel i zasada nadrzędna
 
@@ -159,7 +159,7 @@ Zasady UX:
 - Użytkownik otwiera projekt i zapisuje testowy JSON bez zmiany jego semantyki.
 - LLM otwiera wskazany dokument w edytorze i wyświetla oczekiwaną akcję.
 - Nie ma zapisu poza katalogiem projektu ani wykonywania dowolnych komend z API.
-- Testy kontraktów backend/frontend przechodzą lokalnie i w CI.
+- Testy kontraktów backend/frontend przechodzą lokalnie.
 
 ### Etap 2 z 8 — Kompletny edytor map i pierwsza zgodność z Lantern Run
 
@@ -280,7 +280,7 @@ Zasady UX:
 - **Frontend:** komendy, Undo/Redo, formularze, lokalizacja, routing narzędzi i stan dokumentu.
 - **Integracja:** LLM/tool request → otwarty widok → zmiana JSON → walidator C → gra.
 - **E2E:** automatyzacja przeglądarki dla głównych scenariuszy oraz osobne ręczne testy graficzne.
-- **CI:** MSVC, GCC i Clang dla C; wspierana wersja Node dla backend/frontend; build produkcyjny aplikacji.
+- **CI przed releasem:** MSVC, GCC i Clang dla C; wspierana wersja Node dla backend/frontend; build produkcyjny aplikacji. Nie uruchamiamy pełnego CI rutynowo po każdym etapie.
 - Każda naprawiona awaria lub utrata danych wymaga najpierw reprodukcji regresyjnej.
 
 ## 9. Wydajność i niezawodność
@@ -293,7 +293,7 @@ Zasady UX:
 
 ## 10. Dokumentacja i dostarczanie
 
-Każdy etap aktualizuje równocześnie dokumentację EN/PL, pamięć projektu, instrukcje uruchomienia, kontrakty i testy. Commity są atomowe i publikowane na `main` po lokalnej weryfikacji; następnie sprawdzany jest wynik GitHub Actions.
+Każdy etap aktualizuje równocześnie dokumentację EN/PL, pamięć projektu, instrukcje uruchomienia, kontrakty i testy. Commity są atomowe i publikowane na `main` po lokalnej weryfikacji. Pełny wynik GitHub Actions jest wymagany przed releasem; wcześniej CI uruchamiamy tylko przy konkretnej potrzebie.
 
 Podczas realizacji ogłaszamy **„Etap X z 8 — nazwa”** i pytamy o zgodę przed rozpoczęciem następnego. Swarm jest opcjonalny wyłącznie dla rozłącznych modułów po ustaleniu wspólnych kontraktów; integracja pozostaje odpowiedzialnością agenta nadrzędnego.
 

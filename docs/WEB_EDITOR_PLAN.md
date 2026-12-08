@@ -5,7 +5,7 @@
 Status: **assumptions approved; plan complete, implementation not started**  
 Project: Hybrid Human AI 2D  
 First complete acceptance target: **Lantern Run**  
-Delivery model: **8 stages**, each ending with local verification, CI tests, documentation, commit, publication, and user approval before the next stage.
+Delivery model: **8 stages**, each ending primarily with local verification, documentation, commit, publication, and user approval before the next stage. Full CI runs before release or when a concrete need requires it.
 
 ## 1. Goal and governing principle
 
@@ -159,7 +159,7 @@ UX rules:
 - The user opens a project and saves test JSON without changing its semantics.
 - The LLM opens the requested document and displays the expected action.
 - No writes outside the project or arbitrary API command execution are possible.
-- Backend/frontend contract tests pass locally and in CI.
+- Backend/frontend contract tests pass locally.
 
 ### Stage 2 of 8 — Complete map editor and initial Lantern Run compatibility
 
@@ -280,7 +280,7 @@ UX rules:
 - **Frontend:** commands, Undo/Redo, forms, localization, tool routing, and document state.
 - **Integration:** LLM/tool request → open view → JSON change → C validator → game.
 - **E2E:** browser automation for primary workflows plus separate manual graphical tests.
-- **CI:** MSVC, GCC, and Clang for C; supported Node version for backend/frontend; production application build.
+- **Pre-release CI:** MSVC, GCC, and Clang for C; supported Node version for backend/frontend; production application build. Full CI is not run routinely after every stage.
 - Every fixed crash or data-loss bug first requires a regression reproduction.
 
 ## 9. Performance and reliability
@@ -293,7 +293,7 @@ UX rules:
 
 ## 10. Documentation and delivery
 
-Every stage updates EN/PL documentation, project memory, launch instructions, contracts, and tests together. Commits are atomic and published to `main` after local verification; GitHub Actions is then checked.
+Every stage updates EN/PL documentation, project memory, launch instructions, contracts, and tests together. Commits are atomic and published to `main` after local verification. A full GitHub Actions result is required before release; earlier CI runs occur only for a concrete need.
 
 During delivery, announce **“Stage X of 8 — name”** and ask approval before starting the next stage. Swarm is optional only for independent modules after shared contracts are fixed; the parent agent remains responsible for integration.
 

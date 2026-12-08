@@ -111,7 +111,7 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 
 ## Bieżące blokady
 
-Nie pozostały blokady implementacji, odbioru etapu ani lokalnej weryfikacji. Zdalne CI nadal sprawdza MSVC, GCC i Clang.
+Nie pozostały blokady implementacji, odbioru etapu ani lokalnej weryfikacji. Testy lokalne są podstawą każdego etapu; pełne CI na MSVC, GCC i Clang uruchamiamy przed releasem lub przy konkretnej potrzebie.
 
 ## Następna proponowana czynność
 

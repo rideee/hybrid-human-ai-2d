@@ -111,7 +111,7 @@ This file is the repository's persistent project memory. Update it with every co
 
 ## Current blockers
 
-No implementation, stage-acceptance, or local-validation blockers remain. Remote CI continues to verify MSVC, GCC, and Clang.
+No implementation, stage-acceptance, or local-validation blockers remain. Local tests are the basis of every stage; full CI on MSVC, GCC, and Clang runs before release or for a concrete need.
 
 ## Next proposed action
 
