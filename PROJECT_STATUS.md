@@ -3,7 +3,7 @@
 **Polski:** [PROJECT_STATUS.pl.md](PROJECT_STATUS.pl.md)
 
 Last updated: **2026-12-08**
-Current stage: **Web editor Stage 1 of 8 implemented and locally verified; Stage 2 awaits approval**
+Current stage: **Web editor Stage 2 of 8 implemented and locally verified; Stage 3 awaits approval**
 
 Overall state: **Engine `v0.12.0` released; Lantern Run playable demo implemented with local Debug/Release verification**
 
@@ -104,12 +104,14 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Recorded the complete eight-stage plan in `docs/WEB_EDITOR_PLAN.md` and its Polish equivalent, including contracts, security, tests, and acceptance criteria.
 - [x] Implemented web editor Stage 1 in `editor/`: React/TypeScript/Vite shell, local Node API, shared protocol, secure JSON access, deterministic atomic saves, SHA-256 revisions, LLM tool handoff, SSE activity, responsive PL/EN UI, and a working CLI example.
 - [x] Verified Stage 1 locally: 6/6 server tests, TypeScript/Vite production build, ESLint, 0 npm audit vulnerabilities, real browser save/reload/navigation/PL-EN/LLM handoff with no JavaScript errors, and production API/static-asset startup. Added bilingual `docs/WEB_EDITOR.md` and `docs/WEB_EDITOR.pl.md`.
+- [x] Implemented web editor Stage 2: culled Canvas 2D, pan/zoom/grid/chunks, compact Lantern Run and five-layer C schemas, layer visibility, all six brushes, tile properties, autotile inspection, 50-step exact Undo/Redo Command Bus, keyboard shortcuts, JSON fallback, village/five-layer examples, and coordinate-based LLM highlighting.
+- [x] Verified Stage 2 locally: 15/15 editor tests, real browser pencil/rectangle/Undo/Redo/save, 1600×960 visual inspection, LLM village handoff, and 7/7 focused C tests on the edited saved Lantern Run level. Restored the original level afterward. Stage 2 awaits user acceptance; Stage 3 has not started.
 
 ## Not completed
 
 - [ ] No original engine stages or `v0.12.0` release tasks remain.
 - [ ] Lantern Run implementation and technical verification are complete; human gameplay acceptance and any post-acceptance demo release remain.
-- [ ] Web editor Stage 1 is implemented and locally verified but awaits user acceptance. Stages 2–8 have not started; `docs/WEB_EDITOR_PLAN.md` defines the remaining work and acceptance criteria.
+- [ ] Web editor Stages 1–2 are implemented and locally verified but await user acceptance. Stages 3–8 have not started; `docs/WEB_EDITOR_PLAN.md` defines the remaining work and acceptance criteria.
 
 ## Current blockers
 
@@ -117,7 +119,7 @@ No implementation, stage-acceptance, or local-validation blockers remain. Local 
 
 ## Next proposed action
 
-After user approval, begin **web editor Stage 2 of 8 — Complete map editor and first Lantern Run compatibility** according to `docs/WEB_EDITOR_PLAN.md`. Lantern Run gameplay acceptance remains a separate open item.
+After user approval, begin **web editor Stage 3 of 8 — Scene, entities, Inspector, and prefabs** according to `docs/WEB_EDITOR_PLAN.md`. Lantern Run gameplay acceptance remains a separate open item.
 
 ## Stage register
 

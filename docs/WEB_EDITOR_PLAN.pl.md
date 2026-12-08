@@ -2,7 +2,7 @@
 
 **English:** [WEB_EDITOR_PLAN.md](WEB_EDITOR_PLAN.md)
 
-Status: **Etap 1 z 8 zaimplementowany i zweryfikowany lokalnie; Etap 2 oczekuje na zgodę użytkownika**
+Status: **Etap 2 z 8 zaimplementowany i zweryfikowany lokalnie; Etap 3 oczekuje na zgodę użytkownika**
 Projekt: Hybrid Human AI 2D  
 Pierwszy kompletny odbiór: **Lantern Run**  
 Model realizacji: **8 etapów**, każdy kończy się przede wszystkim lokalną weryfikacją, dokumentacją, commitem, publikacją i zgodą użytkownika przed kolejnym etapem. Pełne CI uruchamiamy przed releasem lub gdy wynika to z konkretnej potrzeby.

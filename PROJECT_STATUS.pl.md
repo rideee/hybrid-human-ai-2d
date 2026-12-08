@@ -3,7 +3,7 @@
 **English:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
 
 Ostatnia aktualizacja: **2026-12-08**
-Bieżący etap: **Etap 1 z 8 edytora webowego zaimplementowany i zweryfikowany lokalnie; Etap 2 oczekuje na zgodę**
+Bieżący etap: **Etap 2 z 8 edytora webowego zaimplementowany i zweryfikowany lokalnie; Etap 3 oczekuje na zgodę**
 
 Stan ogólny: **Silnik `v0.12.0` wydany; grywalne demo Lantern Run zaimplementowane z lokalną weryfikacją Debug/Release**
 
@@ -104,12 +104,14 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Zapisano kompletny ośmioetapowy plan w `docs/WEB_EDITOR_PLAN.pl.md` i równoważnej wersji angielskiej, z kontraktami, bezpieczeństwem, testami i kryteriami odbioru.
 - [x] Zaimplementowano Etap 1 edytora webowego w `editor/`: szkielet React/TypeScript/Vite, lokalne API Node, wspólny protokół, bezpieczny dostęp do JSON, deterministyczny atomowy zapis, revision SHA-256, przekazywanie narzędzi przez LLM, aktywność SSE, responsywny UI PL/EN i działający przykład CLI.
 - [x] Zweryfikowano Etap 1 lokalnie: 6/6 testów serwera, produkcyjny build TypeScript/Vite, ESLint, 0 podatności npm audit, rzeczywiste w przeglądarce zapis/odczyt/nawigacja/PL-EN/przekazanie LLM bez błędów JavaScript oraz produkcyjne uruchomienie API i zasobów statycznych. Dodano dwujęzyczne `docs/WEB_EDITOR.md` i `docs/WEB_EDITOR.pl.md`.
+- [x] Zaimplementowano Etap 2 edytora webowego: Canvas 2D z cullingiem, pan/zoom/siatkę/chunki, kompaktowy schemat Lantern Run i pięć warstw C, widoczność warstw, wszystkie sześć pędzli, właściwości kafli, autotiling, 50-krokowy Command Bus z dokładnym Undo/Redo, skróty, fallback JSON, przykłady wioski/warstw i współrzędne podświetlenia LLM.
+- [x] Zweryfikowano Etap 2 lokalnie: 15/15 testów edytora, rzeczywiste w przeglądarce ołówek/prostokąt/Undo/Redo/zapis, kontrola wizualna 1600×960, przekazanie wioski LLM i 7/7 skoncentrowanych testów C na edytowanym zapisanym poziomie Lantern Run. Następnie przywrócono oryginalny poziom. Etap 2 oczekuje na akceptację; Etap 3 nie został rozpoczęty.
 
 ## Niewykonane
 
 - [ ] Nie pozostały pierwotne etapy silnika ani zadania wydania `v0.12.0`.
 - [ ] Implementacja i techniczna weryfikacja Lantern Run są ukończone; pozostał odbiór rozgrywki przez człowieka i opcjonalne wydanie demo po akceptacji.
-- [ ] Etap 1 edytora webowego jest zaimplementowany i zweryfikowany lokalnie, ale oczekuje na akceptację użytkownika. Etapy 2–8 nie zostały rozpoczęte; pozostałe prace i odbiór opisuje `docs/WEB_EDITOR_PLAN.pl.md`.
+- [ ] Etapy 1–2 edytora webowego są zaimplementowane i zweryfikowane lokalnie, ale oczekują na akceptację użytkownika. Etapy 3–8 nie zostały rozpoczęte; pozostałe prace i odbiór opisuje `docs/WEB_EDITOR_PLAN.pl.md`.
 
 ## Bieżące blokady
 
@@ -117,7 +119,7 @@ Nie pozostały blokady implementacji, odbioru etapu ani lokalnej weryfikacji. Te
 
 ## Następna proponowana czynność
 
-Po zgodzie użytkownika rozpocząć **Etap 2 z 8 edytora webowego — Kompletny edytor map i pierwsza zgodność z Lantern Run** według `docs/WEB_EDITOR_PLAN.pl.md`. Odbiór rozgrywki Lantern Run pozostaje osobnym otwartym zadaniem.
+Po zgodzie użytkownika rozpocząć **Etap 3 z 8 edytora webowego — Scena, encje, Inspector i prefaby** według `docs/WEB_EDITOR_PLAN.pl.md`. Odbiór rozgrywki Lantern Run pozostaje osobnym otwartym zadaniem.
 
 ## Rejestr etapów
 

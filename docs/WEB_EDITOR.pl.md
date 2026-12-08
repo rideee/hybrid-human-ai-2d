@@ -6,21 +6,28 @@ Edytor webowy jest nowym obszarem roboczym dla człowieka w Hybrid Human AI 2D. 
 
 Kompletny plan migracji znajduje się w [WEB_EDITOR_PLAN.pl.md](WEB_EDITOR_PLAN.pl.md).
 
-## Stan Etapu 1
+## Stan Etapu 2
 
-Etap 1 z 8 zapewnia szkielet aplikacji i bezpieczny workflow JSON. Nie jest to jeszcze wizualny edytor map. Edycja mapy na canvasie i pierwsza zgodność z Lantern Run należą do Etapu 2.
+Etapy 1–2 z 8 zapewniają bezpieczny szkielet aplikacji i wizualny workflow map. Etap 2 obsługuje bez konwersji zarówno kompaktowy format Lantern Run, jak i pięciowarstwowy schemat 1 edytora C.
 
 Zaimplementowano:
 
 - responsywny workstation React + TypeScript + Vite z nawigacją PL/EN;
 - lokalne API Node.js odczytujące i atomowo zapisujące JSON projektu;
 - deterministyczną kolejność kluczy, revision SHA-256 i odrzucanie nieaktualnych zapisów;
-- stan clean/dirty oraz kontrolki zapisu i ponownego wczytania;
+- rendering Canvas 2D z cullingiem widocznych kafli, pan, zoom wokół kursora, siatką, chunkami, znacznikami start/exit i podświetleniem LLM;
+- pięć edytowalnych warstw z kontrolą widoczności dla map schematu 1;
+- pędzle: ołówek/pociągnięcie, prostokąt, flood-fill, gumka, pipeta i jednokaflowy prefab pięciu warstw;
+- właściwości ID/maska kafla, podgląd autotilingu 4/8 sąsiadów i paletę map kompaktowych;
+- frontendowy Command Bus z dokładnym Undo/Redo dokumentu, obcinaniem gałęzi redo, limitem 50 komend i skrótami klawiatury;
+- stan clean/dirty, zapis i ponowne wczytanie oraz pomocniczy widok JSON;
 - wersjonowane żądania LLM otwierające narzędzie z zaznaczeniem, podświetleniem, opisem i jasną oczekiwaną akcją użytkownika;
 - bieżącą aktywność narzędzi przez Server-Sent Events;
 - nasłuchiwanie wyłącznie loopback, kontrolę lokalnego origin, token sesji, ograniczenie do katalogu projektu, dostęp tylko do JSON i limit żądania 1 MiB.
 
-Jeszcze nie zaimplementowano: wizualnych narzędzi mapy, pełnych schematów, walidacji C, Undo/Redo, podglądu zasobów, interfejsu rozwiązywania konfliktów, obserwowania plików ani uruchamiania procesów z listy dozwolonych.
+Przykłady obejmują prawdziwy `assets/platformer/maps/level01.json`, utworzoną przez LLM `editor/examples/village.json` oraz `editor/examples/layers.json` z kompletnym schematem pięciu warstw.
+
+Jeszcze nie zaimplementowano: Inspectora scen/encji, generowanych metadanych refleksji C, podglądu zasobów, graficznych relacji gameplayu, interfejsu rozwiązywania konfliktów, obserwowania plików ani uruchamiania procesów z listy dozwolonych. Pełna edycja obiektów gry należy do Etapów 3–4, synchronizacja i kontrolki uruchamiania do Etapów 5–6.
 
 ## Wymagania
 
@@ -40,7 +47,9 @@ npm install
 npm run dev
 ```
 
-Otwórz `http://127.0.0.1:7100/`. Vite wiąże się wyłącznie z interfejsem loopback. Domyślnym dokumentem jest `editor/examples/stage1.json`.
+Otwórz `http://127.0.0.1:7100/`. Vite wiąże się wyłącznie z interfejsem loopback. Domyślnym dokumentem jest grywalny `assets/platformer/maps/level01.json`.
+
+Używaj paska pędzli lub skrótów B/R/F/E/I/P. Przeciąganie prawym przyciskiem myszy lub z Shift przesuwa widok, a kółko zmienia zoom. Ctrl+Z cofa, Ctrl+Shift+Z lub Ctrl+Y ponawia. G przełącza siatkę. Pociągnięcie, prostokąt, wypełnienie i zastosowanie prefabu tworzą pojedynczą komendę historii.
 
 Po edycji poprawnego JSON wybierz **Zapisz zmiany**. Konflikt powoduje błąd zamiast cichego nadpisania innej revision. **Wczytaj ponownie** odczytuje plik od nowa; nie używaj tego do porzucania niezapisanej pracy, chyba że właśnie to zamierzasz.
 
@@ -49,10 +58,10 @@ Po edycji poprawnego JSON wybierz **Zapisz zmiany**. Konflikt powoduje błąd za
 Pozostaw serwer edytora uruchomiony, a następnie wykonaj z katalogu `editor/`:
 
 ```sh
-npm run open-tool -- editor/examples/stage1.json "Sprawdź podświetlony warsztat i zatwierdź układ wioski."
+npm run open-tool -- editor/examples/village.json "Sprawdź podświetlony warsztat, wypróbuj Undo/Redo i zatwierdź układ wioski."
 ```
 
-CLI wysyła wersjonowane żądanie do `/api/tools/open`. Interfejs wybiera edytor mapy i dokument, podświetla `workshop` oraz przedstawia oczekiwaną akcję. To bezpośrednia orkiestracja narzędzia, a nie symulowanie kliknięć.
+CLI wysyła wersjonowane żądanie do `/api/tools/open`. Interfejs wybiera edytor mapy i dokument, centruje oraz podświetla kafel `26,6` i przedstawia oczekiwaną akcję. To bezpośrednia orkiestracja narzędzia, a nie symulowanie kliknięć.
 
 Ustaw `EDITOR_URL` tylko wtedy, gdy lokalny edytor używa innego lokalnego adresu lub portu.
 
@@ -101,13 +110,15 @@ Backend jest przeznaczony dla jednego zaufanego użytkownika lokalnego i zaufane
 
 ## Dowody weryfikacji
 
-Etap 1 zweryfikowano lokalnie 2026-12-08:
+Etapy 1–2 zweryfikowano lokalnie 2026-12-08:
 
-- 6/6 testów serwera zaliczonych;
+- 15/15 testów serwera/modelu edytora zaliczonych, w tym dokładne Undo/Redo, prefab, autotiling, deterministyczne pędzle, błędne schematy i mapa 512 × 512;
 - produkcyjny build TypeScript i Vite zaliczony;
 - ESLint zaliczony;
-- w rzeczywistej przeglądarce sprawdzono zapis, ponowne wczytanie, nawigację narzędzi, PL/EN, przekazanie LLM i responsywny układ bez błędów JavaScript;
-- produkcyjne zasoby statyczne i API wczytały się poprawnie;
-- `npm audit` zgłosił 0 podatności w chwili weryfikacji.
+- w rzeczywistej przeglądarce sprawdzono ołówek, prostokąt, zapis, Undo/Redo, nawigację, PL/EN i przekazanie wioski przez LLM;
+- edytowany i zapisany poziom Lantern Run przeszedł wszystkie siedem skoncentrowanych testów C: gameplay, tilemap/fizykę, editor/map/tool, pakowanie i walidację paczki;
+- oryginalny poziom Lantern Run został przywrócony po teście zgodności;
+- kontrola renderowania 1600 × 960 potwierdziła canvas, pasek narzędzi, Inspector, warstwy i podświetlenie LLM;
+- `npm audit` wcześniej zgłosił 0 podatności; Etap 2 nie dodał żadnej nowej zależności.
 
 Pełne CI na wielu kompilatorach rezerwujemy dla konkretnej potrzeby lub bramki release, zgodnie z zatwierdzoną polityką testów.

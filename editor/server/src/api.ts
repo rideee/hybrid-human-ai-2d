@@ -58,7 +58,7 @@ export function createEditorApi(options: ApiOptions) {
 
       if (url.pathname === '/api/project' && req.method === 'GET') {
         const root = await store.projectRoot();
-        json(res, 200, { name: options.projectName ?? 'Hybrid Human AI 2D', rootName: root.split(/[\\/]/).pop(), defaultDocument: 'editor/examples/stage1.json', protocolVersion: 1 });
+        json(res, 200, { name: options.projectName ?? 'Hybrid Human AI 2D', rootName: root.split(/[\\/]/).pop(), defaultDocument: 'assets/platformer/maps/level01.json', protocolVersion: 1 });
       } else if (url.pathname === '/api/document' && req.method === 'GET') {
         json(res, 200, await store.read(url.searchParams.get('path') ?? ''));
       } else if (url.pathname === '/api/document' && req.method === 'PUT') {

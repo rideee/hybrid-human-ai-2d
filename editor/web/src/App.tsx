@@ -1,8 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Activity, Box, Braces, Check, ChevronRight, CircleAlert, FileJson, FolderGit2, Gamepad2, GitBranch, Languages, Layers3, Map, PackageOpen, Play, RefreshCw, Save, Sparkles } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Activity, Box, Braces, Check, ChevronRight, CircleAlert, Code2, FileJson, FolderGit2, Gamepad2, GitBranch, Languages, Layers3, Map, Map as MapIcon, PackageOpen, Play, RefreshCw, Save, Sparkles } from 'lucide-react';
 import type { EditorDocument, EditorLocale, EditorToolId, ProjectInfo, ToolActivity } from '@hha2d/shared';
 import { editorApi } from './lib/api';
 import { toolNames, translator } from './i18n';
+import MapEditor from './map/MapEditor';
+import { inspectMap } from './map/mapModel';
 import './App.css';
 
 const tools = [
@@ -16,7 +18,8 @@ export default function App() {
   const t = translator(locale);
   const [project, setProject] = useState<ProjectInfo>();
   const [document, setDocument] = useState<EditorDocument>();
-  const [pathInput, setPathInput] = useState('editor/examples/stage1.json');
+  const [pathInput, setPathInput] = useState('assets/platformer/maps/level01.json');
+  const [viewMode, setViewMode] = useState<'visual' | 'json'>('visual');
   const [content, setContent] = useState('');
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -28,6 +31,10 @@ export default function App() {
   const [activities, setActivities] = useState<ToolActivity[]>([]);
   const dirtyRef = useRef(dirty);
   dirtyRef.current = dirty;
+  const mapData = useMemo(() => {
+    try { const parsed = JSON.parse(content) as unknown; inspectMap(parsed); return parsed; }
+    catch { return undefined; }
+  }, [content]);
 
   const loadDocument = useCallback(async (path: string, force = false) => {
     if (!force && dirtyRef.current && path !== document?.path && !window.confirm(t('unsavedWarning'))) return;
@@ -67,7 +74,7 @@ export default function App() {
     setBusy(true); setError(''); setNotice('');
     try {
       const saved = await editorApi.save(document.path, data, document.revision);
-      setDocument({ path: saved.path, data: saved.data, revision: saved.revision }); setDirty(false); setNotice(t('saveSuccess'));
+      setDocument({ path: saved.path, data: saved.data, revision: saved.revision }); setContent(JSON.stringify(saved.data, null, 2)); setDirty(false); setNotice(t('saveSuccess'));
     } catch (cause) {
       const saveError = cause as Error & { code?: string };
       setError(saveError.code === 'REVISION_CONFLICT' ? t('conflict') : saveError.message);
@@ -97,17 +104,22 @@ export default function App() {
         <div className="project-meta"><div className="project-icon"><FolderGit2 size={22} /></div><strong>{project?.rootName ?? 'Hybrid Human AI 2D'}</strong><span>{t('projectRoot')}</span></div>
         <label className="field-label" htmlFor="document-path">{t('document')}</label>
         <div className="path-field"><input id="document-path" value={pathInput} onChange={(event) => setPathInput(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter') void loadDocument(pathInput); }} /><button onClick={() => void loadDocument(pathInput)} disabled={busy} title={t('open')}><ChevronRight size={16} /></button></div>
-        <div className="file-tree-label">OPEN EDITOR</div>
-        <button className={`file-row ${document?.path === 'editor/examples/stage1.json' ? 'selected' : ''}`} onClick={() => void loadDocument('editor/examples/stage1.json')}><FileJson size={16} /><div><strong>stage1.json</strong><span>editor/examples</span></div>{dirty && document?.path === 'editor/examples/stage1.json' && <i />}</button>
+        <div className="file-tree-label">PROJECT MAPS</div>
+        {[
+          { path: 'assets/platformer/maps/level01.json', name: 'level01.json', folder: 'Lantern Run' },
+          { path: 'editor/examples/village.json', name: 'village.json', folder: 'LLM example' },
+          { path: 'editor/examples/layers.json', name: 'layers.json', folder: 'Five-layer schema' },
+          { path: 'editor/examples/stage1.json', name: 'stage1.json', folder: 'JSON example' },
+        ].map((file) => <button key={file.path} className={`file-row ${document?.path === file.path ? 'selected' : ''}`} onClick={() => void loadDocument(file.path)}><FileJson size={16} /><div><strong>{file.name}</strong><span>{file.folder}</span></div>{dirty && document?.path === file.path && <i />}</button>)}
         <div className="project-note"><Braces size={15} /><p>{t('sourceOfTruth')}</p></div>
       </aside>
 
       <main className="document-panel">
-        <div className="document-toolbar"><div className="document-title"><FileJson size={18} /><div><strong>{document?.path.split('/').pop() ?? t('document')}</strong><span>{toolNames[activeTool][locale]} · {t('foundation')}</span></div></div><div className="document-actions"><span className={`dirty-state ${dirty ? 'is-dirty' : ''}`}>{dirty ? t('modified') : t('clean')}</span><button className="icon-button" onClick={() => void loadDocument(pathInput, true)} disabled={busy || !document} title={t('reload')}><RefreshCw size={16} /></button><button className="save-button" onClick={() => void save()} disabled={busy || !dirty || !document}><Save size={16} />{t('save')}</button></div></div>
+        <div className="document-toolbar"><div className="document-title"><FileJson size={18} /><div><strong>{document?.path.split('/').pop() ?? t('document')}</strong><span>{toolNames[activeTool][locale]} · {mapData ? t('mapWorkspace') : t('foundation')}</span></div></div><div className="document-actions"><span className={`dirty-state ${dirty ? 'is-dirty' : ''}`}>{dirty ? t('modified') : t('clean')}</span><button className="icon-button" onClick={() => void loadDocument(pathInput, true)} disabled={busy || !document} title={t('reload')}><RefreshCw size={16} /></button><button className="save-button" onClick={() => void save()} disabled={busy || !dirty || !document}><Save size={16} />{t('save')}</button></div></div>
         {(notice || error) && <div className={`notice ${error ? 'error' : ''}`}>{error ? <CircleAlert size={16} /> : <Check size={16} />}<span>{error || notice}</span></div>}
-        <div className="editor-context"><span><span className="context-dot" />JSON</span><span>{new Blob([content]).size} {t('bytes')}</span><span>{t('revision')}: {document?.revision.slice(0, 8) ?? '—'}</span></div>
-        <div className="code-wrap"><div className="line-numbers" aria-hidden="true">{content.split('\n').map((_, index) => <span key={index}>{index + 1}</span>)}</div><textarea aria-label="JSON document editor" spellCheck={false} value={content} onChange={(event) => { setContent(event.target.value); setDirty(true); setNotice(''); setError(''); }} /></div>
-        <div className="document-footer"><span>{t('foundationBody')}</span><span>UTF-8 · LF</span></div>
+        <div className="editor-context"><span><span className="context-dot" />{mapData ? 'MAP' : 'JSON'}</span><span>{new Blob([content]).size} {t('bytes')}</span><span>{t('revision')}: {document?.revision.slice(0, 8) ?? '—'}</span>{mapData !== undefined && <div className="view-switch"><button className={viewMode === 'visual' ? 'active' : ''} onClick={() => setViewMode('visual')}><MapIcon size={13} />{t('visual')}</button><button className={viewMode === 'json' ? 'active' : ''} onClick={() => setViewMode('json')}><Code2 size={13} />JSON</button></div>}</div>
+        {mapData && viewMode === 'visual' && document ? <MapEditor key={document.path} data={mapData} path={document.path} locale={locale} highlight={task?.path === document.path ? task.highlight : undefined} onChange={(next) => { setContent(JSON.stringify(next, null, 2)); setDirty(true); setNotice(''); setError(''); }} onNotice={setNotice} /> : <div className="code-wrap"><div className="line-numbers" aria-hidden="true">{content.split('\n').map((_, index) => <span key={index}>{index + 1}</span>)}</div><textarea aria-label="JSON document editor" spellCheck={false} value={content} onChange={(event) => { setContent(event.target.value); setDirty(true); setNotice(''); setError(''); }} /></div>}
+        <div className="document-footer"><span>{mapData ? t('mapBody') : t('foundationBody')}</span><span>UTF-8 · LF</span></div>
       </main>
 
       <aside className="handoff-panel">

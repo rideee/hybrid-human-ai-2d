@@ -161,3 +161,67 @@ button { transition: background-color 150ms ease-out, color 150ms ease-out, bord
   .document-footer { justify-content: flex-end; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }
+
+/* Stage 2: visual map workstation */
+.map-editor { min-height: 0; flex: 1; display: flex; flex-direction: column; }
+.map-tools { min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-bottom: 1px solid var(--border-subtle); background: var(--surface-panel); overflow-x: auto; }
+.brush-group, .history-group, .view-group { display: flex; gap: 3px; }
+.history-group, .view-group { padding-left: 10px; border-left: 1px solid var(--border-subtle); }
+.view-group { margin-left: auto; }
+.map-tools button { min-height: 34px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 9px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--text-tertiary); font-size: 10px; white-space: nowrap; }
+.map-tools button:hover:not(:disabled) { background: var(--surface-hover); color: var(--text-primary); }
+.map-tools button.active { border-color: color-mix(in oklch, var(--accent-500) 45%, transparent); background: var(--accent-dim); color: var(--accent-300); }
+.map-workspace { min-height: 0; flex: 1; display: flex; }
+.map-canvas-section { min-width: 0; min-height: 0; flex: 1; display: flex; flex-direction: column; }
+.map-statusbar { min-height: 32px; display: flex; align-items: center; gap: 14px; padding: 0 12px; border-bottom: 1px solid var(--border-subtle); color: var(--text-tertiary); background: var(--surface-page); font-size: 9px; }
+.map-statusbar > span:last-child { margin-left: auto; color: var(--accent-300); }
+.map-valid { display: inline-flex; align-items: center; gap: 5px; color: var(--success-400); }
+.map-frame { position: relative; min-height: 0; flex: 1; overflow: hidden; background: #10181e; }
+.map-frame canvas { display: block; touch-action: none; cursor: crosshair; }
+.canvas-coordinates { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 16px; padding: 6px 8px; border: 1px solid var(--border-subtle); border-radius: 4px; background: color-mix(in oklch, var(--surface-page) 92%, transparent); color: var(--text-secondary); font: 10px "Cascadia Code", monospace; pointer-events: none; }
+.canvas-coordinates span { color: var(--accent-300); }
+.canvas-help { position: absolute; right: 12px; bottom: 12px; color: var(--text-tertiary); font-size: 9px; pointer-events: none; }
+.map-inspector { flex: 0 0 216px; min-height: 0; border-left: 1px solid var(--border-subtle); background: var(--surface-panel); overflow-y: auto; }
+.map-section { padding: 13px 12px; border-bottom: 1px solid var(--border-subtle); }
+.map-section h3 { margin: 0 0 10px; color: var(--text-tertiary); font-size: 9px; text-transform: uppercase; letter-spacing: .12em; }
+.layer-list { display: flex; flex-direction: column; gap: 2px; }
+.layer-row { display: flex; align-items: center; border-radius: 4px; }
+.layer-row.active { background: var(--accent-dim); }
+.layer-row button { min-height: 31px; border: 0; background: transparent; color: var(--text-tertiary); font-size: 10px; }
+.layer-select { min-width: 0; flex: 1; display: flex; align-items: center; gap: 7px; padding: 0 6px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.layer-row.active .layer-select { color: var(--accent-300); }
+.layer-eye { width: 30px; display: grid; place-items: center; }
+.layer-eye:hover { color: var(--text-primary); }
+.layer-color { width: 7px; height: 7px; flex: none; border-radius: 2px; background: #9a653f; }
+.layer-1 { background: #e8a45f; } .layer-2 { background: #6c9db1; } .layer-3 { background: #d8bd64; } .layer-4 { background: #9c82bd; }
+.tile-palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.tile-palette button { position: relative; aspect-ratio: 1; display: grid; place-items: center; padding: 5px; border: 1px solid var(--border-subtle); border-radius: 4px; background: var(--surface-page); }
+.tile-palette button:hover { border-color: var(--accent-500); }
+.tile-palette button.active { border-color: var(--accent-300); box-shadow: inset 0 0 0 1px var(--accent-300); }
+.tile-palette button span { position: absolute; right: 3px; bottom: 1px; color: var(--text-strong); font: 8px "Cascadia Code", monospace; text-shadow: 0 1px 2px #10181e; }
+.tile-swatch { display: block; width: 100%; height: 100%; min-height: 25px; border-radius: 2px; background: #172128; }
+.tile-swatch.tile-1 { background: linear-gradient(#c18a54 0 22%, #9a653f 22% 55%, #6f4935 55%); }
+.tile-swatch.tile-2 { background: linear-gradient(transparent 25%, #b8d7dc 25% 48%, #668b9a 48% 64%, transparent 64%); }
+.tile-swatch.tile-3, .tile-swatch.tile-4 { background: linear-gradient(45deg, transparent 48%, #b08752 49%); }
+.tile-swatch.tile-4 { transform: scaleX(-1); }
+.tile-swatch.tile-5 { background: #745e92; } .tile-swatch.tile-6 { background: repeating-linear-gradient(0deg, #397e91 0 5px, #65a7b0 5px 7px); }
+.tile-swatch.tile-7 { background: linear-gradient(60deg, #c45249 45%, #f08a64 46% 55%, #c45249 56%); }
+.palette-name { margin-top: 8px; color: var(--text-secondary); font-size: 10px; }
+.property-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.property-grid label { color: var(--text-tertiary); font-size: 9px; }
+.property-grid input { width: 100%; height: 30px; margin-top: 5px; padding: 0 6px; border: 1px solid var(--border-subtle); border-radius: 4px; background: var(--surface-page); color: var(--text-secondary); font: 10px "Cascadia Code", monospace; }
+.selection-position { display: flex; gap: 6px; }
+.selection-position span { flex: 1; padding: 5px; border-radius: 3px; background: var(--surface-page); color: var(--accent-300); font: 10px "Cascadia Code", monospace; }
+.selection-data { margin-top: 8px; color: var(--text-secondary); font: 9px/1.7 "Cascadia Code", monospace; }
+.map-section p { margin: 0; color: var(--text-tertiary); font-size: 10px; line-height: 1.5; }
+.prefab-capture { width: 100%; min-height: 32px; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--border-subtle); border-radius: 4px; background: var(--surface-raised); color: var(--text-secondary); font-size: 10px; }
+.prefab-capture:hover { border-color: var(--accent-500); }
+.map-history > span { color: var(--text-secondary); font-size: 10px; }
+.map-history small { float: right; color: var(--text-tertiary); }
+.view-switch { margin-left: auto; display: flex; gap: 2px; }
+.view-switch button { display: flex; align-items: center; gap: 4px; min-height: 25px; padding: 0 7px; border: 0; border-radius: 3px; background: transparent; color: var(--text-tertiary); font-size: 9px; }
+.view-switch button.active { background: var(--surface-hover); color: var(--accent-300); }
+@media (min-width: 900px) { .project-panel { display: block; } .workbench { grid-template-columns: 164px 190px minmax(0, 1fr); } }
+@media (min-width: 1180px) { .workbench { grid-template-columns: 164px 190px minmax(0, 1fr) 280px; } }
+@media (max-width: 1100px) { .map-tools button span { display: none; } .map-inspector { flex-basis: 190px; } }
+@media (max-width: 700px) { .map-inspector { flex-basis: 154px; } .map-section { padding: 10px 8px; } .map-statusbar > span:nth-child(2), .map-statusbar > span:nth-child(3), .canvas-help { display: none; } .tile-palette { grid-template-columns: repeat(4, 1fr); } .view-group { display: none; } }
