@@ -97,6 +97,7 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Dodano oryginalną proceduralną grafikę/audio, dwujęzyczną dokumentację gameplayu/zasobów, `play_demo.bat` i dedykowany workflow `vs2022-platformer-release` korzystający podczas uruchomienia wyłącznie z paczki zasobów.
 - [x] Dodano skoncentrowane testy platformówki: deterministyczny replay, pełne przejście bota bez śmierci, skok/stomp/cel/ukończenie, round-trip zapisu checkpointu, odrzucenie uszkodzonego zapisu i walidację mapy z paczki.
 - [x] Zweryfikowano lokalne graficzne uruchomienia dymne Debug i Release, start Release z paczki oraz wszystkie trzy testy platformówki w obu konfiguracjach.
+- [x] Naprawiono tłumaczenie strzałek Raylib wykryte przez Clang; GitHub Actions `48065286772` przeszło dla `d0d8b97` na MSVC, GCC i Clang ze wszystkimi 18 testami.
 
 ## Niewykonane
 
@@ -170,6 +171,8 @@ Uruchomić `play_demo.bat`, przetestować pełny poziom i sterowanie oraz zgłos
 | 2026-12-08 | `ef10a05` | Etap 12: dwujęzyczne podręczniki, pełny indeks API/danych, architektura i walidacja dokumentacji; CI `48033072819` zaliczone |
 | 2026-12-08 | `a70c161` | Lokalna weryfikacja MSVC i jednopoleceniowe workflow Visual Studio 2022 Debug/Release; lokalnie zaliczono 15 testów Debug i 2 produkcyjne Release |
 | 2026-12-08 | `567829b` | Dwujęzyczny sześcioetapowy plan grywalnego demo platformowego i protokół odbioru kamienia milowego |
+| 2026-12-08 | `7d91303` | Grywalne demo Lantern Run, oryginalne zasoby, workflow produkcyjny, testy, launcher i dwujęzyczna dokumentacja |
+| 2026-12-08 | `d0d8b97` | Przenośna poprawka wejścia strzałek; CI `48065286772` zaliczone na MSVC, GCC i Clang |
 
 ## Procedura aktualizacji
 

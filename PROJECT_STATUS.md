@@ -97,6 +97,7 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Added original procedural pixel art/audio, bilingual gameplay/asset documentation, `play_demo.bat`, and a dedicated `vs2022-platformer-release` workflow using only packed assets at runtime.
 - [x] Added focused platformer tests: deterministic replay, complete no-death bot playthrough, jump/stomp/objective/completion, checkpoint save round-trip, corrupted-save rejection, and packed-map validation.
 - [x] Verified local Debug and Release graphical smoke launches, packed Release startup, and all three platformer tests in both configurations.
+- [x] Fixed Raylib arrow-key translation found by Clang; GitHub Actions run `48065286772` passed for `d0d8b97` on MSVC, GCC, and Clang with all 18 tests.
 
 ## Not completed
 
@@ -170,6 +171,8 @@ Run `play_demo.bat`, test the complete level and controls, and report gameplay i
 | 2026-12-08 | `ef10a05` | Stage 12 bilingual manuals, complete API/data index, architecture updates, and documentation validation; CI run `48033072819` passed |
 | 2026-12-08 | `a70c161` | Local MSVC validation and one-command Visual Studio 2022 Debug/Release CMake workflows; 15 Debug and 2 Release production tests passed locally |
 | 2026-12-08 | `567829b` | Bilingual six-stage playable platformer demo plan and milestone acceptance protocol |
+| 2026-12-08 | `7d91303` | Lantern Run playable demo, original assets, production workflow, tests, launcher, and bilingual documentation |
+| 2026-12-08 | `d0d8b97` | Portable arrow-key input fix; CI run `48065286772` passed on MSVC, GCC, and Clang |
 
 ## Update protocol
 
