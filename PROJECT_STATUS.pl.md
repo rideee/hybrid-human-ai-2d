@@ -3,9 +3,9 @@
 **English:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
 
 Ostatnia aktualizacja: **2026-12-08**
-Bieżący etap: **Etap 9 z 13 — Edytor map i dynamiczny Inspektor**
+Bieżący etap: **Etap 10 z 13 — On-Demand Tooling i wzorcowe narzędzie**
 
-Stan ogólny: **Etap 9 ukończony i zweryfikowany na MSVC, GCC i Clang; Etap 10 oczekuje na zgodę użytkownika**
+Stan ogólny: **Etap 10 ukończony i zweryfikowany na MSVC, GCC i Clang; Etap 11 oczekuje na zgodę użytkownika**
 
 Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każdym ukończonym zadaniu, blokadzie, decyzji wpływającej na realizację i zmianie etapu. Polska i angielska wersja muszą być równoważne.
 
@@ -72,11 +72,15 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Dodano edycję wszystkich warstw, triggerów, właściwości kafli, deterministyczny round-trip pełnej mapy i odświeżanie autotilingu/chunków.
 - [x] Zaimplementowano refleksyjny Inspector dla wszystkich typów pól, limitów, komponentów i usuwania encji z dokładnym przywracaniem ECS.
 - [x] GitHub Actions `48012754075` przeszło dla commita `96a0ea9` na Windows/MSVC, Linux/GCC i macOS/Clang, w tym wszystkie jedenaście testów, build edytora i Release gry.
+- [x] Zaimplementowano `EditorTool`, kontekst narzędzi, gizmos i rejestr o stałej pojemności z rejestracją, odwrotnym shutdown i ponowną inicjalizacją.
+- [x] Dodano `tool_trigger_switch.c` ze stabilnymi ID, Undo/Redo relacji, walidacją ECS, deterministycznym/atomowym JSON i wykonaniem flag/bram w PLAY.
+- [x] Zintegrowano panel trigger_switch z Nuklear i dodano dwujęzyczny przewodnik tworzenia narzędzi.
+- [x] GitHub Actions `48018978321` przeszło dla commita `85bb871` na Windows/MSVC, Linux/GCC i macOS/Clang, w tym wszystkie dwanaście testów, build edytora i Release gry.
 
 ## Niewykonane
 
 - [ ] Lokalne buildy pozostają niedostępne, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`; nie blokuje to zaakceptowanego zdalnego wyniku CI.
-- [ ] Etapy 10–12 nie zostały rozpoczęte.
+- [ ] Etapy 11–12 nie zostały rozpoczęte.
 - [ ] Produkcyjny pipeline zasobów i wzorcowy vertical slice nie są jeszcze zaimplementowane.
 
 ## Bieżące blokady
@@ -85,7 +89,7 @@ Nie pozostały blokady odbioru etapu. Lokalny kompilator C nadal jest niedostęp
 
 ## Następna proponowana czynność
 
-Zapytać o zgodę na Etap 10 — On-Demand Tooling i wzorcowe narzędzie; nie rozpoczynać go automatycznie.
+Zapytać o zgodę na Etap 11 — pipeline produkcyjny i wzorcowy vertical slice; nie rozpoczynać go automatycznie.
 
 ## Rejestr etapów
 
@@ -101,7 +105,7 @@ Zapytać o zgodę na Etap 10 — On-Demand Tooling i wzorcowe narzędzie; nie ro
 | 7 | Rendering, kamera i audio | Ukończony; CI `47925837695` zaliczone na MSVC, GCC i Clang |
 | 8 | Fundament edytora i Command Bus | Ukończony; CI `47930332770` zaliczone na MSVC, GCC i Clang |
 | 9 | Edytor map i dynamiczny Inspektor | Ukończony; CI `48012754075` zaliczone na MSVC, GCC i Clang |
-| 10 | On-Demand Tooling i narzędzie wzorcowe | Nierozpoczęty; wymaga zgody użytkownika |
+| 10 | On-Demand Tooling i narzędzie wzorcowe | Ukończony; CI `48018978321` zaliczone na MSVC, GCC i Clang |
 | 11 | Pipeline produkcyjny i vertical slice | Nierozpoczęty; wymaga zgody użytkownika |
 | 12 | Dokumentacja końcowa i stabilizacja | Nierozpoczęty; wymaga zgody użytkownika |
 
@@ -138,6 +142,8 @@ Zapytać o zgodę na Etap 10 — On-Demand Tooling i wzorcowe narzędzie; nie ro
 | 2026-12-08 | `463ee67` | Etap 9: pędzle mapy, pełny zapis mapy, refleksyjny Inspector, operacje ECS i testy headless |
 | 2026-12-08 | `a49703a` | Poprawiono inicjalizację granic pędzla i oczekiwania testu prefabu po CI |
 | 2026-12-08 | `96a0ea9` | Naprawiono przywracanie kolejności swap-remove w Undo encji; CI `48012754075` zaliczone na trzech kompilatorach |
+| 2026-12-08 | `07770c3` | Etap 10: EditorTool, rejestr, trigger_switch, panel, testy PLAY i walidacja JSON |
+| 2026-12-08 | `85bb871` | Dwujęzyczny przewodnik narzędzi i regresja self-retrigger; CI `48018978321` zaliczone na trzech kompilatorach |
 
 ## Procedura aktualizacji
 

@@ -301,12 +301,12 @@ Each stage ends with a working, compiling, and verified increment. The next stag
 
 **Scope**
 
-- [ ] Implement `EditorTool` with `on_init`, `on_gui`, `on_shutdown`, and `user_data`.
-- [ ] Add `EditorToolRegistry` and a safe tool lifecycle.
-- [ ] Provide tools with access to the context, Command Bus, reflection, gizmos, and tilemap.
-- [ ] Create `tool_trigger_switch.c` for connecting levers, pressure plates, gates, and flags.
-- [ ] Ensure immediate serialization of relationships to JSON and validation without a restart.
-- [ ] Describe the pattern for adding further tools, such as dialogue, enemy waves, and patrol curves.
+- [x] Implement `EditorTool` with `on_init`, `on_gui`, `on_shutdown`, and `user_data`.
+- [x] Add `EditorToolRegistry` and a safe tool lifecycle.
+- [x] Provide tools with access to the context, Command Bus, reflection, gizmos, and tilemap.
+- [x] Create `tool_trigger_switch.c` for connecting levers, pressure plates, gates, and flags.
+- [x] Ensure immediate serialization of relationships to JSON and validation without a restart.
+- [x] Describe the pattern for adding further tools, such as dialogue, enemy waves, and patrol curves.
 
 **Acceptance Criteria**
 

@@ -8,7 +8,7 @@ The complete goal, scope, and delivery plan are available in [PROJECT_GOAL.md](P
 
 ## Project status
 
-**Stages 0–9 are complete and verified**. **Stage 10 of 13 — On-Demand Tooling and reference tool** is in progress: the `EditorTool` registry, `trigger_switch` relations, JSON saving, editor panel, and PLAY tests are implemented; final CI regression is running.
+**Stages 0–10 are complete and verified**. The `EditorTool` registry provides a safe tool lifecycle, and `trigger_switch` connects levers, plates, gates, and flags with Undo/Redo, JSON, and PLAY execution. All 12 tests, the editor build, and the Release game passed CI on MSVC, GCC, and Clang. Stage 11 awaits user approval.
 
 Raylib and Nuklear are not required to build the core. Raylib 5.5 is vendored for the optional platform target; cJSON 1.7.19 is vendored for deterministic JSON.
 

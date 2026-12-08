@@ -3,9 +3,9 @@
 **Polski:** [PROJECT_STATUS.pl.md](PROJECT_STATUS.pl.md)
 
 Last updated: **2026-12-08**
-Current stage: **Stage 9 of 13 — Map editor and dynamic Inspector**
+Current stage: **Stage 10 of 13 — On-Demand Tooling and reference tool**
 
-Overall state: **Stage 9 completed and verified on MSVC, GCC, and Clang; Stage 10 awaits user approval**
+Overall state: **Stage 10 completed and verified on MSVC, GCC, and Clang; Stage 11 awaits user approval**
 
 This file is the repository's persistent project memory. Update it with every completed task, blocker, decision affecting delivery, and stage transition. Keep the Polish version equivalent.
 
@@ -72,11 +72,15 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Added editing for all layers, triggers, tile properties, deterministic full-map round-trip, and autotiling/chunk refresh.
 - [x] Implemented the reflected Inspector for every field type, limits, components, and entity deletion with exact ECS restoration.
 - [x] GitHub Actions run `48012754075` passed for commit `96a0ea9` on Windows/MSVC, Linux/GCC, and macOS/Clang, including all eleven tests, the editor build, and the Release game build.
+- [x] Implemented `EditorTool`, tool context, gizmos, and a fixed-capacity registry with registration, reverse shutdown, and reinitialization.
+- [x] Added `tool_trigger_switch.c` with stable IDs, relation Undo/Redo, ECS validation, deterministic/atomic JSON, and PLAY flag/gate execution.
+- [x] Integrated the trigger_switch Nuklear panel and added a bilingual tool creation guide.
+- [x] GitHub Actions run `48018978321` passed for commit `85bb871` on Windows/MSVC, Linux/GCC, and macOS/Clang, including all twelve tests, the editor build, and the Release game build.
 
 ## Not completed
 
 - [ ] Local builds remain unavailable because no C compiler or `nmake` is installed on the development machine; this does not block the accepted remote CI result.
-- [ ] Stages 10–12 have not started.
+- [ ] Stages 11–12 have not started.
 - [ ] The production asset pipeline and reference vertical slice are not implemented yet.
 
 ## Current blockers
@@ -85,7 +89,7 @@ No stage-acceptance blockers remain. A local C compiler remains unavailable, so 
 
 ## Next proposed action
 
-Ask for approval before Stage 10 — On-Demand Tooling and reference tool; do not start it automatically.
+Ask for approval before Stage 11 — production pipeline and reference vertical slice; do not start it automatically.
 
 ## Stage register
 
@@ -101,7 +105,7 @@ Ask for approval before Stage 10 — On-Demand Tooling and reference tool; do no
 | 7 | Rendering, camera, and audio | Completed; CI run `47925837695` passed on MSVC, GCC, and Clang |
 | 8 | Editor foundation and Command Bus | Completed; CI run `47930332770` passed on MSVC, GCC, and Clang |
 | 9 | Map editor and dynamic Inspector | Completed; CI run `48012754075` passed on MSVC, GCC, and Clang |
-| 10 | On-Demand Tooling and reference tool | Not started; requires user approval |
+| 10 | On-Demand Tooling and reference tool | Completed; CI run `48018978321` passed on MSVC, GCC, and Clang |
 | 11 | Production pipeline and vertical slice | Not started; requires user approval |
 | 12 | Final documentation and stabilization | Not started; requires user approval |
 
@@ -138,6 +142,8 @@ Ask for approval before Stage 10 — On-Demand Tooling and reference tool; do no
 | 2026-12-08 | `463ee67` | Stage 9 map brushes, full-map saving, reflected Inspector, ECS operations, and headless tests |
 | 2026-12-08 | `a49703a` | Corrected brush-bound initialization and prefab test expectations after CI |
 | 2026-12-08 | `96a0ea9` | Fixed swap-remove ordering during entity Undo; CI run `48012754075` passed on all three compilers |
+| 2026-12-08 | `07770c3` | Stage 10 EditorTool, registry, trigger_switch, panel, PLAY tests, and JSON validation |
+| 2026-12-08 | `85bb871` | Bilingual tool guide and self-retrigger regression; CI run `48018978321` passed on all three compilers |
 
 ## Update protocol
 

@@ -8,7 +8,7 @@ Pełny cel, zakres i plan znajdują się w [CEL_PROJEKTU.md](CEL_PROJEKTU.md).
 
 ## Status projektu
 
-**Etapy 0–9 są ukończone i zweryfikowane**. Trwa **Etap 10 z 13 — On-Demand Tooling i wzorcowe narzędzie**: rejestr `EditorTool`, relacje `trigger_switch`, zapis JSON, panel edytora i testy PLAY są zaimplementowane; końcowa regresja CI jest w toku.
+**Etapy 0–10 są ukończone i zweryfikowane**. Rejestr `EditorTool` zapewnia bezpieczny cykl życia narzędzi, a `trigger_switch` łączy dźwignie, płyty, bramy i flagi z Undo/Redo, JSON oraz wykonaniem w PLAY. Wszystkie 12 testów, build edytora i Release gry przeszły CI na MSVC, GCC i Clang. Etap 11 oczekuje na zgodę użytkownika.
 
 Raylib i Nuklear nie są wymagane do zbudowania rdzenia. Raylib 5.5 jest dołączony do repozytorium dla opcjonalnego celu platformowego, a cJSON 1.7.19 dla deterministycznego JSON.
 

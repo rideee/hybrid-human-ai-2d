@@ -301,12 +301,12 @@ Każdy etap kończy się działającym, kompilującym i sprawdzonym przyrostem. 
 
 **Zakres**
 
-- [ ] Zaimplementować `EditorTool` z `on_init`, `on_gui`, `on_shutdown` i `user_data`.
-- [ ] Dodać `EditorToolRegistry` i bezpieczny cykl życia narzędzi.
-- [ ] Udostępnić narzędziom kontekst, Command Bus, refleksję, gizmos i tilemapę.
-- [ ] Utworzyć `tool_trigger_switch.c` do łączenia dźwigni, płyt naciskowych, bram i flag.
-- [ ] Zapewnić natychmiastowy zapis relacji do JSON i walidację bez restartu.
-- [ ] Opisać wzorzec dodawania kolejnych narzędzi, np. dialogów, fal wrogów i krzywych patrolu.
+- [x] Zaimplementować `EditorTool` z `on_init`, `on_gui`, `on_shutdown` i `user_data`.
+- [x] Dodać `EditorToolRegistry` i bezpieczny cykl życia narzędzi.
+- [x] Udostępnić narzędziom kontekst, Command Bus, refleksję, gizmos i tilemapę.
+- [x] Utworzyć `tool_trigger_switch.c` do łączenia dźwigni, płyt naciskowych, bram i flag.
+- [x] Zapewnić natychmiastowy zapis relacji do JSON i walidację bez restartu.
+- [x] Opisać wzorzec dodawania kolejnych narzędzi, np. dialogów, fal wrogów i krzywych patrolu.
 
 **Kryteria odbioru**
 
