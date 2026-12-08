@@ -42,7 +42,10 @@ jobs:
         run: ctest --test-dir build -C Debug --output-on-failure
 
       - name: Configure editor-free Release game
-        run: cmake -S . -B build-release -DENGINE_DEVELOPER=OFF -DENGINE_WITH_RAYLIB=OFF -DENGINE_BUILD_EDITOR=ON -DENGINE_BUILD_TESTS=OFF -DENGINE_BUILD_GAME=ON
+        run: cmake -S . -B build-release -DENGINE_DEVELOPER=OFF -DENGINE_WITH_RAYLIB=OFF -DENGINE_BUILD_EDITOR=ON -DENGINE_BUILD_TESTS=ON -DENGINE_BUILD_GAME=ON
 
-      - name: Build editor-free Release game
-        run: cmake --build build-release --target engine_game --config Release
+      - name: Build editor-free Release game and packer
+        run: cmake --build build-release --target engine_game engine_pack --config Release
+
+      - name: Run editor-free Release production pipeline
+        run: ctest --test-dir build-release -C Release -R "production_(pack|vertical_slice)" --output-on-failure

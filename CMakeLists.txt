@@ -99,7 +99,8 @@ if(ENGINE_BUILD_GAME)
     target_link_libraries(engine_pack PRIVATE HybridHumanAI2D::engine_core)
     engine_enable_warnings(engine_pack)
 
-    add_executable(engine_game tools_cli/engine_game.c)
+    add_executable(engine_game tools_cli/engine_game.c game/demo.c)
+    target_include_directories(engine_game PRIVATE game)
     target_link_libraries(engine_game PRIVATE HybridHumanAI2D::engine_core)
     engine_enable_warnings(engine_game)
 endif()
@@ -232,6 +233,18 @@ if(ENGINE_BUILD_TESTS)
     add_test(NAME editor_headless COMMAND engine_editor_headless)
     add_test(NAME editor_map_headless COMMAND engine_editor_map_headless)
     add_test(NAME editor_tool_headless COMMAND engine_editor_tool_headless)
+    if(ENGINE_BUILD_GAME)
+        add_test(NAME production_pack
+            COMMAND engine_pack ${CMAKE_CURRENT_SOURCE_DIR}/assets/demo.manifest ${CMAKE_CURRENT_BINARY_DIR}/demo.hha)
+        set_tests_properties(production_pack PROPERTIES
+            WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+            FIXTURES_SETUP production_archive)
+        add_test(NAME production_vertical_slice
+            COMMAND engine_game --pack ${CMAKE_CURRENT_BINARY_DIR}/demo.hha ${CMAKE_CURRENT_BINARY_DIR}/demo-report.json)
+        set_tests_properties(production_vertical_slice PROPERTIES
+            FIXTURES_REQUIRED production_archive
+            PASS_REGULAR_EXPRESSION "\"completed\": true")
+    endif()
     add_test(NAME headless_version COMMAND engine_headless --version)
     set_tests_properties(headless_version PROPERTIES
         PASS_REGULAR_EXPRESSION "engine_headless ${PROJECT_VERSION}"

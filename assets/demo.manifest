@@ -1,0 +1,4 @@
+# type|logical path|source path
+4|maps/demo.json|assets/maps/demo.json
+1|sprites/player.rgba|assets/sprites/player.rgba
+2|audio/gate.pcm|assets/audio/gate.pcm
