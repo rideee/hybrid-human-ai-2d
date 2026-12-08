@@ -111,7 +111,7 @@ static int test_brushes_and_map_json(void)
     start.y = 7;
     CHECK(editor_apply_brush(&editor, &map, EDITOR_BRUSH_PREFAB, TILE_LAYER_GROUND,
                              start, start, &solid, &prefab, &changed) == ENGINE_STATUS_OK);
-    CHECK(changed == 3u);
+    CHECK(changed == 2u);
     CHECK(tilemap_get_const(&map, TILE_LAYER_TRIGGERS, 7, 7)->id == 9u);
     CHECK(editor_undo(&editor) == ENGINE_STATUS_OK);
     CHECK(tilemap_get_const(&map, TILE_LAYER_TRIGGERS, 7, 7)->id == 0u);

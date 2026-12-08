@@ -152,10 +152,10 @@ EngineStatus ENGINE_CALL editor_apply_brush(EditorState *editor,
     Tile empty_tile;
     Tile replacement;
     uint32_t capacity;
-    int32_t minimum_x;
-    int32_t minimum_y;
-    int32_t maximum_x;
-    int32_t maximum_y;
+    int32_t minimum_x = 0;
+    int32_t minimum_y = 0;
+    int32_t maximum_x = 0;
+    int32_t maximum_y = 0;
     int32_t x;
     int32_t y;
 
