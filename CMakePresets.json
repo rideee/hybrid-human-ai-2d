@@ -1,0 +1,121 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "vs2022-debug",
+      "displayName": "Visual Studio 2022 Debug",
+      "description": "Debug build with tests, Raylib, and the editor",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build/vs2022-debug",
+      "cacheVariables": {
+        "ENGINE_BUILD_HEADLESS": "ON",
+        "ENGINE_BUILD_TESTS": "ON",
+        "ENGINE_WITH_RAYLIB": "ON"
+      }
+    },
+    {
+      "name": "vs2022-release",
+      "displayName": "Visual Studio 2022 Release",
+      "description": "Editor-free Release game and production asset pipeline",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build/vs2022-release",
+      "cacheVariables": {
+        "ENGINE_DEVELOPER": "OFF",
+        "ENGINE_WITH_RAYLIB": "OFF",
+        "ENGINE_BUILD_EDITOR": "ON",
+        "ENGINE_BUILD_TESTS": "ON",
+        "ENGINE_BUILD_GAME": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "vs2022-debug",
+      "configurePreset": "vs2022-debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "vs2022-release",
+      "configurePreset": "vs2022-release",
+      "configuration": "Release",
+      "targets": [
+        "engine_game",
+        "engine_pack"
+      ]
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "vs2022-debug",
+      "configurePreset": "vs2022-debug",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
+      "name": "vs2022-release",
+      "configurePreset": "vs2022-release",
+      "configuration": "Release",
+      "filter": {
+        "include": {
+          "name": "production_(pack|vertical_slice)"
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "vs2022-debug",
+      "displayName": "Configure, build, and test Debug",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "vs2022-debug"
+        },
+        {
+          "type": "build",
+          "name": "vs2022-debug"
+        },
+        {
+          "type": "test",
+          "name": "vs2022-debug"
+        }
+      ]
+    },
+    {
+      "name": "vs2022-release",
+      "displayName": "Configure, build, and test Release production pipeline",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "vs2022-release"
+        },
+        {
+          "type": "build",
+          "name": "vs2022-release"
+        },
+        {
+          "type": "test",
+          "name": "vs2022-release"
+        }
+      ]
+    }
+  ]
+}

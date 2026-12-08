@@ -88,15 +88,18 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] GitHub Actions run `48033072819` passed for commit `ef10a05` on MSVC, GCC, and Clang: all 15 tests, editor build, and packed Release execution.
 
 - [x] Published annotated tag `v0.12.0` at `5ad76eb` and public GitHub release ID `473530364` with bilingual release notes.
+- [x] Enabled local builds with Visual Studio 2022 Build Tools, MSVC, CMake/CTest, and Ninja on the development machine.
+- [x] Passed the local MSVC baseline: Debug with Raylib/editor and all 15 tests, plus editor-free Release with both production tests.
+- [x] Added `vs2022-debug` and `vs2022-release` CMake workflow presets for one-command local configure/build/test runs, with bilingual README instructions.
+- [x] Verified both workflows from clean build directories on local MSVC: all 15 Debug tests and both Release production tests passed.
 
 ## Not completed
 
-- [ ] Local builds remain unavailable because no C compiler or `nmake` is installed on the development machine; this does not block the accepted remote CI result.
 - [ ] No planned stages or release tasks remain.
 
 ## Current blockers
 
-No stage-acceptance blockers remain. A local C compiler remains unavailable, so compilation and tests are verified through GitHub Actions.
+No stage-acceptance or local-validation blockers remain. Remote CI continues to verify MSVC, GCC, and Clang.
 
 ## Next proposed action
 

@@ -88,15 +88,18 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] GitHub Actions `48033072819` przeszło dla commita `ef10a05` na MSVC, GCC i Clang: wszystkie 15 testów, build edytora i wykonanie Release z archiwum.
 
 - [x] Opublikowano tag annotowany `v0.12.0` na `5ad76eb` i publiczne wydanie GitHub ID `473530364` z dwujęzycznymi notatkami.
+- [x] Umożliwiono lokalne buildy przez Visual Studio 2022 Build Tools, MSVC, CMake/CTest i Ninja na komputerze deweloperskim.
+- [x] Zaliczono lokalną linię bazową MSVC: Debug z Raylib/edytorem i wszystkie 15 testów oraz Release bez edytora z oboma testami produkcyjnymi.
+- [x] Dodano presety workflow CMake `vs2022-debug` i `vs2022-release` do lokalnej konfiguracji, kompilacji i testów jednym poleceniem oraz dwujęzyczne instrukcje README.
+- [x] Zweryfikowano oba workflow od czystych katalogów builda na lokalnym MSVC: wszystkie 15 testów Debug i oba testy produkcyjne Release zaliczone.
 
 ## Niewykonane
 
-- [ ] Lokalne buildy pozostają niedostępne, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`; nie blokuje to zaakceptowanego zdalnego wyniku CI.
 - [ ] Nie pozostały planowane etapy ani zadania wydania.
 
 ## Bieżące blokady
 
-Nie pozostały blokady odbioru etapu. Lokalny kompilator C nadal jest niedostępny, dlatego kompilacja i testy są weryfikowane przez GitHub Actions.
+Nie pozostały blokady odbioru etapu ani lokalnej weryfikacji. Zdalne CI nadal sprawdza MSVC, GCC i Clang.
 
 ## Następna proponowana czynność
 

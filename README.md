@@ -44,6 +44,20 @@ cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
 ```
 
+### Visual Studio 2022 workflows
+
+With Visual Studio 2022 Build Tools, CMake 3.25 or newer, and `cmake`/`ctest` available on `PATH`, the complete configure/build/test workflow takes one command:
+
+```sh
+# Debug: all targets, Raylib, editor, and all 15 tests
+cmake --workflow --preset vs2022-debug
+
+# Release: editor-free game, asset packer, and production tests
+cmake --workflow --preset vs2022-release
+```
+
+Generated files are kept in `build/vs2022-debug/` and `build/vs2022-release/`.
+
 Run the validator:
 
 ```sh

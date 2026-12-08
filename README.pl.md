@@ -44,6 +44,20 @@ cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
 ```
 
+### Workflow dla Visual Studio 2022
+
+Po zainstalowaniu Visual Studio 2022 Build Tools i CMake 3.25 lub nowszego oraz udostępnieniu `cmake`/`ctest` w `PATH` cały proces konfiguracji, kompilacji i testowania wymaga jednego polecenia:
+
+```sh
+# Debug: wszystkie cele, Raylib, edytor i wszystkie 15 testów
+cmake --workflow --preset vs2022-debug
+
+# Release: gra bez edytora, pakowanie zasobów i testy produkcyjne
+cmake --workflow --preset vs2022-release
+```
+
+Pliki generowane trafiają do `build/vs2022-debug/` i `build/vs2022-release/`.
+
 Uruchomienie walidatora:
 
 ```sh
