@@ -318,12 +318,12 @@ Each stage ends with a working, compiling, and verified increment. The next stag
 
 **Scope**
 
-- [ ] Add compilation of JSON and loose assets into versioned binary archives with CRC32.
-- [ ] Separate Dev and Release configurations: memory checks, hot-reload, GUI, and asset format.
-- [ ] Provide a static production build without the editor or hot-reload.
-- [ ] Create a small demo game using a map, ECS, input, animations, physics, audio, triggers, and Save/Load.
-- [ ] Add a scenario covering map editing, headless testing, and running the production build.
-- [ ] Measure memory, phase timings, and draw call counts on reference scenes.
+- [x] Add compilation of JSON and loose assets into versioned binary archives with CRC32.
+- [x] Separate Dev and Release configurations: memory checks, hot-reload, GUI, and asset format.
+- [x] Provide a static production build without the editor or hot-reload.
+- [x] Create a small demo game using a map, ECS, input, animations, physics, audio, triggers, and Save/Load.
+- [x] Add a scenario covering map editing, headless testing, and running the production build.
+- [x] Measure memory, phase timings, and draw call counts on reference scenes.
 
 **Acceptance Criteria**
 

@@ -3,9 +3,9 @@
 **English:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
 
 Ostatnia aktualizacja: **2026-12-08**
-Bieżący etap: **Etap 11 z 13 — Pipeline produkcyjny i wzorcowy vertical slice**
+Bieżący etap: **Etap 11 z 13 — ukończony; oczekiwanie na zgodę na Etap 12**
 
-Stan ogólny: **Implementacja i dwujęzyczna dokumentacja opublikowane; odbiór CI na trzech kompilatorach w toku**
+Stan ogólny: **Etap 11 zweryfikowany przez CI `48027327988` na MSVC, GCC i Clang; Etap 12 wymaga zgody użytkownika**
 
 Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każdym ukończonym zadaniu, blokadzie, decyzji wpływającej na realizację i zmianie etapu. Polska i angielska wersja muszą być równoważne.
 
@@ -81,11 +81,12 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Dodano `engine_pack`, manifest/zasoby demo, 180-tickowy vertical slice bez edytora, osiągalność mapy, Save/Load, pomiary faz/pamięci/draw calls w JSON i produkcyjne fixtures CTest.
 - [x] Dodano dwujęzyczną dokumentację pipeline, formatów danych i API wersji `0.12.0`.
 
+- [x] GitHub Actions `48027327988` przeszło dla commita `de23d8b` na MSVC, GCC i Clang: wszystkie 15 testów, build edytora, pakowanie Release i wykonanie vertical slice z archiwum.
+
 ## Niewykonane
 
 - [ ] Lokalne buildy pozostają niedostępne, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`; nie blokuje to zaakceptowanego zdalnego wyniku CI.
-- [ ] Etap 12 nie został rozpoczęty.
-- [ ] Odbiór CI Etapu 11 jest w toku; wcześniejsze uruchomienia wykryły błędy asercji testu i granic kodu klawisza, poprawione przed kolejnym uruchomieniem.
+- [ ] Etap 12 nie został rozpoczęty i wymaga wyraźnej zgody użytkownika.
 
 ## Bieżące blokady
 
@@ -93,7 +94,7 @@ Nie pozostały blokady odbioru etapu. Lokalny kompilator C nadal jest niedostęp
 
 ## Następna proponowana czynność
 
-Poczekać na zielone CI Etapu 11, zapisać dowody, a następnie zapytać o zgodę na Etap 12.
+Zapytać o zgodę na Etap 12 — dokumentacja końcowa i stabilizacja; nie rozpoczynać go automatycznie.
 
 ## Rejestr etapów
 
@@ -110,7 +111,7 @@ Poczekać na zielone CI Etapu 11, zapisać dowody, a następnie zapytać o zgod�
 | 8 | Fundament edytora i Command Bus | Ukończony; CI `47930332770` zaliczone na MSVC, GCC i Clang |
 | 9 | Edytor map i dynamiczny Inspektor | Ukończony; CI `48012754075` zaliczone na MSVC, GCC i Clang |
 | 10 | On-Demand Tooling i narzędzie wzorcowe | Ukończony; CI `48018978321` zaliczone na MSVC, GCC i Clang |
-| 11 | Pipeline produkcyjny i vertical slice | W realizacji; implementacja opublikowana, odbiór CI w toku |
+| 11 | Pipeline produkcyjny i vertical slice | Ukończony; CI `48027327988` zaliczone na MSVC, GCC i Clang |
 | 12 | Dokumentacja końcowa i stabilizacja | Nierozpoczęty; wymaga zgody użytkownika |
 
 ## Historia realizacji
@@ -148,6 +149,8 @@ Poczekać na zielone CI Etapu 11, zapisać dowody, a następnie zapytać o zgod�
 | 2026-12-08 | `96a0ea9` | Naprawiono przywracanie kolejności swap-remove w Undo encji; CI `48012754075` zaliczone na trzech kompilatorach |
 | 2026-12-08 | `07770c3` | Etap 10: EditorTool, rejestr, trigger_switch, panel, testy PLAY i walidacja JSON |
 | 2026-12-08 | `85bb871` | Dwujęzyczny przewodnik narzędzi i regresja self-retrigger; CI `48018978321` zaliczone na trzech kompilatorach |
+
+| 2026-12-08 | `de23d8b` | Etap 11: archiwa, vertical slice, pomiary i dwujęzyczna dokumentacja produkcji; CI `48027327988` zaliczone |
 
 ## Procedura aktualizacji
 

@@ -8,7 +8,7 @@ Pełny cel, zakres i plan znajdują się w [CEL_PROJEKTU.md](CEL_PROJEKTU.md).
 
 ## Status projektu
 
-**Etap 11 jest w realizacji**. Wersja `0.12.0` dodaje archiwa `HHA2PAK1` z CRC32, `engine_pack` i 180-tickowy vertical slice bez edytora z pomiarami. Końcowy odbiór CI jest jeszcze w toku. Etapy 0–10 pozostają ukończone i zweryfikowane.
+**Etapy 0–11 są ukończone i zweryfikowane**. Wersja `0.12.0` zapewnia archiwa `HHA2PAK1` z CRC32, `engine_pack` i mierzony 180-tickowy vertical slice bez edytora. CI `48027327988` przeszło wszystkie 15 testów, build edytora oraz spakowany scenariusz Release na MSVC, GCC i Clang.
 
 Raylib i Nuklear nie są wymagane do zbudowania rdzenia. Raylib 5.5 jest dołączony do repozytorium dla opcjonalnego celu platformowego, a cJSON 1.7.19 dla deterministycznego JSON.
 

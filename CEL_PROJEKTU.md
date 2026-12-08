@@ -318,12 +318,12 @@ Każdy etap kończy się działającym, kompilującym i sprawdzonym przyrostem. 
 
 **Zakres**
 
-- [ ] Dodać kompilację JSON i luźnych zasobów do zversionowanych archiwów binarnych z CRC32.
-- [ ] Oddzielić konfiguracje Dev i Release: kontrole pamięci, hot-reload, GUI i format zasobów.
-- [ ] Zapewnić statyczny build produkcyjny bez edytora i hot-reloadu.
-- [ ] Utworzyć niewielką grę demonstracyjną wykorzystującą mapę, ECS, wejście, animacje, fizykę, audio, triggery i Save/Load.
-- [ ] Dodać scenariusz od edycji mapy, przez test headless, do uruchomienia buildu produkcyjnego.
-- [ ] Zmierzyć pamięć, czas faz i liczbę draw calls na scenach referencyjnych.
+- [x] Dodać kompilację JSON i luźnych zasobów do zversionowanych archiwów binarnych z CRC32.
+- [x] Oddzielić konfiguracje Dev i Release: kontrole pamięci, hot-reload, GUI i format zasobów.
+- [x] Zapewnić statyczny build produkcyjny bez edytora i hot-reloadu.
+- [x] Utworzyć niewielką grę demonstracyjną wykorzystującą mapę, ECS, wejście, animacje, fizykę, audio, triggery i Save/Load.
+- [x] Dodać scenariusz od edycji mapy, przez test headless, do uruchomienia buildu produkcyjnego.
+- [x] Zmierzyć pamięć, czas faz i liczbę draw calls na scenach referencyjnych.
 
 **Kryteria odbioru**
 

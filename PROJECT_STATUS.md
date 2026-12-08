@@ -3,9 +3,9 @@
 **Polski:** [PROJECT_STATUS.pl.md](PROJECT_STATUS.pl.md)
 
 Last updated: **2026-12-08**
-Current stage: **Stage 11 of 13 — Production Pipeline and Reference Vertical Slice**
+Current stage: **Stage 11 of 13 — completed; awaiting approval for Stage 12**
 
-Overall state: **Implementation and bilingual documentation published; cross-compiler CI acceptance in progress**
+Overall state: **Stage 11 verified by CI run `48027327988` on MSVC, GCC, and Clang; Stage 12 requires user approval**
 
 This file is the repository's persistent project memory. Update it with every completed task, blocker, decision affecting delivery, and stage transition. Keep the Polish version equivalent.
 
@@ -81,11 +81,12 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Added `engine_pack`, demo manifest/assets, editor-free 180-tick vertical slice, map reachability, Save/Load, phase/memory/draw-call JSON measurements, and production CTest fixtures.
 - [x] Added bilingual production pipeline, data format, and API documentation for version `0.12.0`.
 
+- [x] GitHub Actions run `48027327988` passed for commit `de23d8b` on MSVC, GCC, and Clang: all 15 tests, editor build, Release packer, and packed vertical slice execution.
+
 ## Not completed
 
 - [ ] Local builds remain unavailable because no C compiler or `nmake` is installed on the development machine; this does not block the accepted remote CI result.
-- [ ] Stage 12 has not started.
-- [ ] Stage 11 CI acceptance is pending; earlier Stage 11 runs exposed test assertion and input-key bounds errors, corrected for the next run.
+- [ ] Stage 12 has not started and requires explicit user approval.
 
 ## Current blockers
 
@@ -93,7 +94,7 @@ No stage-acceptance blockers remain. A local C compiler remains unavailable, so 
 
 ## Next proposed action
 
-Wait for a green Stage 11 CI run, record its evidence, then ask for approval before Stage 12.
+Ask for approval before Stage 12 — final documentation and stabilization; do not start it automatically.
 
 ## Stage register
 
@@ -110,7 +111,7 @@ Wait for a green Stage 11 CI run, record its evidence, then ask for approval bef
 | 8 | Editor foundation and Command Bus | Completed; CI run `47930332770` passed on MSVC, GCC, and Clang |
 | 9 | Map editor and dynamic Inspector | Completed; CI run `48012754075` passed on MSVC, GCC, and Clang |
 | 10 | On-Demand Tooling and reference tool | Completed; CI run `48018978321` passed on MSVC, GCC, and Clang |
-| 11 | Production pipeline and vertical slice | In progress; implementation published, CI acceptance pending |
+| 11 | Production pipeline and vertical slice | Completed; CI run `48027327988` passed on MSVC, GCC, and Clang |
 | 12 | Final documentation and stabilization | Not started; requires user approval |
 
 ## Delivery history
@@ -148,6 +149,8 @@ Wait for a green Stage 11 CI run, record its evidence, then ask for approval bef
 | 2026-12-08 | `96a0ea9` | Fixed swap-remove ordering during entity Undo; CI run `48012754075` passed on all three compilers |
 | 2026-12-08 | `07770c3` | Stage 10 EditorTool, registry, trigger_switch, panel, PLAY tests, and JSON validation |
 | 2026-12-08 | `85bb871` | Bilingual tool guide and self-retrigger regression; CI run `48018978321` passed on all three compilers |
+
+| 2026-12-08 | `de23d8b` | Stage 11 asset packs, vertical slice, measurements, and bilingual production docs; CI run `48027327988` passed |
 
 ## Update protocol
 
