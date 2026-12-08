@@ -148,7 +148,7 @@ static EngineStatus demo_tick(DemoContext *demo, uint64_t tick)
     if (render_queue_push(&demo->render, &sprite) != ENGINE_STATUS_OK ||
         render_queue_finish(&demo->render, 0.0f) != ENGINE_STATUS_OK) return ENGINE_STATUS_FAILURE;
     {
-        Aabb view = {{0.0f, 0.0f}, {8.0f, 5.0f}};
+        Aabb view = {{0.0f, 0.0f}, {12.0f, 5.0f}};
         stats = render_measure(&demo->render, view, batches, counts, 8u);
     }
     diag_scope_end(&scope);
