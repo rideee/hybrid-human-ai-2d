@@ -37,12 +37,9 @@ static void sync_body(PlatformerGame *game, Entity entity, const Aabb *body)
 void ENGINE_CALL platformer_input_map(InputActionMap *map)
 {
     input_action_map_clear(map);
-    (void)input_bind(map, PLATFORMER_ACTION_LEFT, INPUT_DEVICE_KEYBOARD, 263);
     (void)input_bind(map, PLATFORMER_ACTION_LEFT, INPUT_DEVICE_KEYBOARD, 65);
-    (void)input_bind(map, PLATFORMER_ACTION_RIGHT, INPUT_DEVICE_KEYBOARD, 262);
     (void)input_bind(map, PLATFORMER_ACTION_RIGHT, INPUT_DEVICE_KEYBOARD, 68);
     (void)input_bind(map, PLATFORMER_ACTION_JUMP, INPUT_DEVICE_KEYBOARD, 32);
-    (void)input_bind(map, PLATFORMER_ACTION_JUMP, INPUT_DEVICE_KEYBOARD, 265);
     (void)input_bind(map, PLATFORMER_ACTION_JUMP, INPUT_DEVICE_KEYBOARD, 87);
     (void)input_bind(map, PLATFORMER_ACTION_INTERACT, INPUT_DEVICE_KEYBOARD, 69);
     (void)input_configure_timing(map, PLATFORMER_ACTION_JUMP, 6u, 6u);

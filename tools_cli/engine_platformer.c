@@ -254,13 +254,10 @@ int main(int argc, char **argv)
         if (frame_time > 0.10) frame_time = 0.10;
         accumulator += frame_time;
         memset(&physical, 0, sizeof(physical));
-        physical.keys[263] = (uint8_t)IsKeyDown(KEY_LEFT);
-        physical.keys[65] = (uint8_t)IsKeyDown(KEY_A);
-        physical.keys[262] = (uint8_t)IsKeyDown(KEY_RIGHT);
-        physical.keys[68] = (uint8_t)IsKeyDown(KEY_D);
+        physical.keys[65] = (uint8_t)(IsKeyDown(KEY_A) || IsKeyDown(KEY_LEFT));
+        physical.keys[68] = (uint8_t)(IsKeyDown(KEY_D) || IsKeyDown(KEY_RIGHT));
         physical.keys[32] = (uint8_t)IsKeyDown(KEY_SPACE);
-        physical.keys[265] = (uint8_t)IsKeyDown(KEY_UP);
-        physical.keys[87] = (uint8_t)IsKeyDown(KEY_W);
+        physical.keys[87] = (uint8_t)(IsKeyDown(KEY_W) || IsKeyDown(KEY_UP));
         physical.keys[69] = (uint8_t)IsKeyDown(KEY_E);
         while (accumulator >= ENGINE_DEFAULT_FIXED_DELTA) {
             if (platformer_tick(&game, &physical) != ENGINE_STATUS_OK) goto run_cleanup;
