@@ -162,6 +162,7 @@ Wszystkie planowane etapy i wydanie `v0.12.0` są ukończone. Kontynuować utrzy
 | 2026-12-08 | `de23d8b` | Etap 11: archiwa, vertical slice, pomiary i dwujęzyczna dokumentacja produkcji; CI `48027327988` zaliczone |
 
 | 2026-12-08 | `ef10a05` | Etap 12: dwujęzyczne podręczniki, pełny indeks API/danych, architektura i walidacja dokumentacji; CI `48033072819` zaliczone |
+| 2026-12-08 | `a70c161` | Lokalna weryfikacja MSVC i jednopoleceniowe workflow Visual Studio 2022 Debug/Release; lokalnie zaliczono 15 testów Debug i 2 produkcyjne Release |
 
 ## Procedura aktualizacji
 

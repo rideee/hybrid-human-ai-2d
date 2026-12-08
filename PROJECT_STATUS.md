@@ -162,6 +162,7 @@ All planned stages and release `v0.12.0` are complete. Continue with maintenance
 | 2026-12-08 | `de23d8b` | Stage 11 asset packs, vertical slice, measurements, and bilingual production docs; CI run `48027327988` passed |
 
 | 2026-12-08 | `ef10a05` | Stage 12 bilingual manuals, complete API/data index, architecture updates, and documentation validation; CI run `48033072819` passed |
+| 2026-12-08 | `a70c161` | Local MSVC validation and one-command Visual Studio 2022 Debug/Release CMake workflows; 15 Debug and 2 Release production tests passed locally |
 
 ## Update protocol
 
