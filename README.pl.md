@@ -8,7 +8,7 @@ Pełny cel, zakres i plan znajdują się w [CEL_PROJEKTU.md](CEL_PROJEKTU.md).
 
 ## Status projektu
 
-**Etapy 0–10 są ukończone i zweryfikowane**. Rejestr `EditorTool` zapewnia bezpieczny cykl życia narzędzi, a `trigger_switch` łączy dźwignie, płyty, bramy i flagi z Undo/Redo, JSON oraz wykonaniem w PLAY. Wszystkie 12 testów, build edytora i Release gry przeszły CI na MSVC, GCC i Clang. Etap 11 oczekuje na zgodę użytkownika.
+**Etap 11 jest w realizacji**. Wersja `0.12.0` dodaje archiwa `HHA2PAK1` z CRC32, `engine_pack` i 180-tickowy vertical slice bez edytora z pomiarami. Końcowy odbiór CI jest jeszcze w toku. Etapy 0–10 pozostają ukończone i zweryfikowane.
 
 Raylib i Nuklear nie są wymagane do zbudowania rdzenia. Raylib 5.5 jest dołączony do repozytorium dla opcjonalnego celu platformowego, a cJSON 1.7.19 dla deterministycznego JSON.
 
@@ -22,6 +22,8 @@ Raylib i Nuklear nie są wymagane do zbudowania rdzenia. Raylib 5.5 jest dołąc
 | [Architecture](docs/ARCHITECTURE.en.md) | [Architektura](docs/ARCHITECTURE.md) | Granice modułów, cele builda i determinizm |
 | [API reference](docs/API_REFERENCE.md) | [Dokumentacja API](docs/API_REFERENCE.pl.md) | Własność aren, kontrakty rdzenia i wartości stanu |
 | [Tool creation guide](docs/TOOL_CREATION_GUIDE.md) | [Tworzenie narzędzi](docs/TOOL_CREATION_GUIDE.pl.md) | EditorTool, Command Bus, gizmos, JSON i testy |
+| [Production pipeline](docs/PRODUCTION_PIPELINE.md) | [Pipeline produkcyjny](docs/PRODUCTION_PIPELINE.pl.md) | Dev/Release, pakowanie, demo i pomiary |
+| [Data formats](docs/DATA_FORMATS.md) | [Formaty danych](docs/DATA_FORMATS.pl.md) | Archiwa binarne, mapy i zapisy |
 | [ADR 0001](docs/adr/0001-technology-foundation.md) | [ADR 0001](docs/adr/0001-fundament-technologiczny.md) | Decyzja o fundamencie technologicznym |
 
 ## Wymagania

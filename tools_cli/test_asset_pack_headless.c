@@ -74,7 +74,8 @@ int main(void)
     CHECK(strcmp((const char *)asset_data(&registry, json, &size), "{}") == 0 && size == 2u);
     CHECK(asset_acquire_packed(&registry, &pack, ASSET_TYPE_JSON, "../secret") == 0u);
     CHECK(asset_hot_reload(&registry, 1) == ENGINE_STATUS_OK); /* Packed entries are never replaced from disk. */
-    CHECK(asset_release_scene(&registry) == ENGINE_STATUS_OK || !asset_handle_valid(&registry, texture));
+    asset_release_scene(&registry);
+    CHECK(!asset_handle_valid(&registry, texture));
 
     bad[0] = inputs[0]; bad[1] = inputs[0];
     CHECK(asset_pack_write_file("bad.hha", bad, 2u) == ENGINE_STATUS_INVALID_ARGUMENT);

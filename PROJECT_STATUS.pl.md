@@ -3,9 +3,9 @@
 **English:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
 
 Ostatnia aktualizacja: **2026-12-08**
-Bieżący etap: **Etap 10 z 13 — On-Demand Tooling i wzorcowe narzędzie**
+Bieżący etap: **Etap 11 z 13 — Pipeline produkcyjny i wzorcowy vertical slice**
 
-Stan ogólny: **Etap 10 ukończony i zweryfikowany na MSVC, GCC i Clang; Etap 11 oczekuje na zgodę użytkownika**
+Stan ogólny: **Implementacja i dwujęzyczna dokumentacja opublikowane; odbiór CI na trzech kompilatorach w toku**
 
 Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każdym ukończonym zadaniu, blokadzie, decyzji wpływającej na realizację i zmianie etapu. Polska i angielska wersja muszą być równoważne.
 
@@ -77,11 +77,15 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Zintegrowano panel trigger_switch z Nuklear i dodano dwujęzyczny przewodnik tworzenia narzędzi.
 - [x] GitHub Actions `48018978321` przeszło dla commita `85bb871` na Windows/MSVC, Linux/GCC i macOS/Clang, w tym wszystkie dwanaście testów, build edytora i Release gry.
 
+- [x] Zaimplementowano wersjonowany deterministyczny writer/reader `HHA2PAK1`, CRC32, walidację ścieżek, współdzielenie zasobów i izolację hot-reload.
+- [x] Dodano `engine_pack`, manifest/zasoby demo, 180-tickowy vertical slice bez edytora, osiągalność mapy, Save/Load, pomiary faz/pamięci/draw calls w JSON i produkcyjne fixtures CTest.
+- [x] Dodano dwujęzyczną dokumentację pipeline, formatów danych i API wersji `0.12.0`.
+
 ## Niewykonane
 
 - [ ] Lokalne buildy pozostają niedostępne, ponieważ na komputerze deweloperskim nie ma kompilatora C ani `nmake`; nie blokuje to zaakceptowanego zdalnego wyniku CI.
-- [ ] Etapy 11–12 nie zostały rozpoczęte.
-- [ ] Produkcyjny pipeline zasobów i wzorcowy vertical slice nie są jeszcze zaimplementowane.
+- [ ] Etap 12 nie został rozpoczęty.
+- [ ] Odbiór CI Etapu 11 jest w toku; wcześniejsze uruchomienia wykryły błędy asercji testu i granic kodu klawisza, poprawione przed kolejnym uruchomieniem.
 
 ## Bieżące blokady
 
@@ -89,7 +93,7 @@ Nie pozostały blokady odbioru etapu. Lokalny kompilator C nadal jest niedostęp
 
 ## Następna proponowana czynność
 
-Zapytać o zgodę na Etap 11 — pipeline produkcyjny i wzorcowy vertical slice; nie rozpoczynać go automatycznie.
+Poczekać na zielone CI Etapu 11, zapisać dowody, a następnie zapytać o zgodę na Etap 12.
 
 ## Rejestr etapów
 
@@ -106,7 +110,7 @@ Zapytać o zgodę na Etap 11 — pipeline produkcyjny i wzorcowy vertical slice;
 | 8 | Fundament edytora i Command Bus | Ukończony; CI `47930332770` zaliczone na MSVC, GCC i Clang |
 | 9 | Edytor map i dynamiczny Inspektor | Ukończony; CI `48012754075` zaliczone na MSVC, GCC i Clang |
 | 10 | On-Demand Tooling i narzędzie wzorcowe | Ukończony; CI `48018978321` zaliczone na MSVC, GCC i Clang |
-| 11 | Pipeline produkcyjny i vertical slice | Nierozpoczęty; wymaga zgody użytkownika |
+| 11 | Pipeline produkcyjny i vertical slice | W realizacji; implementacja opublikowana, odbiór CI w toku |
 | 12 | Dokumentacja końcowa i stabilizacja | Nierozpoczęty; wymaga zgody użytkownika |
 
 ## Historia realizacji

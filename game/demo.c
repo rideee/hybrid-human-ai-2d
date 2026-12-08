@@ -77,6 +77,9 @@ static EngineStatus demo_init(DemoContext *demo, const char *pack_path)
         json = (const char *)asset_data(&demo->assets, map_asset, &size);
         if (json == NULL || tilemap_load_json(&demo->map, &demo->arena, json, size) != ENGINE_STATUS_OK)
             return ENGINE_STATUS_VALIDATION_ERROR;
+        TilePoint start = {1, 3}, exit_point = {6, 3};
+        if (tilemap_validate_exit(&demo->map, &demo->scratch, start, exit_point) != ENGINE_STATUS_OK)
+            return ENGINE_STATUS_VALIDATION_ERROR;
         demo->map_size = size;
     }
     demo->texture = asset_acquire_packed(&demo->assets, &demo->pack, ASSET_TYPE_TEXTURE, "sprites/player.rgba");
@@ -89,7 +92,7 @@ static EngineStatus demo_init(DemoContext *demo, const char *pack_path)
     if (demo->player == 0u || ecs_add_component(&demo->ecs, demo->player, DEMO_COMPONENT_BODY, &demo->body) != ENGINE_STATUS_OK)
         return ENGINE_STATUS_FAILURE;
     input_action_map_clear(&input_map);
-    if (input_bind(&input_map, 0u, INPUT_DEVICE_KEYBOARD, 262) != ENGINE_STATUS_OK) return ENGINE_STATUS_FAILURE;
+    if (input_bind(&input_map, 0u, INPUT_DEVICE_KEYBOARD, 39) != ENGINE_STATUS_OK) return ENGINE_STATUS_FAILURE;
     input_init(&demo->input, &input_map);
     if (animation_init(&demo->animation, states, 2u, 0u) != ENGINE_STATUS_OK ||
         event_queue_init(&demo->events, &demo->scratch, 32u) != ENGINE_STATUS_OK ||
@@ -111,7 +114,7 @@ static EngineStatus demo_tick(DemoContext *demo, uint64_t tick)
     RenderStats stats;
     DiagScope scope;
     memset(&physical, 0, sizeof(physical));
-    physical.keys[262] = tick < 155u ? 1u : 0u;
+    physical.keys[39] = tick < 155u ? 1u : 0u;
     scope = diag_scope_begin(&demo->diagnostics, DIAG_SECTION_INPUT);
     if (input_update(&demo->input, &physical) != ENGINE_STATUS_OK) return ENGINE_STATUS_FAILURE;
     diag_scope_end(&scope);

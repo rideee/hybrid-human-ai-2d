@@ -2,7 +2,7 @@
 
 **English:** [API_REFERENCE.md](API_REFERENCE.md)
 
-Aktualna wersja kontraktu: `0.11.0`, generacja ABI `0`.
+Aktualna wersja kontraktu: `0.12.0`, generacja ABI `0`.
 
 ## Własność pamięci
 
@@ -281,3 +281,17 @@ Edytor Nuklear udostępnia wybór warstwy, wszystkie pędzle, dwustopniowy prost
 `trigger_switch_write_json` i `trigger_switch_save` zapisują relacje oraz `schema_version` z alfabetycznymi kluczami; zapis pliku jest atomowy. `trigger_switch_load_json` waliduje dane, odtwarza `next_id` i może sprawdzić encje bez restartu edytora. `trigger_switch_update` obsługuje początkowo oczekujące zdarzenia: lever przełącza flagę przy INTERACTION/SWITCH, pressure plate ustawia ją według wartości TRIGGER, a inwersja odwraca wynik. Dla każdej aktywacji publikowany jest nowy `ENGINE_EVENT_SWITCH` skierowany do bramy. Zdarzenia wygenerowane podczas przebiegu są pozostawione do kolejnego wywołania, co zapobiega pętli w tej samej fazie.
 
 `editor_tool_trigger_switch` wypełnia deskryptor wzorcowego narzędzia. Jego `on_gui` interpretuje kolejny wybór encji jako źródło i bramę. Panel Nuklear dodaje/usuwa relacje, zapisuje JSON i pozwala wyzwolić źródło w PLAY. `./build/engine_editor_tool_headless` sprawdza rejestrację, ponowną inicjalizację, błędy inicjalizacji, Undo/Redo, deterministyczny round-trip, walidację encji i działanie flag/bram w PLAY.
+
+
+## Produkcyjne archiwa zasobów
+
+`AssetPackInput` przekazuje do `asset_pack_write_file` typ, znormalizowaną ścieżkę logiczną, bajty i rozmiar. Wejścia nie muszą być posortowane. `asset_pack_load` wczytuje i waliduje całe archiwum do areny wywołującego; wskaźniki są ważne do resetu lub zwolnienia areny. `asset_pack_find` wyszukuje dokładny klucz `(type,path)`. `asset_acquire_packed` kopiuje dane do `AssetRegistry`, zachowuje współdzielenie/liczniki referencji i dodaje końcowe NUL dla odbiorców tekstowych. Deweloperski hot-reload pomija wpisy pochodzące z archiwum.
+
+```c
+AssetPack pack;
+AssetHandle map = ASSET_INVALID_HANDLE;
+if (asset_pack_load("game.hha", &level_arena, &pack) == ENGINE_STATUS_OK)
+    map = asset_acquire_packed(&registry, &pack, ASSET_TYPE_JSON, "maps/demo.json");
+```
+
+Release `engine_game --pack game.hha [report.json]` wykonuje scenariusz referencyjny. Zobacz `PRODUCTION_PIPELINE.pl.md` i `DATA_FORMATS.pl.md`.

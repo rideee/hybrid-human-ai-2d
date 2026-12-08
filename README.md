@@ -8,7 +8,7 @@ The complete goal, scope, and delivery plan are available in [PROJECT_GOAL.md](P
 
 ## Project status
 
-**Stages 0–10 are complete and verified**. The `EditorTool` registry provides a safe tool lifecycle, and `trigger_switch` connects levers, plates, gates, and flags with Undo/Redo, JSON, and PLAY execution. All 12 tests, the editor build, and the Release game passed CI on MSVC, GCC, and Clang. Stage 11 awaits user approval.
+**Stage 11 is in progress**. Version `0.12.0` adds CRC32-checked `HHA2PAK1` archives, `engine_pack`, and a 180-tick editor-free vertical slice with measurements. Final CI acceptance is pending. Stages 0–10 remain complete and verified.
 
 Raylib and Nuklear are not required to build the core. Raylib 5.5 is vendored for the optional platform target; cJSON 1.7.19 is vendored for deterministic JSON.
 
@@ -22,6 +22,8 @@ Raylib and Nuklear are not required to build the core. Raylib 5.5 is vendored fo
 | [Architecture](docs/ARCHITECTURE.en.md) | [Architektura](docs/ARCHITECTURE.md) | Module boundaries, build targets, and determinism |
 | [API reference](docs/API_REFERENCE.md) | [Dokumentacja API](docs/API_REFERENCE.pl.md) | Arena ownership, core contracts, and status values |
 | [Tool creation guide](docs/TOOL_CREATION_GUIDE.md) | [Tworzenie narzędzi](docs/TOOL_CREATION_GUIDE.pl.md) | EditorTool, Command Bus, gizmos, JSON, and tests |
+| [Production pipeline](docs/PRODUCTION_PIPELINE.md) | [Pipeline produkcyjny](docs/PRODUCTION_PIPELINE.pl.md) | Dev/Release, packing, demo, and measurements |
+| [Data formats](docs/DATA_FORMATS.md) | [Formaty danych](docs/DATA_FORMATS.pl.md) | Binary archives, maps, and saves |
 | [ADR 0001](docs/adr/0001-technology-foundation.md) | [ADR 0001](docs/adr/0001-fundament-technologiczny.md) | Technology foundation decision |
 
 ## Requirements

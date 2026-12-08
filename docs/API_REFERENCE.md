@@ -2,7 +2,7 @@
 
 **Polski:** [API_REFERENCE.pl.md](API_REFERENCE.pl.md)
 
-Current contract version: `0.11.0`, ABI generation `0`.
+Current contract version: `0.12.0`, ABI generation `0`.
 
 ## Memory ownership
 
@@ -281,3 +281,17 @@ The Nuklear editor exposes layer selection, every brush, two-click rectangles, `
 `trigger_switch_write_json` and `trigger_switch_save` write relations and `schema_version` with alphabetical keys; file saving is atomic. `trigger_switch_load_json` validates data, reconstructs `next_id`, and can check entities without an editor restart. `trigger_switch_update` handles initially pending events: a lever toggles its flag on INTERACTION/SWITCH, a pressure plate sets it from the TRIGGER value, and inversion reverses the result. Every activation publishes an `ENGINE_EVENT_SWITCH` addressed to the gate. Events generated during the pass remain pending for the next call, preventing same-phase loops.
 
 `editor_tool_trigger_switch` fills the reference tool descriptor. Its `on_gui` interprets successive entity selections as source and gate. The Nuklear panel adds/removes relations, saves JSON, and can pulse the source in PLAY. `./build/engine_editor_tool_headless` checks registration, reinitialization, initialization failures, Undo/Redo, deterministic round-trip, entity validation, and PLAY flag/gate behavior.
+
+
+## Production asset packs
+
+`AssetPackInput` supplies a type, normalized logical path, bytes, and size to `asset_pack_write_file`. Inputs may be unsorted. `asset_pack_load` reads and validates the complete archive into a caller-owned arena; its pointers remain valid until that arena is reset or freed. `asset_pack_find` locates an exact `(type,path)` key. `asset_acquire_packed` copies the payload into an `AssetRegistry`, preserves sharing/reference counts, and adds a trailing NUL for text consumers. Packed entries are skipped by development hot-reload.
+
+```c
+AssetPack pack;
+AssetHandle map = ASSET_INVALID_HANDLE;
+if (asset_pack_load("game.hha", &level_arena, &pack) == ENGINE_STATUS_OK)
+    map = asset_acquire_packed(&registry, &pack, ASSET_TYPE_JSON, "maps/demo.json");
+```
+
+Release `engine_game --pack game.hha [report.json]` executes the reference scenario. See `PRODUCTION_PIPELINE.md` and `DATA_FORMATS.md`.
