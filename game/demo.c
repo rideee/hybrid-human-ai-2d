@@ -202,10 +202,10 @@ EngineStatus game_demo_run(const char *pack_path, const char *save_path, GameDem
     if (status != ENGINE_STATUS_OK) { arena_free(&demo.scratch); arena_free(&demo.arena); return status; }
     for (tick = 0u; tick < DEMO_TICKS; ++tick) {
         status = demo_tick(&demo, tick);
-        if (status != ENGINE_STATUS_OK) break;
+        if (status != ENGINE_STATUS_OK) { fprintf(stderr, "demo tick %llu failed: %d\n", (unsigned long long)tick, (int)status); break; }
     }
     if (status == ENGINE_STATUS_OK) status = demo_save_round_trip(&demo, save_path, &report->save_load_verified);
-    report->ticks = DEMO_TICKS; report->persistent_bytes = arena_used(&demo.arena);
+    report->ticks = tick; report->persistent_bytes = arena_used(&demo.arena);
     report->scratch_peak_bytes = demo.scratch_peak;
     report->draw_calls = 1u; report->animation_events = demo.animation_events;
     report->input_seconds = diag_stats(&demo.diagnostics, DIAG_SECTION_INPUT)->total_seconds;
