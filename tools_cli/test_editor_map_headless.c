@@ -149,6 +149,8 @@ static int test_dynamic_inspector(void)
     Entity third;
     Entity fourth;
     uint32_t cursor;
+    Entity dense_before[4];
+    uint32_t dense_before_count;
     CHECK(arena_init(&arena, 1024u * 1024u) == ENGINE_STATUS_OK);
     CHECK(ecs_init(&ecs, &arena, 8u, 2u) == ENGINE_STATUS_OK);
     CHECK(ecs_register_component(&ecs, TEST_COMPONENT, sizeof(TestComponent),
@@ -224,14 +226,21 @@ static int test_dynamic_inspector(void)
     CHECK(editor_undo(&editor) == ENGINE_STATUS_OK);
     component = (TestComponent *)ecs_get_component(&ecs, second, TEST_COMPONENT);
     CHECK(component != NULL && component->health == 60);
+    dense_before_count = ecs.pools[0].dense_count;
+    CHECK(dense_before_count == 4u);
+    memcpy(dense_before, ecs.pools[0].dense_entities, sizeof(dense_before));
     editor_select_entity(&editor, first);
     CHECK(editor_inspector_delete_entity(&editor, &inspector, first) == ENGINE_STATUS_OK);
     CHECK(!ecs_entity_alive(&ecs, first) && editor.selection.type == EDITOR_SELECTION_NONE);
     CHECK(editor_undo(&editor) == ENGINE_STATUS_OK);
     CHECK(ecs_entity_alive(&ecs, first) && editor.selection.entity == first);
-    CHECK(ecs.pools[0].dense_entities[0] == first);
-    CHECK(ecs.pools[0].dense_entities[1] == second);
-    CHECK(ecs.pools[0].dense_entities[2] == third);
+    CHECK(ecs.pools[0].dense_count == dense_before_count);
+    {
+        uint32_t dense_index;
+        for (dense_index = 0u; dense_index < dense_before_count; ++dense_index) {
+            CHECK(ecs.pools[0].dense_entities[dense_index] == dense_before[dense_index]);
+        }
+    }
     component = (TestComponent *)ecs_get_component(&ecs, first, TEST_COMPONENT);
     CHECK(component != NULL && component->health == 90 && strcmp(component->name, "player") == 0);
     CHECK(editor_redo(&editor) == ENGINE_STATUS_OK && !ecs_entity_alive(&ecs, first));
