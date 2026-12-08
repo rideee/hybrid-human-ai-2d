@@ -8,7 +8,7 @@ Pełny cel, zakres i plan znajdują się w [CEL_PROJEKTU.md](CEL_PROJEKTU.md).
 
 ## Status projektu
 
-**Etapy 0–9 są ukończone i zweryfikowane**. Edytor map obsługuje sześć pędzli, wszystkie warstwy i prefaby; dynamiczny Inspektor generuje pola z refleksji oraz obsługuje Undo/Redo pól, komponentów i encji. Wszystkie 11 testów, build edytora i Release gry przeszły CI na MSVC, GCC i Clang. Etap 10 oczekuje na zgodę użytkownika.
+**Etapy 0–9 są ukończone i zweryfikowane**. Trwa **Etap 10 z 13 — On-Demand Tooling i wzorcowe narzędzie**: rejestr `EditorTool`, relacje `trigger_switch`, zapis JSON, panel edytora i testy PLAY są zaimplementowane; końcowa regresja CI jest w toku.
 
 Raylib i Nuklear nie są wymagane do zbudowania rdzenia. Raylib 5.5 jest dołączony do repozytorium dla opcjonalnego celu platformowego, a cJSON 1.7.19 dla deterministycznego JSON.
 
@@ -21,6 +21,7 @@ Raylib i Nuklear nie są wymagane do zbudowania rdzenia. Raylib 5.5 jest dołąc
 | [Agent guidelines](docs/AGENTS.en.md) | [Zasady agentów](docs/AGENTS.md) | Reguły inżynierii i pracy z LLM |
 | [Architecture](docs/ARCHITECTURE.en.md) | [Architektura](docs/ARCHITECTURE.md) | Granice modułów, cele builda i determinizm |
 | [API reference](docs/API_REFERENCE.md) | [Dokumentacja API](docs/API_REFERENCE.pl.md) | Własność aren, kontrakty rdzenia i wartości stanu |
+| [Tool creation guide](docs/TOOL_CREATION_GUIDE.md) | [Tworzenie narzędzi](docs/TOOL_CREATION_GUIDE.pl.md) | EditorTool, Command Bus, gizmos, JSON i testy |
 | [ADR 0001](docs/adr/0001-technology-foundation.md) | [ADR 0001](docs/adr/0001-fundament-technologiczny.md) | Decyzja o fundamencie technologicznym |
 
 ## Wymagania

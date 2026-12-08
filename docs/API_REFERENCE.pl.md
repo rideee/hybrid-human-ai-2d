@@ -2,7 +2,7 @@
 
 **English:** [API_REFERENCE.md](API_REFERENCE.md)
 
-Aktualna wersja kontraktu: `0.10.0`, generacja ABI `0`.
+Aktualna wersja kontraktu: `0.11.0`, generacja ABI `0`.
 
 ## Własność pamięci
 
@@ -268,3 +268,16 @@ editor_apply_brush(&editor, &map, EDITOR_BRUSH_RECTANGLE,
 `editor_inspector_add_component` używa wartości domyślnych, a `editor_inspector_remove_component` zachowuje poprzednie bajty. `editor_inspector_delete_entity` usuwa encję wraz z komponentami; Undo przywraca ten sam identyfikator i generację, wszystkie komponenty, kolejność dense/sparse, metadane wolnych indeksów oraz selekcję. Jak w całym Command Bus operacje należy cofać w odwrotnej kolejności historii.
 
 Edytor Nuklear udostępnia wybór warstwy, wszystkie pędzle, dwustopniowy prostokąt, właściwości `id`/`mask`, generowany Inspector oraz dodawanie, usuwanie i kasowanie komponentów/encji. Przycisk `Save all` zapisuje zarówno projekt edytora, jak i pełną mapę. Uruchom `./build/engine_editor_map_headless`, aby sprawdzić flood-fill między chunkami, wszystkie typy pól, ograniczenia, prefaby, deterministyczny round-trip mapy i dokładne przywracanie ECS.
+
+
+## On-Demand Tooling i trigger_switch
+
+`EditorTool` definiuje nazwę, `on_init`, `on_gui`, `on_shutdown` i jawne `user_data`. Wszystkie callbacki są wymagane. `EditorToolContext` przekazuje kontekst silnika, `EditorState` z Command Bus, ECS, refleksję Inspectora, gizmos i tilemapę bez ujawniania Nuklear. `EditorGizmos` zawiera callbacki linii i prostokąta z własnym `user_data`.
+
+`editor_tool_registry_init` rezerwuje stałą liczbę narzędzi w arenie. `editor_tool_register` odrzuca brak callbacków, puste i zduplikowane nazwy oraz przepełnienie; dopiero udany `on_init` dodaje narzędzie. `editor_tool_run_gui` wywołuje narzędzia w kolejności rejestracji. `editor_tool_registry_shutdown` wywołuje `on_shutdown` w odwrotnej kolejności, jest idempotentne i pozwala ponownie zainicjować rejestr. Rejestr nie jest właścicielem zewnętrznego `user_data`; narzędzie sprząta zasoby w swoich callbackach.
+
+`TriggerSwitchGraph` przechowuje relacje o stałej pojemności i stabilnych ID. `TriggerSwitchRelation` łączy źródło typu lever/pressure plate, encję bramy, flagę świata 0–255 i opcjonalną inwersję. `trigger_switch_add` oraz `trigger_switch_remove` działają tylko w EDIT, przechodzą przez Command Bus i przywracają kolejność tablicy przy Undo. `trigger_switch_validate` sprawdza typy, flagi, unikalne ID oraz opcjonalnie żywotność encji ECS.
+
+`trigger_switch_write_json` i `trigger_switch_save` zapisują relacje oraz `schema_version` z alfabetycznymi kluczami; zapis pliku jest atomowy. `trigger_switch_load_json` waliduje dane, odtwarza `next_id` i może sprawdzić encje bez restartu edytora. `trigger_switch_update` obsługuje początkowo oczekujące zdarzenia: lever przełącza flagę przy INTERACTION/SWITCH, pressure plate ustawia ją według wartości TRIGGER, a inwersja odwraca wynik. Dla każdej aktywacji publikowany jest nowy `ENGINE_EVENT_SWITCH` skierowany do bramy. Zdarzenia wygenerowane podczas przebiegu są pozostawione do kolejnego wywołania, co zapobiega pętli w tej samej fazie.
+
+`editor_tool_trigger_switch` wypełnia deskryptor wzorcowego narzędzia. Jego `on_gui` interpretuje kolejny wybór encji jako źródło i bramę. Panel Nuklear dodaje/usuwa relacje, zapisuje JSON i pozwala wyzwolić źródło w PLAY. `./build/engine_editor_tool_headless` sprawdza rejestrację, ponowną inicjalizację, błędy inicjalizacji, Undo/Redo, deterministyczny round-trip, walidację encji i działanie flag/bram w PLAY.

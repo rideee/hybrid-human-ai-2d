@@ -8,7 +8,7 @@ The complete goal, scope, and delivery plan are available in [PROJECT_GOAL.md](P
 
 ## Project status
 
-**Stages 0–9 are complete and verified**. The map editor supports six brushes, all layers, and prefabs; the dynamic Inspector generates fields from reflection and supports Undo/Redo for fields, components, and entities. All 11 tests, the editor build, and the Release game passed CI on MSVC, GCC, and Clang. Stage 10 awaits user approval.
+**Stages 0–9 are complete and verified**. **Stage 10 of 13 — On-Demand Tooling and reference tool** is in progress: the `EditorTool` registry, `trigger_switch` relations, JSON saving, editor panel, and PLAY tests are implemented; final CI regression is running.
 
 Raylib and Nuklear are not required to build the core. Raylib 5.5 is vendored for the optional platform target; cJSON 1.7.19 is vendored for deterministic JSON.
 
@@ -21,6 +21,7 @@ Raylib and Nuklear are not required to build the core. Raylib 5.5 is vendored fo
 | [Agent guidelines](docs/AGENTS.en.md) | [Zasady agentów](docs/AGENTS.md) | Engineering and LLM workflow rules |
 | [Architecture](docs/ARCHITECTURE.en.md) | [Architektura](docs/ARCHITECTURE.md) | Module boundaries, build targets, and determinism |
 | [API reference](docs/API_REFERENCE.md) | [Dokumentacja API](docs/API_REFERENCE.pl.md) | Arena ownership, core contracts, and status values |
+| [Tool creation guide](docs/TOOL_CREATION_GUIDE.md) | [Tworzenie narzędzi](docs/TOOL_CREATION_GUIDE.pl.md) | EditorTool, Command Bus, gizmos, JSON, and tests |
 | [ADR 0001](docs/adr/0001-technology-foundation.md) | [ADR 0001](docs/adr/0001-fundament-technologiczny.md) | Technology foundation decision |
 
 ## Requirements

@@ -2,7 +2,7 @@
 
 **Polski:** [API_REFERENCE.pl.md](API_REFERENCE.pl.md)
 
-Current contract version: `0.10.0`, ABI generation `0`.
+Current contract version: `0.11.0`, ABI generation `0`.
 
 ## Memory ownership
 
@@ -268,3 +268,16 @@ editor_apply_brush(&editor, &map, EDITOR_BRUSH_RECTANGLE,
 `editor_inspector_add_component` uses defaults, while `editor_inspector_remove_component` preserves previous bytes. `editor_inspector_delete_entity` removes an entity and its components; Undo restores the same identifier and generation, all components, dense/sparse ordering, free-index metadata, and selection. As with the entire Command Bus, operations must be undone in reverse history order.
 
 The Nuklear editor exposes layer selection, every brush, two-click rectangles, `id`/`mask` properties, the generated Inspector, and component/entity add, remove, and delete operations. `Save all` writes both the editor project and full map. Run `./build/engine_editor_map_headless` to check cross-chunk flood-fill, every field type, limits, prefabs, deterministic map round-trip, and exact ECS restoration.
+
+
+## On-Demand Tooling and trigger_switch
+
+`EditorTool` defines a name, `on_init`, `on_gui`, `on_shutdown`, and explicit `user_data`. All callbacks are required. `EditorToolContext` provides the engine context, `EditorState` with the Command Bus, ECS, Inspector reflection, gizmos, and tilemap without exposing Nuklear. `EditorGizmos` contains line and rectangle callbacks with their own `user_data`.
+
+`editor_tool_registry_init` reserves a fixed tool count in an arena. `editor_tool_register` rejects missing callbacks, empty or duplicate names, and overflow; a tool is added only after successful `on_init`. `editor_tool_run_gui` follows registration order. `editor_tool_registry_shutdown` calls `on_shutdown` in reverse order, is idempotent, and permits reinitialization. The registry does not own external `user_data`; each tool cleans up resources in its callbacks.
+
+`TriggerSwitchGraph` stores fixed-capacity relations with stable IDs. `TriggerSwitchRelation` connects a lever/pressure-plate source, gate entity, world flag 0–255, and optional inversion. `trigger_switch_add` and `trigger_switch_remove` operate only in EDIT, use the Command Bus, and restore array order on Undo. `trigger_switch_validate` checks types, flags, unique IDs, and optionally live ECS entities.
+
+`trigger_switch_write_json` and `trigger_switch_save` write relations and `schema_version` with alphabetical keys; file saving is atomic. `trigger_switch_load_json` validates data, reconstructs `next_id`, and can check entities without an editor restart. `trigger_switch_update` handles initially pending events: a lever toggles its flag on INTERACTION/SWITCH, a pressure plate sets it from the TRIGGER value, and inversion reverses the result. Every activation publishes an `ENGINE_EVENT_SWITCH` addressed to the gate. Events generated during the pass remain pending for the next call, preventing same-phase loops.
+
+`editor_tool_trigger_switch` fills the reference tool descriptor. Its `on_gui` interprets successive entity selections as source and gate. The Nuklear panel adds/removes relations, saves JSON, and can pulse the source in PLAY. `./build/engine_editor_tool_headless` checks registration, reinitialization, initialization failures, Undo/Redo, deterministic round-trip, entity validation, and PLAY flag/gate behavior.

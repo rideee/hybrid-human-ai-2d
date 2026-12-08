@@ -211,7 +211,7 @@ EngineStatus ENGINE_CALL trigger_switch_update(TriggerSwitchGraph *graph,
             {
                 EngineStatus status = world_flags_set(flags, relation->flag_index, value);
                 if (status != ENGINE_STATUS_OK) return status;
-                status = event_publish(events, ENGINE_EVENT_SWITCH, event->tick, relation->source,
+                status = event_publish(events, ENGINE_EVENT_SWITCH, event->tick, relation->gate,
                                        relation->gate, value, 0u);
                 if (status != ENGINE_STATUS_OK) return status;
             }

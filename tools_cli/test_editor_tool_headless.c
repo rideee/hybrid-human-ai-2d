@@ -176,7 +176,8 @@ static int test_trigger_switch_json_and_play(void)
     CHECK(event_pending_count(&events) == 1u);
     CHECK(event_peek(&events)->type == ENGINE_EVENT_SWITCH);
     CHECK(event_peek(&events)->target == gate_entity && event_peek(&events)->value == 1);
-    CHECK(event_consume(&events) != NULL);
+    CHECK(trigger_switch_update(&graph, &events, &flags) == ENGINE_STATUS_OK);
+    CHECK(world_flags_get(&flags, 7u) == 1 && event_pending_count(&events) == 0u);
     CHECK(event_publish(&events, ENGINE_EVENT_TRIGGER, 11u, plate_entity, 0u, 1, 0u) ==
           ENGINE_STATUS_OK);
     CHECK(trigger_switch_update(&graph, &events, &flags) == ENGINE_STATUS_OK);
