@@ -476,8 +476,13 @@ EngineStatus ENGINE_CALL editor_save_map(const Tilemap *map, const char *path)
         cJSON_AddItemToArray(layers, object);
         for (y = 0u; y < map->height; ++y) {
             for (x = 0u; x < map->width; ++x) {
-                cJSON_AddItemToArray(tiles, editor_tile_to_json(tilemap_get_const(
-                    map, layer, (int32_t)x, (int32_t)y)));
+                cJSON *entry = editor_tile_to_json(tilemap_get_const(
+                    map, layer, (int32_t)x, (int32_t)y));
+                if (entry == NULL) {
+                    cJSON_Delete(root);
+                    return ENGINE_STATUS_OUT_OF_MEMORY;
+                }
+                cJSON_AddItemToArray(tiles, entry);
             }
         }
     }

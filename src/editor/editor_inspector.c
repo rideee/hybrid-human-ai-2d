@@ -329,14 +329,13 @@ static EngineStatus ENGINE_CALL editor_entity_undo(void *user_data)
     for (index = 0u; index < command->pool_count; ++index) {
         EditorEntityPoolState *state = &command->pools[index];
         EcsComponentPool *pool = state->pool;
-        uint32_t target;
-        for (target = pool->dense_count; target > state->dense_index; --target) {
-            Entity moved = pool->dense_entities[target - 1u];
-            pool->dense_entities[target] = moved;
-            memcpy(pool->dense_components + (size_t)target * pool->component_size,
-                   pool->dense_components + (size_t)(target - 1u) * pool->component_size,
+        if (state->dense_index < pool->dense_count) {
+            Entity moved = pool->dense_entities[state->dense_index];
+            pool->dense_entities[pool->dense_count] = moved;
+            memcpy(pool->dense_components + (size_t)pool->dense_count * pool->component_size,
+                   pool->dense_components + (size_t)state->dense_index * pool->component_size,
                    pool->component_size);
-            pool->sparse[ecs_entity_index(moved)] = target + 1u;
+            pool->sparse[ecs_entity_index(moved)] = pool->dense_count + 1u;
         }
         pool->dense_entities[state->dense_index] = command->entity;
         memcpy(pool->dense_components + (size_t)state->dense_index * pool->component_size,

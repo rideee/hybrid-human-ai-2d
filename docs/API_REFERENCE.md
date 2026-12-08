@@ -2,7 +2,7 @@
 
 **Polski:** [API_REFERENCE.pl.md](API_REFERENCE.pl.md)
 
-Current contract version: `0.9.0`, ABI generation `0`.
+Current contract version: `0.10.0`, ABI generation `0`.
 
 ## Memory ownership
 
@@ -245,3 +245,26 @@ With `ENGINE_WITH_RAYLIB=ON`, `ENGINE_BUILD_EDITOR=ON`, and `ENGINE_DEVELOPER=ON
 `engine_game` links only `engine_core`. CI configures and builds this target with `ENGINE_DEVELOPER=OFF`, `ENGINE_WITH_RAYLIB=OFF`, and tests disabled, verifying that neither editor nor Nuklear is required by the Release game.
 
 Run `./build/engine_editor_headless` for command branching, tile Do/Undo/Redo, PLAY snapshot restoration, PAUSE and Step, selection, all overlays, JSON validation/determinism, and atomic save tests.
+
+
+## Map editor and dynamic Inspector
+
+`editor_apply_brush` applies a single tile, rectangle, four-way flood-fill, eraser, or prefab as one command. `start` and `end` must identify tiles in the map; rectangle corners may be supplied in either order. The eraser writes a zeroed `Tile`. `EditorPrefab` contains one tile for each of the five layers and is stamped at `start`. Optional `changed_tiles` returns the number of tiles actually modified. A no-op does not consume a history entry. `editor_pick_tile` implements the pipette without changing the map or history.
+
+Each brush command stores previous and next tiles in the history arena. Flood-fill allocates its transient queue and visited set in the same arena, so it requires memory proportional to map size. Do/Undo/Redo marks only edited chunks and their neighbors dirty, then recalculates autotiling in the operation rectangle expanded by one tile. `editor_edit_tile` uses the same refresh behavior.
+
+```c
+uint32_t changed;
+TilePoint from = {4, 4};
+TilePoint to = {12, 9};
+editor_apply_brush(&editor, &map, EDITOR_BRUSH_RECTANGLE,
+                   TILE_LAYER_GROUND, from, to, &tile, NULL, &changed);
+```
+
+`editor_map_write_json` writes `schema_version`, dimensions, chunk size, and all layers in stable order. Object keys are alphabetical; each tile contains `id` and `mask`, while autotiling is reconstructed during loading. `editor_map_load_json` strictly checks the version, layer names and lengths, and field ranges, initializes the map in the caller's arena, and recalculates autotiling. `editor_save_map` writes `path.tmp` and atomically replaces the destination. The editor map format is distinct from the older, simplified `tilemap_load_json` input.
+
+`EditorInspector` binds registered ECS components to `StructDescriptor` metadata and immutable defaults. Descriptor size must match the ECS pool, and every field must fit inside the structure. `editor_inspector_register` gives a new component UI without handwritten panels. `editor_inspector_edit_field` supports `INT`, `FLOAT`, `BOOL`, `STRING`, `VEC2`, `COLOR`, and `ENUM`; it validates type sizes, `min_val`/`max_val`, string lengths, and enum-name ranges. Every edit stores the previous and next complete component in one Undo/Redo command.
+
+`editor_inspector_add_component` uses defaults, while `editor_inspector_remove_component` preserves previous bytes. `editor_inspector_delete_entity` removes an entity and its components; Undo restores the same identifier and generation, all components, dense/sparse ordering, free-index metadata, and selection. As with the entire Command Bus, operations must be undone in reverse history order.
+
+The Nuklear editor exposes layer selection, every brush, two-click rectangles, `id`/`mask` properties, the generated Inspector, and component/entity add, remove, and delete operations. `Save all` writes both the editor project and full map. Run `./build/engine_editor_map_headless` to check cross-chunk flood-fill, every field type, limits, prefabs, deterministic map round-trip, and exact ECS restoration.

@@ -8,7 +8,7 @@ Pełny cel, zakres i plan znajdują się w [CEL_PROJEKTU.md](CEL_PROJEKTU.md).
 
 ## Status projektu
 
-**Etapy 0–8 są ukończone i zweryfikowane**. Tryby i migawki edytora, Undo/Redo Command Bus, selekcja, overlaye, deterministyczny zapis projektu, edytor Nuklear i Release gry bez edytora przeszły CI na MSVC, GCC i Clang. Etap 9 oczekuje na zgodę użytkownika.
+**Etapy 0–8 są ukończone i zweryfikowane**. Trwa **Etap 9 z 13 — edytor map i dynamiczny Inspektor**: implementacja pędzli, refleksyjnych pól, odwracalnych operacji ECS i zapisu map jest opublikowana, ale etap pozostaje w trakcie weryfikacji CI.
 
 Raylib i Nuklear nie są wymagane do zbudowania rdzenia. Raylib 5.5 jest dołączony do repozytorium dla opcjonalnego celu platformowego, a cJSON 1.7.19 dla deterministycznego JSON.
 

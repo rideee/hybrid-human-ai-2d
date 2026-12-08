@@ -2,7 +2,7 @@
 
 **English:** [API_REFERENCE.md](API_REFERENCE.md)
 
-Aktualna wersja kontraktu: `0.9.0`, generacja ABI `0`.
+Aktualna wersja kontraktu: `0.10.0`, generacja ABI `0`.
 
 ## Własność pamięci
 
@@ -245,3 +245,26 @@ Przy `ENGINE_WITH_RAYLIB=ON`, `ENGINE_BUILD_EDITOR=ON` i `ENGINE_DEVELOPER=ON` C
 `engine_game` linkuje wyłącznie `engine_core`. CI konfiguruje i buduje ten cel z `ENGINE_DEVELOPER=OFF`, `ENGINE_WITH_RAYLIB=OFF` i wyłączonymi testami, sprawdzając, że Release gry nie wymaga edytora ani Nuklear.
 
 Uruchom `./build/engine_editor_headless`, aby sprawdzić rozgałęzienia komend, Do/Undo/Redo kafli, przywracanie migawki PLAY, PAUSE i Step, selekcję, wszystkie overlaye, walidację/determinizm JSON i atomowy zapis.
+
+
+## Edytor map i dynamiczny Inspektor
+
+`editor_apply_brush` wykonuje pojedynczy kafel, prostokąt, czterokierunkowy flood-fill, gumkę lub prefab jako jedną komendę. Argumenty `start` i `end` muszą wskazywać kafle mapy; dla prostokąta kolejność narożników jest dowolna. Gumka zeruje kompletny `Tile`. `EditorPrefab` zawiera po jednym kaflu dla wszystkich pięciu warstw i jest stemplowany od `start`. Opcjonalne `changed_tiles` zwraca liczbę rzeczywiście zmienionych kafli. Niezmieniająca operacja nie zużywa wpisu historii. `editor_pick_tile` realizuje pipetę i nie modyfikuje mapy ani historii.
+
+Każda komenda pędzla przechowuje poprzednie i następne kafle w arenie historii. Flood-fill przydziela przechodnią kolejkę i mapę odwiedzin w tej samej arenie, dlatego wymaga pamięci proporcjonalnej do rozmiaru mapy. Do/Undo/Redo oznacza tylko zmienione chunki i ich sąsiadów jako brudne, a następnie przelicza autotiling w prostokącie operacji powiększonym o jeden kafel. `editor_edit_tile` stosuje to samo odświeżanie.
+
+```c
+uint32_t changed;
+TilePoint from = {4, 4};
+TilePoint to = {12, 9};
+editor_apply_brush(&editor, &map, EDITOR_BRUSH_RECTANGLE,
+                   TILE_LAYER_GROUND, from, to, &tile, NULL, &changed);
+```
+
+`editor_map_write_json` zapisuje `schema_version`, wymiary, rozmiar chunka i wszystkie warstwy w stabilnej kolejności. Klucze obiektów są alfabetyczne; każdy kafel zawiera `id` i `mask`, a autotiling jest odtwarzany przy wczytaniu. `editor_map_load_json` ściśle sprawdza wersję, nazwy i rozmiary warstw oraz zakresy pól, inicjuje mapę w arenie wywołującego i przelicza autotiling. `editor_save_map` zapisuje przez `path.tmp` i atomowo podmienia plik. Format mapy edytora jest odrębny od starszego, uproszczonego wejścia `tilemap_load_json`.
+
+`EditorInspector` wiąże zarejestrowane komponenty ECS z `StructDescriptor` i niezmiennymi wartościami domyślnymi. Deskryptor musi mieć rozmiar zgodny z pulą ECS, a jego pola muszą mieścić się w strukturze. `editor_inspector_register` nie wymaga ręcznego GUI dla kolejnego komponentu. `editor_inspector_edit_field` obsługuje `INT`, `FLOAT`, `BOOL`, `STRING`, `VEC2`, `COLOR` i `ENUM`; sprawdza rozmiary typów, `min_val`/`max_val`, długość stringów i zakres nazw enum. Każda zmiana kopiuje poprzedni i następny kompletny komponent do jednej komendy Undo/Redo.
+
+`editor_inspector_add_component` używa wartości domyślnych, a `editor_inspector_remove_component` zachowuje poprzednie bajty. `editor_inspector_delete_entity` usuwa encję wraz z komponentami; Undo przywraca ten sam identyfikator i generację, wszystkie komponenty, kolejność dense/sparse, metadane wolnych indeksów oraz selekcję. Jak w całym Command Bus operacje należy cofać w odwrotnej kolejności historii.
+
+Edytor Nuklear udostępnia wybór warstwy, wszystkie pędzle, dwustopniowy prostokąt, właściwości `id`/`mask`, generowany Inspector oraz dodawanie, usuwanie i kasowanie komponentów/encji. Przycisk `Save all` zapisuje zarówno projekt edytora, jak i pełną mapę. Uruchom `./build/engine_editor_map_headless`, aby sprawdzić flood-fill między chunkami, wszystkie typy pól, ograniczenia, prefaby, deterministyczny round-trip mapy i dokładne przywracanie ECS.
