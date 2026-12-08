@@ -189,7 +189,7 @@ EngineStatus ENGINE_CALL asset_hot_reload(AssetRegistry *registry, int force_all
     if (registry == NULL) return ENGINE_STATUS_INVALID_ARGUMENT;
     for (i = 0u; i < registry->capacity; ++i) {
         AssetEntry *entry = &registry->entries[i];
-        if (entry->references > 0u &&
+        if (entry->references > 0u && entry->packed == 0u &&
             (force_all != 0 || asset_modified_time(entry->path) > entry->modified_time)) {
             EngineStatus status = asset_load_entry(registry, entry);
             if (status != ENGINE_STATUS_OK) return status;

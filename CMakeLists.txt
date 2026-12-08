@@ -37,6 +37,7 @@ add_library(engine_core STATIC
     src/physics/physics.c
     src/navigation/navigation.c
     src/assets/assets.c
+    src/assets/asset_pack.c
     src/save/save.c
     src/render/render.c
     src/render/camera.c
@@ -94,6 +95,10 @@ engine_enable_warnings(engine_editor_core)
 add_library(HybridHumanAI2D::engine_editor_core ALIAS engine_editor_core)
 
 if(ENGINE_BUILD_GAME)
+    add_executable(engine_pack tools_cli/engine_pack.c)
+    target_link_libraries(engine_pack PRIVATE HybridHumanAI2D::engine_core)
+    engine_enable_warnings(engine_pack)
+
     add_executable(engine_game tools_cli/engine_game.c)
     target_link_libraries(engine_game PRIVATE HybridHumanAI2D::engine_core)
     engine_enable_warnings(engine_game)
@@ -191,6 +196,12 @@ if(ENGINE_BUILD_TESTS)
     target_link_libraries(engine_render_audio_headless PRIVATE HybridHumanAI2D::engine_core)
     engine_enable_warnings(engine_render_audio_headless)
 
+    add_executable(engine_asset_pack_headless
+        tools_cli/test_asset_pack_headless.c
+    )
+    target_link_libraries(engine_asset_pack_headless PRIVATE HybridHumanAI2D::engine_core)
+    engine_enable_warnings(engine_asset_pack_headless)
+
     add_executable(engine_editor_headless
         tools_cli/test_editor_headless.c
     )
@@ -209,6 +220,7 @@ if(ENGINE_BUILD_TESTS)
     target_link_libraries(engine_editor_tool_headless PRIVATE HybridHumanAI2D::engine_editor_core)
     engine_enable_warnings(engine_editor_tool_headless)
 
+    add_test(NAME asset_pack_headless COMMAND engine_asset_pack_headless)
     add_test(NAME headless_self_test COMMAND engine_headless --self-test)
     add_test(NAME memory_headless COMMAND engine_memory_headless)
     add_test(NAME diagnostics_headless COMMAND engine_diagnostics_headless)

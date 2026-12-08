@@ -29,6 +29,7 @@ typedef struct AssetEntry {
     void *data;
     size_t size;
     int64_t modified_time;
+    uint32_t packed;
     char path[ASSET_PATH_CAPACITY];
 } AssetEntry;
 
