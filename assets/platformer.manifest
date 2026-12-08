@@ -1,0 +1,12 @@
+# type|logical path|source path
+4|maps/level01.json|assets/platformer/maps/level01.json
+1|sprites/tiles.png|assets/platformer/sprites/tiles.png
+1|sprites/player.png|assets/platformer/sprites/player.png
+1|sprites/enemy.png|assets/platformer/sprites/enemy.png
+1|sprites/objects.png|assets/platformer/sprites/objects.png
+2|audio/jump.wav|assets/platformer/audio/jump.wav
+2|audio/stomp.wav|assets/platformer/audio/stomp.wav
+2|audio/switch.wav|assets/platformer/audio/switch.wav
+2|audio/checkpoint.wav|assets/platformer/audio/checkpoint.wav
+2|audio/death.wav|assets/platformer/audio/death.wav
+2|audio/complete.wav|assets/platformer/audio/complete.wav

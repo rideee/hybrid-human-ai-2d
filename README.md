@@ -14,6 +14,8 @@ The complete goal, scope, and delivery plan are available in [PROJECT_GOAL.md](P
 
 Raylib and Nuklear are not required to build the core. Raylib 5.5 is vendored for the optional platform target; cJSON 1.7.19 is vendored for deterministic JSON.
 
+**Playable demo:** Lantern Run is a graphical keyboard-controlled platformer with a complete level, enemy, checkpoint Save/Load, switch/gate objective, original assets, and a packed Release build. See [Lantern Run guide](docs/PLAYABLE_DEMO.md); the original headless vertical slice remains a regression test.
+
 ## Documentation
 
 | English | Polski | Contents |
@@ -21,6 +23,7 @@ Raylib and Nuklear are not required to build the core. Raylib 5.5 is vendored fo
 | [Project status](PROJECT_STATUS.md) | [Stan projektu](PROJECT_STATUS.pl.md) | Persistent memory, completed work, blockers, and next actions |
 | [Project goal](PROJECT_GOAL.md) | [Cel projektu](CEL_PROJEKTU.md) | Vision, architecture rules, stages, and acceptance criteria |
 | [Playable demo plan](docs/PLAYABLE_DEMO_PLAN.md) | [Plan grywalnego demo](docs/PLAYABLE_DEMO_PLAN.pl.md) | Six-stage platformer milestone and gameplay acceptance criteria |
+| [Lantern Run guide](docs/PLAYABLE_DEMO.md) | [Przewodnik Lantern Run](docs/PLAYABLE_DEMO.pl.md) | Controls, local gameplay, production archive, and verification |
 | [Agent guidelines](docs/AGENTS.en.md) | [Zasady agentów](docs/AGENTS.md) | Engineering and LLM workflow rules |
 | [Architecture](docs/ARCHITECTURE.en.md) | [Architektura](docs/ARCHITECTURE.md) | Module boundaries, build targets, and determinism |
 | [API reference](docs/API_REFERENCE.md) | [Dokumentacja API](docs/API_REFERENCE.pl.md) | Arena ownership, core contracts, and status values |
@@ -50,14 +53,17 @@ ctest --test-dir build -C Debug --output-on-failure
 With Visual Studio 2022 Build Tools, CMake 3.25 or newer, and `cmake`/`ctest` available on `PATH`, the complete configure/build/test workflow takes one command:
 
 ```sh
-# Debug: all targets, Raylib, editor, and all 15 tests
+# Debug: all targets, Raylib, editor, and all 18 tests
 cmake --workflow --preset vs2022-debug
 
 # Release: editor-free game, asset packer, and production tests
 cmake --workflow --preset vs2022-release
+
+# Lantern Run: graphical editor-free Release and packed-asset tests
+cmake --workflow --preset vs2022-platformer-release
 ```
 
-Generated files are kept in `build/vs2022-debug/` and `build/vs2022-release/`.
+Generated files are kept in `build/vs2022-debug/`, `build/vs2022-release/`, and `build/vs2022-platformer-release/`.
 
 Run the validator:
 

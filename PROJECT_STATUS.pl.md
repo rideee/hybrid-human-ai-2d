@@ -3,9 +3,9 @@
 **English:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
 
 Ostatnia aktualizacja: **2026-12-08**
-Bieżący etap: **Etap 12 z 13 — ukończony; wszystkie planowane etapy dostarczone**
+Bieżący etap: **Etapy 1–6 grywalnego demo zaimplementowane; oczekiwany odbiór rozgrywki przez użytkownika**
 
-Stan ogólny: **Etapy 0–12 ukończone; oficjalne publiczne wydanie `v0.12.0` opublikowane ze zweryfikowanego commita `5ad76eb`**
+Stan ogólny: **Silnik `v0.12.0` wydany; grywalne demo Lantern Run zaimplementowane z lokalną weryfikacją Debug/Release**
 
 Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każdym ukończonym zadaniu, blokadzie, decyzji wpływającej na realizację i zmianie etapu. Polska i angielska wersja muszą być równoważne.
 
@@ -93,19 +93,23 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Dodano presety workflow CMake `vs2022-debug` i `vs2022-release` do lokalnej konfiguracji, kompilacji i testów jednym poleceniem oraz dwujęzyczne instrukcje README.
 - [x] Zweryfikowano oba workflow od czystych katalogów builda na lokalnym MSVC: wszystkie 15 testów Debug i oba testy produkcyjne Release zaliczone.
 - [x] Zdefiniowano osobny sześcioetapowy kamień milowy grywalnej platformówki w `docs/PLAYABLE_DEMO_PLAN.pl.md` i wersji angielskiej, obejmujący runtime interaktywny, gameplay gracza/przeciwnika, zapisy checkpointów, oprawę, pakiet produkcyjny i odbiór wydania.
+- [x] Zaimplementowano Lantern Run w `game/platformer/`: wspólny deterministyczny gameplay, graficzny runtime Raylib, sterowanie klawiaturą, kompletny poziom, pułapki, przeciwnik patrol/stomp, checkpoint, przełącznik/brama, wyjście i wersjonowany Save/Load.
+- [x] Dodano oryginalną proceduralną grafikę/audio, dwujęzyczną dokumentację gameplayu/zasobów, `play_demo.bat` i dedykowany workflow `vs2022-platformer-release` korzystający podczas uruchomienia wyłącznie z paczki zasobów.
+- [x] Dodano skoncentrowane testy platformówki: deterministyczny replay, pełne przejście bota bez śmierci, skok/stomp/cel/ukończenie, round-trip zapisu checkpointu, odrzucenie uszkodzonego zapisu i walidację mapy z paczki.
+- [x] Zweryfikowano lokalne graficzne uruchomienia dymne Debug i Release, start Release z paczki oraz wszystkie trzy testy platformówki w obu konfiguracjach.
 
 ## Niewykonane
 
 - [ ] Nie pozostały pierwotne etapy silnika ani zadania wydania `v0.12.0`.
-- [ ] Grywalne demo platformowe jest zaplanowane, ale implementacja nie została rozpoczęta; pozostało wszystkich sześć etapów demo.
+- [ ] Implementacja i techniczna weryfikacja Lantern Run są ukończone; pozostał odbiór rozgrywki przez człowieka i opcjonalne wydanie demo po akceptacji.
 
 ## Bieżące blokady
 
-Nie pozostały blokady odbioru etapu ani lokalnej weryfikacji. Zdalne CI nadal sprawdza MSVC, GCC i Clang.
+Nie pozostały blokady implementacji, odbioru etapu ani lokalnej weryfikacji. Zdalne CI nadal sprawdza MSVC, GCC i Clang.
 
 ## Następna proponowana czynność
 
-Po wyraźnej zgodzie użytkownika rozpocząć **Etap 1 z 6 — Runtime grywalny i kontrakty gameplayu** z planu grywalnego demo platformowego.
+Uruchomić `play_demo.bat`, przetestować pełny poziom i sterowanie oraz zgłosić problemy lub zaakceptować demo. Osobne wydanie demo można opublikować po akceptacji.
 
 ## Rejestr etapów
 

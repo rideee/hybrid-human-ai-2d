@@ -14,6 +14,8 @@ Pełny cel, zakres i plan znajdują się w [CEL_PROJEKTU.md](CEL_PROJEKTU.md).
 
 Raylib i Nuklear nie są wymagane do zbudowania rdzenia. Raylib 5.5 jest dołączony do repozytorium dla opcjonalnego celu platformowego, a cJSON 1.7.19 dla deterministycznego JSON.
 
+**Grywalne demo:** Lantern Run to graficzna platformówka sterowana klawiaturą z kompletnym poziomem, przeciwnikiem, Save/Load checkpointu, przełącznikiem/bramą, oryginalnymi zasobami i buildem Release z paczki. Zobacz [przewodnik Lantern Run](docs/PLAYABLE_DEMO.pl.md); pierwotny headlessowy vertical slice pozostaje testem regresyjnym.
+
 ## Dokumentacja
 
 | English | Polski | Zawartość |
@@ -21,6 +23,7 @@ Raylib i Nuklear nie są wymagane do zbudowania rdzenia. Raylib 5.5 jest dołąc
 | [Project status](PROJECT_STATUS.md) | [Stan projektu](PROJECT_STATUS.pl.md) | Trwała pamięć, wykonane prace, blokady i następne działania |
 | [Project goal](PROJECT_GOAL.md) | [Cel projektu](CEL_PROJEKTU.md) | Wizja, zasady architektury, etapy i kryteria odbioru |
 | [Playable demo plan](docs/PLAYABLE_DEMO_PLAN.md) | [Plan grywalnego demo](docs/PLAYABLE_DEMO_PLAN.pl.md) | Sześcioetapowy kamień milowy platformówki i kryteria odbioru gameplayu |
+| [Lantern Run guide](docs/PLAYABLE_DEMO.md) | [Przewodnik Lantern Run](docs/PLAYABLE_DEMO.pl.md) | Sterowanie, lokalna rozgrywka, archiwum produkcyjne i weryfikacja |
 | [Agent guidelines](docs/AGENTS.en.md) | [Zasady agentów](docs/AGENTS.md) | Reguły inżynierii i pracy z LLM |
 | [Architecture](docs/ARCHITECTURE.en.md) | [Architektura](docs/ARCHITECTURE.md) | Granice modułów, cele builda i determinizm |
 | [API reference](docs/API_REFERENCE.md) | [Dokumentacja API](docs/API_REFERENCE.pl.md) | Własność aren, kontrakty rdzenia i wartości stanu |
@@ -50,14 +53,17 @@ ctest --test-dir build -C Debug --output-on-failure
 Po zainstalowaniu Visual Studio 2022 Build Tools i CMake 3.25 lub nowszego oraz udostępnieniu `cmake`/`ctest` w `PATH` cały proces konfiguracji, kompilacji i testowania wymaga jednego polecenia:
 
 ```sh
-# Debug: wszystkie cele, Raylib, edytor i wszystkie 15 testów
+# Debug: wszystkie cele, Raylib, edytor i wszystkie 18 testów
 cmake --workflow --preset vs2022-debug
 
 # Release: gra bez edytora, pakowanie zasobów i testy produkcyjne
 cmake --workflow --preset vs2022-release
+
+# Lantern Run: graficzny Release bez edytora i testy paczki zasobów
+cmake --workflow --preset vs2022-platformer-release
 ```
 
-Pliki generowane trafiają do `build/vs2022-debug/` i `build/vs2022-release/`.
+Pliki generowane trafiają do `build/vs2022-debug/`, `build/vs2022-release/` i `build/vs2022-platformer-release/`.
 
 Uruchomienie walidatora:
 

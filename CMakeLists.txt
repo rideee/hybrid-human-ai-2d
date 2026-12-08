@@ -94,6 +94,18 @@ set_target_properties(engine_editor_core PROPERTIES
 engine_enable_warnings(engine_editor_core)
 add_library(HybridHumanAI2D::engine_editor_core ALIAS engine_editor_core)
 
+add_library(platformer_game STATIC
+    game/platformer/platformer.c
+)
+target_include_directories(platformer_game PUBLIC game/platformer)
+target_link_libraries(platformer_game PUBLIC HybridHumanAI2D::engine_core)
+target_compile_features(platformer_game PUBLIC c_std_11)
+set_target_properties(platformer_game PROPERTIES
+    C_EXTENSIONS OFF
+    C_STANDARD_REQUIRED ON
+)
+engine_enable_warnings(platformer_game)
+
 if(ENGINE_BUILD_GAME)
     add_executable(engine_pack tools_cli/engine_pack.c)
     target_link_libraries(engine_pack PRIVATE HybridHumanAI2D::engine_core)
@@ -120,6 +132,10 @@ if(ENGINE_WITH_RAYLIB)
     )
     engine_enable_warnings(engine_raylib)
     add_library(HybridHumanAI2D::engine_raylib ALIAS engine_raylib)
+
+    add_executable(engine_platformer tools_cli/engine_platformer.c)
+    target_link_libraries(engine_platformer PRIVATE platformer_game HybridHumanAI2D::engine_raylib)
+    engine_enable_warnings(engine_platformer)
 
     if(ENGINE_BUILD_EDITOR AND ENGINE_DEVELOPER)
         add_library(engine_editor_support STATIC
@@ -221,6 +237,16 @@ if(ENGINE_BUILD_TESTS)
     target_link_libraries(engine_editor_tool_headless PRIVATE HybridHumanAI2D::engine_editor_core)
     engine_enable_warnings(engine_editor_tool_headless)
 
+    add_executable(engine_platformer_headless tools_cli/test_platformer_headless.c)
+    target_link_libraries(engine_platformer_headless PRIVATE platformer_game)
+    engine_enable_warnings(engine_platformer_headless)
+
+    add_executable(engine_platformer_pack_validate tools_cli/platformer_pack_validate.c)
+    target_link_libraries(engine_platformer_pack_validate PRIVATE platformer_game)
+    engine_enable_warnings(engine_platformer_pack_validate)
+
+    add_test(NAME platformer_headless COMMAND engine_platformer_headless)
+    set_tests_properties(platformer_headless PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
     add_test(NAME asset_pack_headless COMMAND engine_asset_pack_headless)
     add_test(NAME headless_self_test COMMAND engine_headless --self-test)
     add_test(NAME memory_headless COMMAND engine_memory_headless)
@@ -244,6 +270,15 @@ if(ENGINE_BUILD_TESTS)
         set_tests_properties(production_vertical_slice PROPERTIES
             FIXTURES_REQUIRED production_archive
             PASS_REGULAR_EXPRESSION "\"completed\": true")
+        add_test(NAME platformer_pack
+            COMMAND engine_pack ${CMAKE_CURRENT_SOURCE_DIR}/assets/platformer.manifest ${CMAKE_CURRENT_BINARY_DIR}/platformer.hha)
+        set_tests_properties(platformer_pack PROPERTIES
+            WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+            FIXTURES_SETUP platformer_archive)
+        add_test(NAME platformer_pack_validate
+            COMMAND engine_platformer_pack_validate ${CMAKE_CURRENT_BINARY_DIR}/platformer.hha)
+        set_tests_properties(platformer_pack_validate PROPERTIES
+            FIXTURES_REQUIRED platformer_archive)
     endif()
     add_test(NAME headless_version COMMAND engine_headless --version)
     set_tests_properties(headless_version PROPERTIES

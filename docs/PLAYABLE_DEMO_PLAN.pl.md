@@ -2,7 +2,7 @@
 
 **English:** [PLAYABLE_DEMO_PLAN.md](PLAYABLE_DEMO_PLAN.md)
 
-Status: **zaproponowany; implementacja nie została rozpoczęta**  
+Status: **Etapy 1–6 zaimplementowane i zweryfikowane technicznie; oczekiwany lokalny odbiór rozgrywki przez użytkownika**
 Projekt nadrzędny: Hybrid Human AI 2D `v0.12.0`  
 Model realizacji: **6 etapów**, z których każdy zostanie zaimplementowany, przetestowany, udokumentowany, zcommitowany, wysłany i zaakceptowany przed rozpoczęciem następnego.
 

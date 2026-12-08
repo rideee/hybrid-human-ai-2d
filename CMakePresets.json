@@ -33,6 +33,21 @@
         "ENGINE_BUILD_TESTS": "ON",
         "ENGINE_BUILD_GAME": "ON"
       }
+    },
+    {
+      "name": "vs2022-platformer-release",
+      "displayName": "Visual Studio 2022 Platformer Release",
+      "description": "Editor-free graphical platformer with packed assets",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build/vs2022-platformer-release",
+      "cacheVariables": {
+        "ENGINE_DEVELOPER": "OFF",
+        "ENGINE_WITH_RAYLIB": "ON",
+        "ENGINE_BUILD_EDITOR": "OFF",
+        "ENGINE_BUILD_TESTS": "ON",
+        "ENGINE_BUILD_GAME": "ON"
+      }
     }
   ],
   "buildPresets": [
@@ -47,6 +62,17 @@
       "configuration": "Release",
       "targets": [
         "engine_game",
+        "engine_pack"
+      ]
+    },
+    {
+      "name": "vs2022-platformer-release",
+      "configurePreset": "vs2022-platformer-release",
+      "configuration": "Release",
+      "targets": [
+        "engine_platformer",
+        "engine_platformer_headless",
+        "engine_platformer_pack_validate",
         "engine_pack"
       ]
     }
@@ -70,6 +96,22 @@
       "filter": {
         "include": {
           "name": "production_(pack|vertical_slice)"
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error"
+      }
+    },
+    {
+      "name": "vs2022-platformer-release",
+      "configurePreset": "vs2022-platformer-release",
+      "configuration": "Release",
+      "filter": {
+        "include": {
+          "name": "platformer"
         }
       },
       "output": {
@@ -114,6 +156,24 @@
         {
           "type": "test",
           "name": "vs2022-release"
+        }
+      ]
+    },
+    {
+      "name": "vs2022-platformer-release",
+      "displayName": "Build and test packed graphical platformer Release",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "vs2022-platformer-release"
+        },
+        {
+          "type": "build",
+          "name": "vs2022-platformer-release"
+        },
+        {
+          "type": "test",
+          "name": "vs2022-platformer-release"
         }
       ]
     }

@@ -3,9 +3,9 @@
 **Polski:** [PROJECT_STATUS.pl.md](PROJECT_STATUS.pl.md)
 
 Last updated: **2026-12-08**
-Current stage: **Stage 12 of 13 — completed; all planned stages delivered**
+Current stage: **Playable demo Stages 1–6 implemented; user gameplay acceptance pending**
 
-Overall state: **Stages 0–12 complete; official public release `v0.12.0` published from verified commit `5ad76eb`**
+Overall state: **Engine `v0.12.0` released; Lantern Run playable demo implemented with local Debug/Release verification**
 
 This file is the repository's persistent project memory. Update it with every completed task, blocker, decision affecting delivery, and stage transition. Keep the Polish version equivalent.
 
@@ -93,19 +93,23 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Added `vs2022-debug` and `vs2022-release` CMake workflow presets for one-command local configure/build/test runs, with bilingual README instructions.
 - [x] Verified both workflows from clean build directories on local MSVC: all 15 Debug tests and both Release production tests passed.
 - [x] Defined a separate six-stage playable platformer milestone in `docs/PLAYABLE_DEMO_PLAN.md` and its Polish equivalent, covering interactive runtime, player/enemy gameplay, checkpoint saves, presentation, production packaging, and release acceptance.
+- [x] Implemented Lantern Run in `game/platformer/` with shared deterministic gameplay, graphical Raylib runtime, keyboard controller, complete level, hazards, patrol/stomp enemy, checkpoint, switch/gate, exit, and versioned Save/Load.
+- [x] Added original procedural pixel art/audio, bilingual gameplay/asset documentation, `play_demo.bat`, and a dedicated `vs2022-platformer-release` workflow using only packed assets at runtime.
+- [x] Added focused platformer tests: deterministic replay, complete no-death bot playthrough, jump/stomp/objective/completion, checkpoint save round-trip, corrupted-save rejection, and packed-map validation.
+- [x] Verified local Debug and Release graphical smoke launches, packed Release startup, and all three platformer tests in both configurations.
 
 ## Not completed
 
 - [ ] No original engine stages or `v0.12.0` release tasks remain.
-- [ ] The playable platformer demo is planned but implementation has not started; all six demo stages remain.
+- [ ] Lantern Run implementation and technical verification are complete; human gameplay acceptance and any post-acceptance demo release remain.
 
 ## Current blockers
 
-No stage-acceptance or local-validation blockers remain. Remote CI continues to verify MSVC, GCC, and Clang.
+No implementation, stage-acceptance, or local-validation blockers remain. Remote CI continues to verify MSVC, GCC, and Clang.
 
 ## Next proposed action
 
-After explicit user approval, start **Stage 1 of 6 — Playable runtime and gameplay contracts** from the playable platformer demo plan.
+Run `play_demo.bat`, test the complete level and controls, and report gameplay issues or accept the demo. A separate demo release can be published after acceptance.
 
 ## Stage register
 

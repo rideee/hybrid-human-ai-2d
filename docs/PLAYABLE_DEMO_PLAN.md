@@ -2,7 +2,7 @@
 
 **Polski:** [PLAYABLE_DEMO_PLAN.pl.md](PLAYABLE_DEMO_PLAN.pl.md)
 
-Status: **proposed; implementation not started**  
+Status: **Stages 1–6 implemented and technically verified; local user gameplay acceptance pending**
 Parent project: Hybrid Human AI 2D `v0.12.0`  
 Delivery model: **6 stages**, each implemented, tested, documented, committed, pushed, and accepted before the next begins.
 
