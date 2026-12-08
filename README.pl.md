@@ -20,6 +20,7 @@ Raylib i Nuklear nie są wymagane do zbudowania rdzenia. Raylib 5.5 jest dołąc
 |---|---|---|
 | [Project status](PROJECT_STATUS.md) | [Stan projektu](PROJECT_STATUS.pl.md) | Trwała pamięć, wykonane prace, blokady i następne działania |
 | [Project goal](PROJECT_GOAL.md) | [Cel projektu](CEL_PROJEKTU.md) | Wizja, zasady architektury, etapy i kryteria odbioru |
+| [Playable demo plan](docs/PLAYABLE_DEMO_PLAN.md) | [Plan grywalnego demo](docs/PLAYABLE_DEMO_PLAN.pl.md) | Sześcioetapowy kamień milowy platformówki i kryteria odbioru gameplayu |
 | [Agent guidelines](docs/AGENTS.en.md) | [Zasady agentów](docs/AGENTS.md) | Reguły inżynierii i pracy z LLM |
 | [Architecture](docs/ARCHITECTURE.en.md) | [Architektura](docs/ARCHITECTURE.md) | Granice modułów, cele builda i determinizm |
 | [API reference](docs/API_REFERENCE.md) | [Dokumentacja API](docs/API_REFERENCE.pl.md) | Własność aren, kontrakty rdzenia i wartości stanu |

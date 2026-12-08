@@ -92,10 +92,12 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Passed the local MSVC baseline: Debug with Raylib/editor and all 15 tests, plus editor-free Release with both production tests.
 - [x] Added `vs2022-debug` and `vs2022-release` CMake workflow presets for one-command local configure/build/test runs, with bilingual README instructions.
 - [x] Verified both workflows from clean build directories on local MSVC: all 15 Debug tests and both Release production tests passed.
+- [x] Defined a separate six-stage playable platformer milestone in `docs/PLAYABLE_DEMO_PLAN.md` and its Polish equivalent, covering interactive runtime, player/enemy gameplay, checkpoint saves, presentation, production packaging, and release acceptance.
 
 ## Not completed
 
-- [ ] No planned stages or release tasks remain.
+- [ ] No original engine stages or `v0.12.0` release tasks remain.
+- [ ] The playable platformer demo is planned but implementation has not started; all six demo stages remain.
 
 ## Current blockers
 
@@ -103,7 +105,7 @@ No stage-acceptance or local-validation blockers remain. Remote CI continues to 
 
 ## Next proposed action
 
-All planned stages and release `v0.12.0` are complete. Continue with maintenance or a new scoped milestone only on user request.
+After explicit user approval, start **Stage 1 of 6 — Playable runtime and gameplay contracts** from the playable platformer demo plan.
 
 ## Stage register
 

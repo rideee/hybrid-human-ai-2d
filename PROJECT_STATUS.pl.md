@@ -92,10 +92,12 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Zaliczono lokalną linię bazową MSVC: Debug z Raylib/edytorem i wszystkie 15 testów oraz Release bez edytora z oboma testami produkcyjnymi.
 - [x] Dodano presety workflow CMake `vs2022-debug` i `vs2022-release` do lokalnej konfiguracji, kompilacji i testów jednym poleceniem oraz dwujęzyczne instrukcje README.
 - [x] Zweryfikowano oba workflow od czystych katalogów builda na lokalnym MSVC: wszystkie 15 testów Debug i oba testy produkcyjne Release zaliczone.
+- [x] Zdefiniowano osobny sześcioetapowy kamień milowy grywalnej platformówki w `docs/PLAYABLE_DEMO_PLAN.pl.md` i wersji angielskiej, obejmujący runtime interaktywny, gameplay gracza/przeciwnika, zapisy checkpointów, oprawę, pakiet produkcyjny i odbiór wydania.
 
 ## Niewykonane
 
-- [ ] Nie pozostały planowane etapy ani zadania wydania.
+- [ ] Nie pozostały pierwotne etapy silnika ani zadania wydania `v0.12.0`.
+- [ ] Grywalne demo platformowe jest zaplanowane, ale implementacja nie została rozpoczęta; pozostało wszystkich sześć etapów demo.
 
 ## Bieżące blokady
 
@@ -103,7 +105,7 @@ Nie pozostały blokady odbioru etapu ani lokalnej weryfikacji. Zdalne CI nadal s
 
 ## Następna proponowana czynność
 
-Wszystkie planowane etapy i wydanie `v0.12.0` są ukończone. Kontynuować utrzymanie lub nowy kamień milowy wyłącznie na zlecenie użytkownika.
+Po wyraźnej zgodzie użytkownika rozpocząć **Etap 1 z 6 — Runtime grywalny i kontrakty gameplayu** z planu grywalnego demo platformowego.
 
 ## Rejestr etapów
 
