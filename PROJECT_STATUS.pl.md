@@ -165,6 +165,7 @@ Po wyraźnej zgodzie użytkownika rozpocząć **Etap 1 z 6 — Runtime grywalny 
 
 | 2026-12-08 | `ef10a05` | Etap 12: dwujęzyczne podręczniki, pełny indeks API/danych, architektura i walidacja dokumentacji; CI `48033072819` zaliczone |
 | 2026-12-08 | `a70c161` | Lokalna weryfikacja MSVC i jednopoleceniowe workflow Visual Studio 2022 Debug/Release; lokalnie zaliczono 15 testów Debug i 2 produkcyjne Release |
+| 2026-12-08 | `567829b` | Dwujęzyczny sześcioetapowy plan grywalnego demo platformowego i protokół odbioru kamienia milowego |
 
 ## Procedura aktualizacji
 
