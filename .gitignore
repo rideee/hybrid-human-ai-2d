@@ -27,3 +27,13 @@ source/
 # Local logs and crash dumps
 *.log
 *.dmp
+
+# Web editor dependencies and outputs
+node_modules/
+editor/web/dist/
+editor/server/dist/
+editor/shared/dist/
+*.tsbuildinfo
+
+# Local editor/runtime state
+platformer.sav

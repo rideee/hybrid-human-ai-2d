@@ -3,7 +3,7 @@
 **Polski:** [PROJECT_STATUS.pl.md](PROJECT_STATUS.pl.md)
 
 Last updated: **2026-12-08**
-Current stage: **LLM-orchestrated web editor plan approved; Stage 1 of 8 awaits approval to begin**
+Current stage: **Web editor Stage 1 of 8 implemented and locally verified; Stage 2 awaits approval**
 
 Overall state: **Engine `v0.12.0` released; Lantern Run playable demo implemented with local Debug/Release verification**
 
@@ -101,13 +101,15 @@ This file is the repository's persistent project memory. Update it with every co
 - [x] Launched the graphical editor locally, detected and fixed invisible Nuklear labels by rendering the text layer through Raylib; verified the scene, toolbar, Inspector, and Select player interaction through screenshots.
 - [x] All three local headless editor tests passed after the GUI backend fix; the interactive editor remains open for user acceptance.
 - [x] Approved the local React/TypeScript/Node web editor architecture: complete editing scope, shared JSON with C, automatic synchronization, LLM tool orchestration, PL/EN, and Nuklear removal after parity.
-- [x] Recorded the complete eight-stage plan in `docs/WEB_EDITOR_PLAN.md` and its Polish equivalent, including contracts, security, tests, and acceptance criteria; implementation has not started.
+- [x] Recorded the complete eight-stage plan in `docs/WEB_EDITOR_PLAN.md` and its Polish equivalent, including contracts, security, tests, and acceptance criteria.
+- [x] Implemented web editor Stage 1 in `editor/`: React/TypeScript/Vite shell, local Node API, shared protocol, secure JSON access, deterministic atomic saves, SHA-256 revisions, LLM tool handoff, SSE activity, responsive PL/EN UI, and a working CLI example.
+- [x] Verified Stage 1 locally: 6/6 server tests, TypeScript/Vite production build, ESLint, 0 npm audit vulnerabilities, real browser save/reload/navigation/PL-EN/LLM handoff with no JavaScript errors, and production API/static-asset startup. Added bilingual `docs/WEB_EDITOR.md` and `docs/WEB_EDITOR.pl.md`.
 
 ## Not completed
 
 - [ ] No original engine stages or `v0.12.0` release tasks remain.
 - [ ] Lantern Run implementation and technical verification are complete; human gameplay acceptance and any post-acceptance demo release remain.
-- [ ] Web editor Stages 1–8 have not started; `docs/WEB_EDITOR_PLAN.md` defines the work and acceptance criteria.
+- [ ] Web editor Stage 1 is implemented and locally verified but awaits user acceptance. Stages 2–8 have not started; `docs/WEB_EDITOR_PLAN.md` defines the remaining work and acceptance criteria.
 
 ## Current blockers
 
@@ -115,7 +117,7 @@ No implementation, stage-acceptance, or local-validation blockers remain. Local 
 
 ## Next proposed action
 
-After user approval, begin **Stage 1 of 8 — Foundation, contracts, and application shell** according to `docs/WEB_EDITOR_PLAN.md`. Lantern Run gameplay acceptance remains a separate open item.
+After user approval, begin **web editor Stage 2 of 8 — Complete map editor and first Lantern Run compatibility** according to `docs/WEB_EDITOR_PLAN.md`. Lantern Run gameplay acceptance remains a separate open item.
 
 ## Stage register
 
@@ -178,6 +180,8 @@ After user approval, begin **Stage 1 of 8 — Foundation, contracts, and applica
 | 2026-12-08 | `567829b` | Bilingual six-stage playable platformer demo plan and milestone acceptance protocol |
 | 2026-12-08 | `7d91303` | Lantern Run playable demo, original assets, production workflow, tests, launcher, and bilingual documentation |
 | 2026-12-08 | `d0d8b97` | Portable arrow-key input fix; CI run `48065286772` passed on MSVC, GCC, and Clang |
+| 2026-12-08 | `5fd1eec` | Approved eight-stage LLM-orchestrated web editor plan and bilingual documentation |
+| 2026-12-08 | `d2f581e` | Local-first verification policy; full CI reserved for concrete need or release |
 
 ## Update protocol
 

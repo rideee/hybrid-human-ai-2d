@@ -2,7 +2,7 @@
 
 **Polski:** [WEB_EDITOR_PLAN.pl.md](WEB_EDITOR_PLAN.pl.md)
 
-Status: **assumptions approved; plan complete, implementation not started**  
+Status: **Stage 1 of 8 implemented and locally verified; Stage 2 awaits user approval**
 Project: Hybrid Human AI 2D  
 First complete acceptance target: **Lantern Run**  
 Delivery model: **8 stages**, each ending primarily with local verification, documentation, commit, publication, and user approval before the next stage. Full CI runs before release or when a concrete need requires it.

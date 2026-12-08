@@ -22,6 +22,8 @@ Raylib i Nuklear nie są wymagane do zbudowania rdzenia. Raylib 5.5 jest dołąc
 |---|---|---|
 | [Project status](PROJECT_STATUS.md) | [Stan projektu](PROJECT_STATUS.pl.md) | Trwała pamięć, wykonane prace, blokady i następne działania |
 | [Project goal](PROJECT_GOAL.md) | [Cel projektu](CEL_PROJEKTU.md) | Wizja, zasady architektury, etapy i kryteria odbioru |
+| [Web editor plan](docs/WEB_EDITOR_PLAN.md) | [Plan edytora webowego](docs/WEB_EDITOR_PLAN.pl.md) | Ośmioetapowa migracja edytora orkiestrowanego przez LLM |
+| [Web editor guide](docs/WEB_EDITOR.md) | [Przewodnik edytora webowego](docs/WEB_EDITOR.pl.md) | Uruchomienie lokalne, przekazanie LLM, API, bezpieczeństwo i zakres Etapu 1 |
 | [Playable demo plan](docs/PLAYABLE_DEMO_PLAN.md) | [Plan grywalnego demo](docs/PLAYABLE_DEMO_PLAN.pl.md) | Sześcioetapowy kamień milowy platformówki i kryteria odbioru gameplayu |
 | [Lantern Run guide](docs/PLAYABLE_DEMO.md) | [Przewodnik Lantern Run](docs/PLAYABLE_DEMO.pl.md) | Sterowanie, lokalna rozgrywka, archiwum produkcyjne i weryfikacja |
 | [Agent guidelines](docs/AGENTS.en.md) | [Zasady agentów](docs/AGENTS.md) | Reguły inżynierii i pracy z LLM |

@@ -3,7 +3,7 @@
 **English:** [PROJECT_STATUS.md](PROJECT_STATUS.md)
 
 Ostatnia aktualizacja: **2026-12-08**
-Bieżący etap: **Plan edytora webowego orkiestrowanego przez LLM zatwierdzony; Etap 1 z 8 oczekuje na zgodę rozpoczęcia**
+Bieżący etap: **Etap 1 z 8 edytora webowego zaimplementowany i zweryfikowany lokalnie; Etap 2 oczekuje na zgodę**
 
 Stan ogólny: **Silnik `v0.12.0` wydany; grywalne demo Lantern Run zaimplementowane z lokalną weryfikacją Debug/Release**
 
@@ -101,13 +101,15 @@ Ten plik jest trwałą pamięcią projektu w repozytorium. Aktualizuj go po każ
 - [x] Uruchomiono lokalnie graficzny edytor, wykryto i naprawiono niewidoczne napisy Nuklear przez renderowanie warstwy tekstu w Raylib; zweryfikowano zrzutami scenę, toolbar, Inspector i kliknięcie Select player.
 - [x] Po poprawce backendu GUI wszystkie trzy lokalne testy edytora headless zakończyły się sukcesem; interaktywny edytor pozostał uruchomiony do odbioru przez użytkownika.
 - [x] Uzgodniono architekturę lokalnego edytora webowego React/TypeScript/Node: pełny zakres edycji, wspólne JSON z C, automatyczna synchronizacja, orkiestracja narzędzi przez LLM, PL/EN i usunięcie Nukleara po równoważności.
-- [x] Zapisano kompletny ośmioetapowy plan w `docs/WEB_EDITOR_PLAN.pl.md` i równoważnej wersji angielskiej, z kontraktami, bezpieczeństwem, testami i kryteriami odbioru; implementacja nie została rozpoczęta.
+- [x] Zapisano kompletny ośmioetapowy plan w `docs/WEB_EDITOR_PLAN.pl.md` i równoważnej wersji angielskiej, z kontraktami, bezpieczeństwem, testami i kryteriami odbioru.
+- [x] Zaimplementowano Etap 1 edytora webowego w `editor/`: szkielet React/TypeScript/Vite, lokalne API Node, wspólny protokół, bezpieczny dostęp do JSON, deterministyczny atomowy zapis, revision SHA-256, przekazywanie narzędzi przez LLM, aktywność SSE, responsywny UI PL/EN i działający przykład CLI.
+- [x] Zweryfikowano Etap 1 lokalnie: 6/6 testów serwera, produkcyjny build TypeScript/Vite, ESLint, 0 podatności npm audit, rzeczywiste w przeglądarce zapis/odczyt/nawigacja/PL-EN/przekazanie LLM bez błędów JavaScript oraz produkcyjne uruchomienie API i zasobów statycznych. Dodano dwujęzyczne `docs/WEB_EDITOR.md` i `docs/WEB_EDITOR.pl.md`.
 
 ## Niewykonane
 
 - [ ] Nie pozostały pierwotne etapy silnika ani zadania wydania `v0.12.0`.
 - [ ] Implementacja i techniczna weryfikacja Lantern Run są ukończone; pozostał odbiór rozgrywki przez człowieka i opcjonalne wydanie demo po akceptacji.
-- [ ] Etapy 1–8 edytora webowego nie zostały rozpoczęte; szczegóły i odbiór opisuje `docs/WEB_EDITOR_PLAN.pl.md`.
+- [ ] Etap 1 edytora webowego jest zaimplementowany i zweryfikowany lokalnie, ale oczekuje na akceptację użytkownika. Etapy 2–8 nie zostały rozpoczęte; pozostałe prace i odbiór opisuje `docs/WEB_EDITOR_PLAN.pl.md`.
 
 ## Bieżące blokady
 
@@ -115,7 +117,7 @@ Nie pozostały blokady implementacji, odbioru etapu ani lokalnej weryfikacji. Te
 
 ## Następna proponowana czynność
 
-Po zgodzie użytkownika rozpocząć **Etap 1 z 8 — Fundament, kontrakty i szkielet aplikacji** według `docs/WEB_EDITOR_PLAN.pl.md`. Odbiór rozgrywki Lantern Run pozostaje osobnym otwartym zadaniem.
+Po zgodzie użytkownika rozpocząć **Etap 2 z 8 edytora webowego — Kompletny edytor map i pierwsza zgodność z Lantern Run** według `docs/WEB_EDITOR_PLAN.pl.md`. Odbiór rozgrywki Lantern Run pozostaje osobnym otwartym zadaniem.
 
 ## Rejestr etapów
 
@@ -178,6 +180,8 @@ Po zgodzie użytkownika rozpocząć **Etap 1 z 8 — Fundament, kontrakty i szki
 | 2026-12-08 | `567829b` | Dwujęzyczny sześcioetapowy plan grywalnego demo platformowego i protokół odbioru kamienia milowego |
 | 2026-12-08 | `7d91303` | Grywalne demo Lantern Run, oryginalne zasoby, workflow produkcyjny, testy, launcher i dwujęzyczna dokumentacja |
 | 2026-12-08 | `d0d8b97` | Przenośna poprawka wejścia strzałek; CI `48065286772` zaliczone na MSVC, GCC i Clang |
+| 2026-12-08 | `5fd1eec` | Zatwierdzony ośmioetapowy plan edytora webowego orkiestrowanego przez LLM i dwujęzyczna dokumentacja |
+| 2026-12-08 | `d2f581e` | Polityka weryfikacji przede wszystkim lokalnej; pełne CI dla konkretnej potrzeby lub release |
 
 ## Procedura aktualizacji
 

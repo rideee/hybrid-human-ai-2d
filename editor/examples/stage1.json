@@ -1,0 +1,23 @@
+{
+  "name": "Village foundation",
+  "places": [
+    {
+      "id": "well",
+      "kind": "landmark",
+      "x": 12,
+      "y": 8
+    },
+    {
+      "id": "workshop",
+      "kind": "building",
+      "x": 18,
+      "y": 6
+    }
+  ],
+  "schemaVersion": 1,
+  "settings": {
+    "ambient": "morning",
+    "friendly": true,
+    "startingCoins": 25
+  }
+}

@@ -22,6 +22,8 @@ Raylib and Nuklear are not required to build the core. Raylib 5.5 is vendored fo
 |---|---|---|
 | [Project status](PROJECT_STATUS.md) | [Stan projektu](PROJECT_STATUS.pl.md) | Persistent memory, completed work, blockers, and next actions |
 | [Project goal](PROJECT_GOAL.md) | [Cel projektu](CEL_PROJEKTU.md) | Vision, architecture rules, stages, and acceptance criteria |
+| [Web editor plan](docs/WEB_EDITOR_PLAN.md) | [Plan edytora webowego](docs/WEB_EDITOR_PLAN.pl.md) | Eight-stage LLM-orchestrated editor migration |
+| [Web editor guide](docs/WEB_EDITOR.md) | [Przewodnik edytora webowego](docs/WEB_EDITOR.pl.md) | Local startup, LLM handoff, API, security, and Stage 1 scope |
 | [Playable demo plan](docs/PLAYABLE_DEMO_PLAN.md) | [Plan grywalnego demo](docs/PLAYABLE_DEMO_PLAN.pl.md) | Six-stage platformer milestone and gameplay acceptance criteria |
 | [Lantern Run guide](docs/PLAYABLE_DEMO.md) | [Przewodnik Lantern Run](docs/PLAYABLE_DEMO.pl.md) | Controls, local gameplay, production archive, and verification |
 | [Agent guidelines](docs/AGENTS.en.md) | [Zasady agentów](docs/AGENTS.md) | Engineering and LLM workflow rules |
